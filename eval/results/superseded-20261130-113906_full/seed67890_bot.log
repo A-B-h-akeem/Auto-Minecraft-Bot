@@ -1,0 +1,84 @@
+Bot sandbox: Minecraft on host port 25565, bridge on http://127.0.0.1:3000
+[bridge] listening on http://0.0.0.0:3000
+PartialReadError: Read error for undefined : Missing characters in string, found size is 108271 expected size was 114153
+    at new ExtendableError (/app/bot/node_modules/protodef/src/utils.js:63:13)
+    at new PartialReadError (/app/bot/node_modules/protodef/src/utils.js:70:5)
+    at Object.string (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:107:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:891:65)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:893:11)
+    at Object.ArmorTrimMaterial (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:898:9)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:503:55)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:506:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:518:13)
+    at Object.SlotComponent (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:720:9)
+[perception] loaded 0 remembered blocks for world-seed67890
+[bot] spawned as CraftMindBot on host.docker.internal:25565 (Minecraft 1.21.1)
+[execute] obtain 1 jungle_log / mine 1 jungle_log
+[execute] -> Timeout in 20002 ms
+[execute] obtain 1 wooden_pickaxe / mine 2 jungle_log
+[execute] -> success in 8475 ms
+[execute] obtain 1 wooden_pickaxe / craft 12 jungle_planks
+[execute] -> success in 585 ms
+[execute] obtain 1 wooden_pickaxe / craft 4 stick
+[execute] -> success in 205 ms
+[execute] obtain 1 wooden_pickaxe / craft 1 crafting_table
+[execute] -> success in 194 ms
+[execute] obtain 1 wooden_pickaxe / place a crafting_table on the ground near the bot
+[execute] -> success in 275 ms
+[execute] obtain 1 wooden_pickaxe / craft 1 wooden_pickaxe
+[execute] -> success in 297 ms
+[execute] obtain 1 stone_pickaxe / mine 3 stone (drops cobblestone)
+[execute] -> Timeout in 27002 ms
+[execute] obtain 1 stone_pickaxe / mine 3 stone (drops cobblestone)
+[execute] -> Timeout in 27066 ms
+[execute] obtain 1 stone_pickaxe / mine 3 stone (drops cobblestone)
+[execute] -> Timeout in 27046 ms
+[execute] obtain 1 stone_pickaxe / mine 3 stone (drops cobblestone)
+[execute] -> Interrupted in 13207 ms
+[execute] obtain 1 stone_pickaxe / mine 3 stone (drops cobblestone)
+[execute] -> Interrupted in 465 ms
+[execute] obtain 1 stone_pickaxe / mine 3 stone (drops cobblestone)
+[execute] -> Interrupted in 6082 ms
+[execute] obtain 1 crafting_table / mine 1 jungle_log
+[execute] -> Interrupted in 8159 ms
+[execute] obtain 1 crafting_table / mine 1 jungle_log
+[execute] -> Interrupted in 634 ms
+[execute] obtain 1 crafting_table / mine 1 jungle_log
+[execute] -> Interrupted in 721 ms
+[execute] obtain 1 crafting_table / mine 1 jungle_log
+[execute] -> Interrupted in 1275 ms
+[execute] obtain 1 crafting_table / mine 1 jungle_log
+[execute] -> Interrupted in 305 ms
+[execute] obtain 1 crafting_table / mine 1 jungle_log
+[execute] -> Interrupted in 20443 ms
+[execute] obtain 1 crafting_table / craft 4 jungle_planks
+[execute] -> Interrupted in 2026 ms
+[execute] obtain 1 crafting_table / craft 1 crafting_table
+[execute] -> success in 266 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 36521 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 12506 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 3553 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 15857 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 2567 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 371 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Timeout in 52001 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Timeout in 52001 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 17986 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 2833 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 722 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Interrupted in 378 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> Timeout in 52002 ms
+[bot] disconnected: disconnect.quitting

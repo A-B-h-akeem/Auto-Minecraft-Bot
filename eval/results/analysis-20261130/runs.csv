@@ -1,0 +1,4 @@
+config,seed,run_id,budget,model,unique_items,tasks_succeeded,tasks_tried,success_rate,attempts_used,deaths,interrupted,timeouts,rejected,reruns,skills,rests,rest_minutes,llm_calls,prompt_tokens,completion_tokens,llm_seconds,task_minutes,best_tool,stop_reason,first_crafting_table,first_wooden_pickaxe,first_stone_pickaxe,first_furnace,first_iron_ingot,first_iron_pickaxe,first_diamond,first_diamond_pickaxe
+full,12345,20261130-114948_full_seed12345,150,qwen3:4b-instruct,28,16,33,0.485,150,1,28,46,0,13,19,2,10.8,238,468840,20255,886.0,66.2,iron_pickaxe,budget used up,3,9,12,19,27,28,,
+full,67890,20261130-114948_full_seed67890,150,qwen3:4b-instruct,35,18,32,0.562,150,7,43,25,2,27,24,4,19.0,225,451778,20400,894.4,71.2,iron_pickaxe,budget used up,6,9,11,18,26,31,,
+full,24680,20261130-114948_full_seed24680,150,qwen3:4b-instruct,17,9,20,0.45,150,1,5,12,5,4,12,7,13.7,202,413361,20094,857.7,64.9,stone_pickaxe,budget used up,3,10,18,13,,,,

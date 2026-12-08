@@ -1,0 +1,368 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.11kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 242B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+#5 resolve docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.26kB done
+#4 DONE 0.0s
+
+#6 [2/6] WORKDIR /app/bot
+#6 CACHED
+
+#7 [3/6] COPY bot/package.json bot/package-lock.json ./
+#7 CACHED
+
+#8 [4/6] RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+#8 CACHED
+
+#9 [5/6] COPY bot/src ./src
+#9 CACHED
+
+#10 [6/6] RUN mkdir -p /app/configs /app/skills/library
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:6d1128951eb522737ee8c8bda4b018b5dbad1bbdc57e0c7581952ee7c22066e2 done
+#11 exporting config sha256:9c0cbdb2c1393698fe7a68a841f7098a6affe43f2df4e2e5429446320272ea47 done
+#11 exporting attestation manifest sha256:20b29c09d443cb315c249e9a40f174089ad537fa724928dcc294d964fa78ee6d 0.0s done
+#11 exporting manifest list sha256:4461d2e8450438de690e42f370210ceb62952cb302559e6a49ae2dcb27070bfa done
+#11 naming to docker.io/library/craftmind-sandbox:latest done
+#11 unpacking to docker.io/library/craftmind-sandbox:latest done
+#11 DONE 0.1s
+Bot sandbox: Minecraft on host port 25565, bridge on http://127.0.0.1:3100
+[bridge] listening on http://0.0.0.0:3000
+PartialReadError: Read error for undefined : Missing characters in string, found size is 108271 expected size was 114153
+    at new ExtendableError (/app/bot/node_modules/protodef/src/utils.js:63:13)
+    at new PartialReadError (/app/bot/node_modules/protodef/src/utils.js:70:5)
+    at Object.string (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:107:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:891:65)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:893:11)
+    at Object.ArmorTrimMaterial (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:898:9)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:503:55)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:506:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:518:13)
+    at Object.SlotComponent (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:720:9)
+[perception] loaded 0 remembered blocks for world-seed12345
+[bot] spawned as CraftMindBot on host.docker.internal:25565 (Minecraft 1.21.1)
+[body] on
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15619 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15544 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15495 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15483 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15096 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15500 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15590 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15528 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15551 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> Timeout in 20042 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 17076 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> Interrupted in 11023 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> Interrupted in 8760 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15140 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15500 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15602 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15557 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> RuntimeError in 15459 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> Timeout in 20001 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> success in 6279 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 17175 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 17524 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> Timeout in 20001 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> Death in 12777 ms
+[execute] obtain 4 stick / obtain 4 stick
+[execute] -> PrimitiveError in 8937 ms
+[execute] obtain 4 stick / obtain 4 stick
+[execute] -> success in 4106 ms
+[execute] obtain 8 stone / obtain 8 stone
+[execute] -> PrimitiveError in 3 ms
+[execute] obtain 8 stone / obtain 8 stone
+[execute] -> PrimitiveError in 4 ms
+[execute] obtain 8 stone / obtain 8 stone
+[execute] -> PrimitiveError in 3925 ms
+[execute] obtain 8 stone / obtain 8 stone
+[execute] -> PrimitiveError in 2 ms
+[execute] obtain 8 stone / obtain 8 stone
+[execute] -> PrimitiveError in 1 ms
+[execute] obtain 4 oak_log / obtain 4 oak_log
+[execute] -> RuntimeError in 17280 ms
+[execute] obtain 1 wooden_sword / obtain 1 wooden_sword
+[execute] -> success in 1 ms
+[execute] obtain 1 wooden_sword / obtain 1 wooden_sword
+[execute] -> PrimitiveError in 3 ms
+[execute] obtain 1 wooden_sword / obtain 1 wooden_sword
+[execute] -> success in 1617 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> PrimitiveError in 47 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> RuntimeError in 17018 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> RuntimeError in 15474 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> RuntimeError in 15442 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> RuntimeError in 17085 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> PrimitiveError in 3 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> PrimitiveError in 3521 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> PrimitiveError in 9444 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> RuntimeError in 15040 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> RuntimeError in 17505 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> RuntimeError in 15056 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> PrimitiveError in 59 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15025 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> Interrupted in 13066 ms
+[execute] obtain 4 dark_oak_log / obtain 4 dark_oak_log
+[execute] -> Timeout in 20001 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> PrimitiveError in 2 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> Timeout in 20001 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> Interrupted in 13841 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> PrimitiveError in 5457 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> Interrupted in 17546 ms
+[execute] obtain 1 crafting_table / obtain 1 crafting_table
+[execute] -> Interrupted in 4874 ms
+[execute] obtain 4 dark_oak_log / obtain 4 dark_oak_log
+[execute] -> Timeout in 20002 ms
+[execute] obtain 4 dark_oak_log / obtain 4 dark_oak_log
+[execute] -> success in 11596 ms
+[execute] obtain 8 cobblestone / obtain 8 cobblestone
+[execute] -> Timeout in 20002 ms
+[execute] obtain 8 cobblestone / obtain 8 cobblestone
+[body] can't hide: stone is too slow to dig
+[execute] -> Interrupted in 5499 ms
+[execute] obtain 8 cobblestone / obtain 8 cobblestone
+[execute] -> Death in 2527 ms
+[execute] obtain 8 stone / obtain 8 stone
+[execute] -> Interrupted in 12548 ms
+[execute] obtain 8 stone / obtain 8 stone
+[execute] -> RuntimeError in 15459 ms
+[execute] obtain 8 stone / obtain 8 stone
+[execute] -> PrimitiveError in 3 ms
+[execute] obtain 8 stone / obtain 8 stone
+[execute] -> Timeout in 20002 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20018 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20323 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> PrimitiveError in 5719 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> PrimitiveError in 13178 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> PrimitiveError in 8954 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> success in 5294 ms
+[execute] obtain 4 coal / obtain 4 coal
+[execute] -> Timeout in 20048 ms
+[execute] obtain 4 coal / obtain 4 coal
+[execute] -> Timeout in 20002 ms
+[execute] obtain 8 cobblestone / obtain 8 cobblestone
+[execute] -> Timeout in 20002 ms
+[execute] obtain 8 cobblestone / obtain 8 cobblestone
+[execute] -> success in 8924 ms
+[execute] obtain 1 stone_pickaxe / obtain 1 stone_pickaxe
+[execute] -> success in 11259 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 17393 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15967 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 18277 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15500 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15501 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15432 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15022 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15475 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15141 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15448 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15415 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15171 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15539 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15312 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15379 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15288 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15095 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15588 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> Interrupted in 13342 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> Death in 2355 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20058 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20002 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> PrimitiveError in 4610 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> PrimitiveError in 5456 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> PrimitiveError in 53 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20077 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> success in 9114 ms
+[execute] obtain 4 torch / obtain 4 torch
+[execute] -> PrimitiveError in 18513 ms
+[execute] obtain 4 torch / obtain 4 torch
+[execute] -> Timeout in 20002 ms
+[execute] obtain 4 torch / obtain 4 torch
+[execute] -> PrimitiveError in 18252 ms
+[execute] obtain 4 torch / obtain 4 torch
+[execute] -> Timeout in 20003 ms
+[execute] obtain 4 torch / obtain 4 torch
+[execute] -> success in 196 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> RuntimeError in 18080 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> RuntimeError in 15585 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> RuntimeError in 16069 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> RuntimeError in 15258 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> RuntimeError in 15406 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> Death in 4587 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> PrimitiveError in 19910 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> success in 11668 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> PrimitiveError in 5 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> RuntimeError in 17091 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> Timeout in 20019 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> RuntimeError in 17031 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> RuntimeError in 16069 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> RuntimeError in 15444 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> Timeout in 20002 ms
+[execute] obtain 1 stone_axe / obtain 1 stone_axe
+[execute] -> success in 15465 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 17096 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15470 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15162 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> RuntimeError in 15012 ms
+[execute] obtain 2 beef / obtain 2 beef
+[execute] -> Interrupted in 4646 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20027 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Interrupted in 2943 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> RuntimeError in 15104 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20143 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Interrupted in 16134 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20002 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20003 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20002 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20002 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20011 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20033 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20068 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20016 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20011 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20026 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20001 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> PrimitiveError in 18474 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> Timeout in 20103 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> RuntimeError in 3303 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> PrimitiveError in 6890 ms
+[execute] obtain 1 wooden_pickaxe / obtain 1 wooden_pickaxe
+[execute] -> success in 507 ms
+[execute] obtain 1 stone_sword / obtain 1 stone_sword
+[execute] -> PrimitiveError in 5 ms
+[bot] disconnected: disconnect.quitting

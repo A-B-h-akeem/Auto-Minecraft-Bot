@@ -1,0 +1,386 @@
+Run 20261202-203428_full_seed24680: model=qwen3:4b-instruct planner=llm body=on budget=150 -> /home/deepesh/Desktop/craftmind/logs/20261202-203428_full_seed24680
+
+== Task 1: obtain 1 crafting_table (llm: A crafting table is needed to craft tools and items, and it can be built from wood, which is not yet available in inventory.)
+   plan: mine 1 oak_log | craft 4 oak_planks | craft 1 crafting_table
+  - mine 1 oak_log
+    [OK ] attempt 1: oak_log: 0 -> 1 (needed +1)
+    saved skill mineOakLog
+  - craft 4 oak_planks
+    [OK ] attempt 1: oak_planks: 0 -> 4 (needed +4)
+    saved skill craftOakPlanks
+  - craft 1 crafting_table
+    [OK ] attempt 1: crafting_table: 0 -> 1 (needed +1)
+    saved skill craftCraftingTable
+   => SUCCESS: has 1 crafting_table (needed 1) (3 attempts, 21.1s, budget left 147)
+
+== Task 2: obtain 8 cobblestone (llm: Cobblestone is needed to craft stone tools, and it can be obtained by breaking stone blocks nearby, which is a logical next step after having a crafting table and an oak log.)
+   plan: place a crafting_table on the ground near the bot | *mine 2 oak_log | *craft 8 oak_planks | *craft 4 stick | *craft 1 wooden_pickaxe | *mine 8 stone (drops cobblestone)
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - mine 2 oak_log
+    [OK ] attempt 1: oak_log: 0 -> 2 (needed +2)
+    saved skill mineOakLog
+  - craft 8 oak_planks
+    [OK ] attempt 1: oak_planks: 0 -> 8 (needed +8)
+    saved skill craftOakPlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftWoodenPickaxe
+  - mine 8 stone (drops cobblestone)
+    [OK ] attempt 1: cobblestone: 0 -> 8 (needed +8)
+    saved skill mineStone
+   => SUCCESS: has 8 cobblestone (needed 8) (6 attempts, 68.8s, budget left 141)
+
+== Task 3: obtain 1 stone_pickaxe (llm: Need to upgrade from wooden to stone tools for efficient mining; stone pickaxe is essential for mining stone and deeper ores.)
+   plan: *craft 1 stone_pickaxe
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+   => SUCCESS: has 1 stone_pickaxe (needed 1) (1 attempts, 14.5s, budget left 140)
+
+== Task 4: obtain 1 stone_axe (llm: Need a stone axe to efficiently chop wood and prepare for further tool progression, and stone is already available in inventory.)
+   plan: craft 4 stick | craft 1 stone_axe
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - craft 1 stone_axe
+    [OK ] attempt 1: stone_axe: 0 -> 1 (needed +1)
+    saved skill craftStoneAxe
+   => SUCCESS: has 1 stone_axe (needed 1) (2 attempts, 11.8s, budget left 138)
+
+== Task 5: obtain 4 coal (llm: Coal is needed to build a furnace, which is essential for smelting items like iron ingots. Since the player has no furnace yet and no iron items, obtaining coal is a logical next step to progress toward iron tools.)
+   plan: *mine 4 coal_ore (drops coal)
+  - mine 4 coal_ore (drops coal)
+    [ERR] attempt 1: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 2: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 3: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 4: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 5: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 6: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 7: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 8: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 9: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 10: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 11: needed 4 more coal, got 0 (now 0)
+   replan: *mine 4 coal_ore (drops coal)
+   => FAILED: has 0 coal, needed 4 (11 attempts, 431.1s, budget left 127)
+
+== Task 6: obtain 4 oak_log (llm: Available nearby and needed to craft wooden tools or upgrade to stone tools, but not yet collected.)
+   plan: place a crafting_table on the ground near the bot | *craft 1 furnace | place a furnace on the ground near the bot | *mine 4 oak_log
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 furnace
+    [OK ] attempt 1: furnace: 0 -> 1 (needed +1)
+    saved skill craftFurnace
+  - place a furnace on the ground near the bot
+    [OK ] attempt 1: a furnace is placed nearby
+    saved skill placeFurnace
+  - mine 4 oak_log
+    [OK ] attempt 1: oak_log: 0 -> 5 (needed +4)
+    saved skill mineOakLog
+   => SUCCESS: has 5 oak_log (needed 4) (4 attempts, 45.2s, budget left 123)
+
+== Task 7: obtain 4 torch (llm: Torch is essential for lighting up the area, improving visibility and safety, especially as the player progresses to more dangerous areas or caves.)
+   plan: *mine 1 coal_ore (drops coal) | *craft 4 torch
+  - mine 1 coal_ore (drops coal)
+    [ERR] attempt 1: needed 1 more coal, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more coal, got 0 (now 0)
+    [OK ] attempt 3: coal: 0 -> 1 (needed +1)
+    saved skill mineCoalOre
+  - craft 4 torch
+    [OK ] attempt 1: torch: 0 -> 4 (needed +4)
+    saved skill craftTorch
+   => SUCCESS: has 4 torch (needed 4) (4 attempts, 56.7s, budget left 119)
+
+== Task 8: obtain 3 raw_iron (llm: Raw iron is needed to craft iron tools, which are required for mining deeper ores like diamond ore. It's available nearby and not yet used.)
+   plan: mine 3 iron_ore (drops raw_iron)
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+    [CHK] attempt 2: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to y=16 and th
+    [ERR] attempt 3: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more raw_iron, got 0 (now 0)
+   replan: *craft 4 oak_planks | *craft 4 stick | *place a crafting_table on the ground near the bot | *craft 1 stone_pickaxe | *mine 3 iron_ore (drops raw_iron)
+  - craft 4 oak_planks
+    [OK ] attempt 1: oak_planks: 1 -> 5 (needed +4)
+    saved skill craftOakPlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 1 -> 5 (needed +4)
+    saved skill craftStick
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 5: needed 3 more raw_iron, got 0 (now 0)
+    [CHK] attempt 6: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to y=16 and th
+    [ERR] attempt 7: needed 3 more raw_iron, got 0 (now 0)
+   replan: *mine 3 iron_ore (drops raw_iron)
+   => FAILED: has 0 raw_iron, needed 3 (15 attempts, 372.5s, budget left 104)
+
+== Task 9: obtain 2 cooked_beef (survival: food 12/20, health 20/20 and nothing to eat)
+   plan: kill cow until you have 2 more beef | smelt 2 beef into cooked_beef using coal as fuel
+  - kill cow until you have 2 more beef
+    rest (day): 144 s, morning came
+    [ERR] attempt 1: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 2: needed 2 more beef, got 0 (now 0)
+    [OK ] attempt 3: beef: 0 -> 2 (needed +2)
+    saved skill killBeef
+   => SUCCESS: no longer hungry (food 15/20), though has 0 cooked_beef, needed 2 (3 attempts, 213.9s, budget left 101)
+
+== Task 10: obtain 1 stone_sword (llm: Can be crafted from stone and stick, which are available, and improves combat capability without requiring new resources or complex steps.)
+   plan: *place a crafting_table on the ground near the bot | craft 1 stone_sword
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 stone_sword
+    [OK ] attempt 1: stone_sword: 0 -> 1 (needed +1)
+    saved skill craftStoneSword
+   => SUCCESS: has 1 stone_sword (needed 1) (2 attempts, 13.2s, budget left 99)
+
+== Task 11: obtain 3 iron_ingot (llm: The player has raw_copper but no iron; crafting iron ingots requires raw_iron, which is not yet available. Since raw_iron is a failed task, it must be obtained first. However, the next logical step after having raw_copper is to craft iron ingots, which can be done with raw_iron. Since raw_iron is not yet available, the most sensible next step is to prioritize obtaining raw_iron, but as that is not in the suggested list, the closest viable next step from the suggestions is crafting iron ingots (once raw_iron is acquired). Given the current state, iron_ingot is the most direct progression toward iron tools, even if raw_iron is not yet present — assuming the bot has a path to acquire it. Therefore, iron_ingot is the best next step in the progression chain.)
+   plan: mine 3 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more raw_iron, got 0 (now 0)
+    [CHK] attempt 3: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to y=16 and th
+    [ERR] attempt 4: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 5: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 6: needed 3 more raw_iron, got 0 (now 0)
+   replan: place a crafting_table on the ground near the bot | *craft 1 stone_pickaxe | *mine 3 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more raw_iron, got 1 (now 1)
+    [CHK] attempt 3: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to y=16 and th
+    [ERR] attempt 4: needed 3 more raw_iron, got 2 (now 2)
+    [ERR] attempt 5: needed 3 more raw_iron, got 2 (now 2)
+    [CHK] attempt 6: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to y=16 and th
+   replan: mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 3: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 4: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 5: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 6: needed 1 more raw_iron, got 0 (now 2)
+   => FAILED: has 0 iron_ingot, needed 3 (20 attempts, 530.7s, budget left 79)
+
+== Task 12: obtain 1 wooden_pickaxe (survival: lost its tools (died): rebuilding the basics)
+   plan: craft 4 oak_planks | craft 4 stick | *place a crafting_table on the ground near the bot | craft 1 wooden_pickaxe
+  - craft 4 oak_planks
+    [OK ] attempt 1: oak_planks: 3 -> 7 (needed +4)
+    saved skill craftOakPlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (4 attempts, 17.0s, budget left 75)
+
+== Task 13: obtain 1 iron_pickaxe (llm: Available raw_iron and cobblestone allow crafting an iron pickaxe, which is needed to mine stone and ore efficiently.)
+   plan: *craft 1 stone_pickaxe | *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel | *craft 4 stick | *craft 1 iron_pickaxe
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 3: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 4: needed 1 more raw_iron, got 0 (now 2)
+   replan: craft 4 stick | place a crafting_table on the ground near the bot | *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_pickaxe
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 3: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 4: needed 1 more raw_iron, got 0 (now 2)
+   replan: *place a crafting_table on the ground near the bot | *craft 1 stone_pickaxe | *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel | *craft 1 iron_pickaxe
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 3: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 4: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 5: needed 1 more raw_iron, got 0 (now 2)
+   => FAILED: has 0 iron_pickaxe, needed 1 (18 attempts, 396.2s, budget left 57)
+
+== Task 14: obtain 1 furnace (llm: Need to smelt raw iron into iron ingots to progress to iron tools, and a furnace is required for that.)
+   plan: place a crafting_table on the ground near the bot | craft 1 furnace
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 furnace
+    [OK ] attempt 1: furnace: 0 -> 1 (needed +1)
+    saved skill craftFurnace
+   => SUCCESS: has 1 furnace (needed 1) (2 attempts, 11.0s, budget left 55)
+
+== Task 15: obtain 3 raw_iron (llm: Raw iron is needed to craft iron tools, and I have 2 in inventory, so acquiring 3 more is a logical next step to progress toward iron tools.)
+   plan: mine 1 iron_ore (drops raw_iron)
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 3: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 4: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 5: needed 1 more raw_iron, got 0 (now 2)
+   replan: *place a crafting_table on the ground near the bot | craft 1 stone_pickaxe | mine 1 iron_ore (drops raw_iron)
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 3: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 4: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 5: needed 1 more raw_iron, got 0 (now 2)
+   replan: mine 1 iron_ore (drops raw_iron)
+   => FAILED: has 2 raw_iron, needed 3 (12 attempts, 283.9s, budget left 43)
+
+== Task 16: obtain 4 stick (llm: Needed to craft wooden sword or other tools, and sticks can be made from wood logs which are available in inventory.)
+   plan: craft 4 oak_planks | craft 4 stick
+  - craft 4 oak_planks
+    [OK ] attempt 1: oak_planks: 0 -> 4 (needed +4)
+    saved skill craftOakPlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+   => SUCCESS: has 4 stick (needed 4) (2 attempts, 9.5s, budget left 41)
+
+== Task 17: obtain 3 iron_ingot (llm: Needed to craft iron tools, and raw_iron is available in inventory, so smelting it in the furnace is the next logical step.)
+   plan: mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 3: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 4: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 5: needed 1 more raw_iron, got 0 (now 2)
+   replan: *place a crafting_table on the ground near the bot | craft 1 stone_pickaxe | mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using oak_planks as fuel
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+    [OK ] attempt 3: raw_iron: 2 -> 3 (needed +1)
+    saved skill mineIronOre
+  - smelt 3 raw_iron into iron_ingot using oak_planks as fuel
+    [OK ] attempt 1: iron_ingot: 0 -> 3 (needed +3)
+    saved skill smeltIronIngot
+   => SUCCESS: has 3 iron_ingot (needed 3) (11 attempts, 265.7s, budget left 30)
+
+== Task 18: obtain 1 iron_pickaxe (llm: Needed to mine stone and ore efficiently; iron_pickaxe is a logical next step after having iron_ingot and stone_pickaxe.)
+   plan: place a crafting_table on the ground near the bot | craft 1 iron_pickaxe
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 iron_pickaxe
+    [OK ] attempt 1: iron_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftIronPickaxe
+   => SUCCESS: has 1 iron_pickaxe (needed 1) (2 attempts, 18.4s, budget left 28)
+
+== Task 19: obtain 1 iron_sword (llm: Already have iron_pickaxe and stone_sword; crafting an iron_sword is a logical next step to improve combat capability with available materials.)
+   plan: craft 4 oak_planks | craft 4 stick | mine 2 iron_ore (drops raw_iron) | smelt 2 raw_iron into iron_ingot using coal as fuel | craft 1 iron_sword
+  - craft 4 oak_planks
+    [OK ] attempt 1: oak_planks: 0 -> 4 (needed +4)
+    saved skill craftOakPlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - mine 2 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 2 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: needed 2 more raw_iron, got 0 (now 0)
+    [CHK] attempt 3: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to y=16 and th
+    [ERR] attempt 4: needed 2 more raw_iron, got 0 (now 0)
+    [ERR] attempt 5: needed 2 more raw_iron, got 0 (now 0)
+    [ERR] attempt 6: needed 2 more raw_iron, got 1 (now 1)
+   replan: *mine 1 iron_ore (drops raw_iron) | *smelt 2 raw_iron into iron_ingot using coal as fuel | *place a crafting_table on the ground near the bot | *craft 1 iron_sword
+  - mine 1 iron_ore (drops raw_iron)
+    [OK ] attempt 1: raw_iron: 1 -> 4 (needed +1)
+    saved skill mineIronOre
+  - smelt 2 raw_iron into iron_ingot using coal as fuel
+    [OK ] attempt 1: iron_ingot: 0 -> 2 (needed +2)
+    saved skill smeltIronIngot
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 iron_sword
+    [OK ] attempt 1: iron_sword: 0 -> 1 (needed +1)
+    saved skill craftIronSword
+   => SUCCESS: has 1 iron_sword (needed 1) (12 attempts, 254.0s, budget left 16)
+
+== Task 20: obtain 1 iron_axe (llm: Available iron_pickaxe and iron_ingot in inventory allow crafting iron_axe; it's useful for mining and efficient progression.)
+   plan: mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 4 stick | craft 1 iron_axe
+  - mine 1 iron_ore (drops raw_iron)
+    [OK ] attempt 1: raw_iron: 2 -> 4 (needed +1)
+    saved skill mineIronOre
+  - smelt 3 raw_iron into iron_ingot using coal as fuel
+    [OK ] attempt 1: iron_ingot: 0 -> 3 (needed +3)
+    saved skill smeltIronIngot
+  - craft 4 stick
+    [ERR] attempt 1: needed 4 more stick, got 0 (now 3)
+    [OK ] attempt 2: needed 4 more stick, got 0 (now 3), but the rest of the plan can run with what the bot has now
+    saved skill craftStick
+  - craft 1 iron_axe
+    [OK ] attempt 1: iron_axe: 0 -> 1 (needed +1)
+    saved skill craftIronAxe
+   => SUCCESS: has 1 iron_axe (needed 1) (5 attempts, 77.9s, budget left 11)
+
+== Task 21: obtain 1 wooden_sword (fallback)
+   plan: craft 4 oak_planks | craft 1 wooden_sword
+  - craft 4 oak_planks
+    [ERR] attempt 1: needed 4 more oak_planks, got 0 (now 0)
+    [OK ] attempt 2: oak_planks: 0 -> 4 (needed +4)
+    saved skill craftOakPlanks
+  - craft 1 wooden_sword
+    [ERR] attempt 1: needed 1 more wooden_sword, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more wooden_sword, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more wooden_sword, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more wooden_sword, got 0 (now 0)
+    [ERR] attempt 5: needed 1 more wooden_sword, got 0 (now 0)
+   replan: mine 1 oak_log | craft 4 oak_planks | craft 1 wooden_sword
+  - mine 1 oak_log
+    rest (day): 361 s, morning came
+    [ERR] attempt 1: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more oak_log, got 0 (now 0)
+    [OK ] attempt 4: oak_log: 0 -> 1 (needed +1)
+    saved skill mineOakLog
+  - craft 4 oak_planks
+   => FAILED: has 0 wooden_sword, needed 1 (11 attempts, 496.4s, budget left 0)
+
+Done: 15/21 tasks, 150/150 attempts, LLM 207 calls / 1277.9s. Logs: /home/deepesh/Desktop/craftmind/logs/20261202-203428_full_seed24680

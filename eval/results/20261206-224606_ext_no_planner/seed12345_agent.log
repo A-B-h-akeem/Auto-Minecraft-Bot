@@ -1,0 +1,315 @@
+Run 20261206-224606_ext_no_planner_seed12345: model=qwen3:4b-instruct planner=none body=on budget=150 -> /home/deepesh/Desktop/craftmind/logs/20261206-224606_ext_no_planner_seed12345
+
+== Task 1: obtain 1 crafting_table (llm: Needed to craft tools from wood, and dark_oak_log is available in nearby blocks)
+   plan: obtain 1 crafting_table
+  - obtain 1 crafting_table
+    [ERR] attempt 1: has 0 crafting_table, needed 1
+    [ERR] attempt 2: has 0 crafting_table, needed 1
+    [ERR] attempt 3: has 0 crafting_table, needed 1
+    [ERR] attempt 4: has 0 crafting_table, needed 1
+    [ERR] attempt 5: has 0 crafting_table, needed 1
+    [ERR] attempt 6: has 0 crafting_table, needed 1
+    [ERR] attempt 7: has 0 crafting_table, needed 1
+    [ERR] attempt 8: has 0 crafting_table, needed 1
+    [ERR] attempt 9: has 0 crafting_table, needed 1
+    [ERR] attempt 10: has 0 crafting_table, needed 1
+    [ERR] attempt 11: has 0 crafting_table, needed 1
+    [ERR] attempt 12: has 0 crafting_table, needed 1
+    [ERR] attempt 12: (rerun after interruption) has 0 crafting_table, needed 1
+    [ERR] attempt 12: (rerun after interruption) has 0 crafting_table, needed 1
+    [ERR] attempt 13: has 0 crafting_table, needed 1
+    [ERR] attempt 14: has 0 crafting_table, needed 1
+    [ERR] attempt 15: has 0 crafting_table, needed 1
+    [ERR] attempt 16: has 0 crafting_table, needed 1
+   replan: obtain 1 crafting_table
+   => FAILED: has 0 crafting_table, needed 1 (16 attempts, 347.8s, budget left 134)
+
+== Task 2: obtain 2 beef (survival: food 12/20, health 12/20 and nothing to eat)
+   plan: obtain 2 beef
+  - obtain 2 beef
+    [ERR] attempt 1: has 0 beef, needed 2
+    [ERR] attempt 2: has 1 beef, needed 2
+    [ERR] attempt 3: has 0 beef, needed 2
+    [ERR] attempt 4: has 0 beef, needed 2
+    [ERR] attempt 5: has 0 beef, needed 2
+    [ERR] attempt 6: the bot died, so the task failed
+   => SUCCESS: no longer hungry (food 20/20), though has 0 beef, needed 2 (6 attempts, 121.4s, budget left 128)
+
+== Task 3: obtain 4 stick (llm: Sticks can be crafted from wood, which is readily available nearby (dark_oak_log, oak_log, birch_log), and are needed to make tools like the wooden_pickaxe, which is a logical next step in progression.)
+   plan: obtain 4 stick
+  - obtain 4 stick
+    [ERR] attempt 1: has 0 stick, needed 4
+    [OK ] attempt 2: has 4 stick (needed 4)
+    saved skill obtainStick
+   => SUCCESS: has 4 stick (needed 4) (2 attempts, 34.3s, budget left 126)
+
+== Task 4: obtain 8 stone (llm: Need stone to craft stone tools, and stone is nearby, making it the most accessible next step after wood items.)
+   plan: obtain 8 stone
+  - obtain 8 stone
+    [ERR] attempt 1: has 0 stone, needed 8
+    [ERR] attempt 2: has 0 stone, needed 8
+    [ERR] attempt 3: has 0 stone, needed 8
+    [ERR] attempt 4: has 0 stone, needed 8
+    [ERR] attempt 5: has 0 stone, needed 8
+   replan: obtain 8 stone
+   => FAILED: has 0 stone, needed 8 (5 attempts, 50.1s, budget left 121)
+
+== Task 5: obtain 4 oak_log (fallback)
+   plan: obtain 4 oak_log
+  - obtain 4 oak_log
+    [OK ] attempt 1: has 4 oak_log (needed 4)
+    saved skill obtainOakLog
+   => SUCCESS: has 4 oak_log (needed 4) (1 attempts, 24.7s, budget left 120)
+
+== Task 6: obtain 1 wooden_sword (llm: The player already has sticks and planks from previous tasks, and a wooden sword can be crafted quickly using available materials. It's a practical tool for defense and survival, especially since no mobs are nearby, and it's a low-risk step before progressing to more complex tools.)
+   plan: obtain 1 wooden_sword
+  - obtain 1 wooden_sword
+    [ERR] attempt 1: has 0 wooden_sword, needed 1
+    [ERR] attempt 2: has 0 wooden_sword, needed 1
+    [OK ] attempt 3: has 1 wooden_sword (needed 1)
+    saved skill obtainWoodenSword
+   => SUCCESS: has 1 wooden_sword (needed 1) (3 attempts, 19.6s, budget left 117)
+
+== Task 7: obtain 1 stone_pickaxe (llm: Need to craft a stone pickaxe to mine stone, which is required for building and progressing to iron tools.)
+   plan: obtain 1 stone_pickaxe
+  - obtain 1 stone_pickaxe
+    [ERR] attempt 1: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 2: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 3: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 4: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 5: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 6: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 7: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 8: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 9: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 10: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 11: has 0 stone_pickaxe, needed 1
+    [ERR] attempt 12: has 0 stone_pickaxe, needed 1
+   replan: obtain 1 stone_pickaxe
+   => FAILED: has 0 stone_pickaxe, needed 1 (12 attempts, 220.3s, budget left 105)
+
+== Task 8: obtain 2 beef (survival: food 10/20, health 15/20 and nothing to eat)
+   plan: obtain 2 beef
+  - obtain 2 beef
+    [ERR] attempt 1: has 0 beef, needed 2
+    [ERR] attempt 2: the bot died, so the task failed
+   => SUCCESS: no longer hungry (food 20/20), though has 0 beef, needed 2 (2 attempts, 39.9s, budget left 103)
+
+== Task 9: obtain 4 dark_oak_log (llm: Dark oak logs are nearby and can be used to craft a wooden pickaxe or axe, which is needed for mining stone and progressing toward iron tools.)
+   plan: obtain 4 dark_oak_log
+  - obtain 4 dark_oak_log
+    [ERR] attempt 1: the bot died, so the task failed
+   => FAILED: has 2 dark_oak_log, needed 4 (1 attempts, 28.4s, budget left 102)
+
+== Task 10: obtain 1 crafting_table (llm: The crafting table is needed to craft tools and items, and it can be made from 8 sticks, which are already available from previous tasks.)
+   plan: obtain 1 crafting_table
+  - obtain 1 crafting_table
+    [ERR] attempt 1: has 0 crafting_table, needed 1
+    [ERR] attempt 2: has 0 crafting_table, needed 1
+    [ERR] attempt 3: has 0 crafting_table, needed 1
+    [ERR] attempt 3: (rerun after interruption) has 0 crafting_table, needed 1
+    [ERR] attempt 4: has 0 crafting_table, needed 1
+    [ERR] attempt 4: (rerun after interruption) the bot died, so the task failed
+   => FAILED: has 0 crafting_table, needed 1 (4 attempts, 112.2s, budget left 98)
+
+== Task 11: obtain 4 dark_oak_log (fallback)
+   plan: obtain 4 dark_oak_log
+  - obtain 4 dark_oak_log
+    [ERR] attempt 1: has 1 dark_oak_log, needed 4
+    [OK ] attempt 2: has 5 dark_oak_log (needed 4)
+    saved skill obtainDarkOakLog
+   => SUCCESS: has 5 dark_oak_log (needed 4) (2 attempts, 48.7s, budget left 96)
+
+== Task 12: obtain 8 cobblestone (llm: Need cobblestone to craft stone tools, which are required for mining stone and eventually diamonds. Currently no stone tools exist, and cobblestone is the next logical step after having wooden tools.)
+   plan: obtain 8 cobblestone
+  - obtain 8 cobblestone
+    [ERR] attempt 1: has 0 cobblestone, needed 8
+    [ERR] attempt 2: has 0 cobblestone, needed 8
+    [ERR] attempt 2: (rerun after interruption) the bot died, so the task failed
+   => FAILED: has 0 cobblestone, needed 8 (2 attempts, 57.1s, budget left 94)
+
+== Task 13: obtain 8 stone (llm: Need stone to craft stone tools, and it's available nearby)
+   plan: obtain 8 stone
+  - obtain 8 stone
+    [CHK] attempt 1: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to the heights
+    [CHK] attempt 2: not run: bot.inventory.has does not exist; use bot.inventory.count(mcData.itemsByName.NAME.id); bot.inventory.has does not exist; use bot.in
+    [ERR] attempt 3: has 0 stone, needed 8
+    [ERR] attempt 3: (rerun after interruption) has 0 stone, needed 8
+    [ERR] attempt 4: has 0 stone, needed 8
+    [ERR] attempt 5: has 0 stone, needed 8
+    [CHK] attempt 6: not run: the code still contains ``` fences; syntax error on line 220: SyntaxError: Unexpected end of input
+   replan: obtain 8 stone
+   => FAILED: has 0 stone, needed 8 (6 attempts, 201.7s, budget left 88)
+
+== Task 14: obtain 1 wooden_pickaxe (llm: Needed to mine stone efficiently; wooden pickaxe is the next logical tool after wood items, and stone is nearby.)
+   plan: obtain 1 wooden_pickaxe
+  - obtain 1 wooden_pickaxe
+    [ERR] attempt 1: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 2: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 3: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 4: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 5: has 0 wooden_pickaxe, needed 1
+    [OK ] attempt 6: has 1 wooden_pickaxe (needed 1)
+    saved skill obtainWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (6 attempts, 124.8s, budget left 82)
+
+== Task 15: obtain 4 coal (llm: Coal is needed to build a furnace, which is essential for smelting items like iron or diamonds. It's available nearby or can be mined from stone, and it's a low-risk, high-value step in progression.)
+   plan: obtain 4 coal
+  - obtain 4 coal
+    [ERR] attempt 1: has 1 coal, needed 4
+    [OK ] attempt 2: has 6 coal (needed 4)
+    saved skill obtainCoal
+   => SUCCESS: has 6 coal (needed 4) (2 attempts, 55.6s, budget left 80)
+
+== Task 16: obtain 8 cobblestone (llm: Need cobblestone to craft stone tools, and it's available nearby in stone blocks.)
+   plan: obtain 8 cobblestone
+  - obtain 8 cobblestone
+    [CHK] attempt 1: not run: bot.nearby_blocks does not exist; nearby_blocks is only in the state text. In code use bot.findBlock({ matching: mcData.blocksByNam
+    [ERR] attempt 2: has 4 cobblestone, needed 8
+    [OK ] attempt 3: has 8 cobblestone (needed 8)
+    saved skill obtainCobblestone
+   => SUCCESS: has 8 cobblestone (needed 8) (3 attempts, 56.7s, budget left 77)
+
+== Task 17: obtain 1 stone_pickaxe (llm: Need to upgrade from wooden to stone tools to mine stone and coal efficiently; stone_pickaxe is the next logical step after having a wooden_pickaxe and cobblestone.)
+   plan: obtain 1 stone_pickaxe
+  - obtain 1 stone_pickaxe
+    [OK ] attempt 1: has 1 stone_pickaxe (needed 1)
+    saved skill obtainStonePickaxe
+   => SUCCESS: has 1 stone_pickaxe (needed 1) (1 attempts, 13.8s, budget left 76)
+
+== Task 18: obtain 2 beef (survival: food 12/20, health 14/20 and nothing to eat)
+   plan: obtain 2 beef
+  - obtain 2 beef
+    [ERR] attempt 1: has 0 beef, needed 2
+    [ERR] attempt 2: has 0 beef, needed 2
+    [ERR] attempt 3: has 0 beef, needed 2
+    [ERR] attempt 4: has 0 beef, needed 2
+    [CHK] attempt 5: not run: exploreUntil('down') digs underground, but logs/trees, sand, gravel and animals are on the surface: explore with 'north', 'south', 
+    [ERR] attempt 6: has 0 beef, needed 2
+    [ERR] attempt 7: has 0 beef, needed 2
+    [ERR] attempt 8: has 0 beef, needed 2
+    [ERR] attempt 9: has 0 beef, needed 2
+    [ERR] attempt 10: has 0 beef, needed 2
+    [ERR] attempt 11: has 0 beef, needed 2
+    [ERR] attempt 12: has 0 beef, needed 2
+    [ERR] attempt 13: has 0 beef, needed 2
+    [ERR] attempt 14: has 0 beef, needed 2
+    [ERR] attempt 15: has 0 beef, needed 2
+    [ERR] attempt 16: has 0 beef, needed 2
+    [ERR] attempt 17: has 0 beef, needed 2
+    [ERR] attempt 18: has 0 beef, needed 2
+    [ERR] attempt 19: has 0 beef, needed 2
+    [ERR] attempt 20: has 0 beef, needed 2
+    [ERR] attempt 20: (rerun after interruption) the bot died, so the task failed
+   => SUCCESS: no longer hungry (food 20/20), though has 0 beef, needed 2 (20 attempts, 493.4s, budget left 56)
+
+== Task 19: obtain 1 wooden_pickaxe (survival: has no pickaxe any more (died, or it wore out): rebuilding the basics)
+   plan: obtain 1 wooden_pickaxe
+  - obtain 1 wooden_pickaxe
+    [ERR] attempt 1: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 2: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 3: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 4: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 5: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 6: has 0 wooden_pickaxe, needed 1
+    [OK ] attempt 7: has 1 wooden_pickaxe (needed 1)
+    saved skill obtainWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (7 attempts, 147.3s, budget left 49)
+
+== Task 20: obtain 4 torch (llm: Need light to survive at night; torches are easy to craft with sticks and coal, and provide essential visibility.)
+   plan: obtain 4 torch
+  - obtain 4 torch
+    [CHK] attempt 1: not run: exploreUntil('down') digs underground, but logs/trees, sand, gravel and animals are on the surface: explore with 'north', 'south', 
+    [CHK] attempt 2: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to the heights
+    [ERR] attempt 3: has 0 torch, needed 4
+    [ERR] attempt 4: has 0 torch, needed 4
+    [CHK] attempt 5: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to the heights
+    [ERR] attempt 6: has 0 torch, needed 4
+    [ERR] attempt 7: has 0 torch, needed 4
+    [OK ] attempt 8: has 4 torch (needed 4)
+    saved skill obtainTorch
+   => SUCCESS: has 4 torch (needed 4) (8 attempts, 170.3s, budget left 41)
+
+== Task 21: obtain 1 stone_axe (llm: Available stone and wood in inventory; crafting a stone axe is a logical next step to improve survival tools without requiring advanced resources.)
+   plan: obtain 1 stone_axe
+  - obtain 1 stone_axe
+    [ERR] attempt 1: has 0 stone_axe, needed 1
+    [ERR] attempt 2: has 0 stone_axe, needed 1
+    [ERR] attempt 3: has 0 stone_axe, needed 1
+    [ERR] attempt 4: has 0 stone_axe, needed 1
+    [ERR] attempt 5: has 0 stone_axe, needed 1
+    [ERR] attempt 6: the bot died, so the task failed
+   => FAILED: has 0 stone_axe, needed 1 (6 attempts, 190.5s, budget left 35)
+
+== Task 22: obtain 1 wooden_pickaxe (survival: has no pickaxe any more (died, or it wore out): rebuilding the basics)
+   plan: obtain 1 wooden_pickaxe
+  - obtain 1 wooden_pickaxe
+    [ERR] attempt 1: has 0 wooden_pickaxe, needed 1
+    [OK ] attempt 2: has 1 wooden_pickaxe (needed 1)
+    saved skill obtainWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (2 attempts, 50.1s, budget left 33)
+
+== Task 23: obtain 1 stone_axe (llm: The player already has a wooden pickaxe and has access to stone blocks; crafting a stone axe is a logical next step to improve tool efficiency and prepare for mining deeper resources.)
+   plan: obtain 1 stone_axe
+  - obtain 1 stone_axe
+    [ERR] attempt 1: has 0 stone_axe, needed 1
+    [ERR] attempt 2: has 0 stone_axe, needed 1
+    [ERR] attempt 3: has 0 stone_axe, needed 1
+    [ERR] attempt 4: has 0 stone_axe, needed 1
+    [ERR] attempt 5: has 0 stone_axe, needed 1
+    [ERR] attempt 6: has 0 stone_axe, needed 1
+    [ERR] attempt 7: has 0 stone_axe, needed 1
+    [OK ] attempt 8: has 1 stone_axe (needed 1)
+    saved skill obtainStoneAxe
+   => SUCCESS: has 1 stone_axe (needed 1) (8 attempts, 173.6s, budget left 25)
+
+== Task 24: obtain 2 beef (survival: food 11/20, health 15/20 and nothing to eat)
+   plan: obtain 2 beef
+  - obtain 2 beef
+    [ERR] attempt 1: has 0 beef, needed 2
+    [ERR] attempt 2: has 0 beef, needed 2
+    [ERR] attempt 3: has 0 beef, needed 2
+    [ERR] attempt 4: has 0 beef, needed 2
+    [ERR] attempt 5: the bot died, so the task failed
+   => SUCCESS: no longer hungry (food 20/20), though has 0 beef, needed 2 (5 attempts, 94.7s, budget left 20)
+
+== Task 25: obtain 1 wooden_pickaxe (survival: has no pickaxe any more (died, or it wore out): rebuilding the basics)
+   plan: obtain 1 wooden_pickaxe
+  - obtain 1 wooden_pickaxe
+    [ERR] attempt 1: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 2: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 2: (rerun after interruption) has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 3: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 4: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 4: (rerun after interruption) has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 5: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 6: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 7: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 8: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 9: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 10: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 11: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 12: has 0 wooden_pickaxe, needed 1
+   replan: obtain 1 wooden_pickaxe
+   => FAILED: has 0 wooden_pickaxe, needed 1 (12 attempts, 373.4s, budget left 8)
+
+== Task 26: obtain 1 wooden_pickaxe (survival: has no pickaxe any more (died, or it wore out): rebuilding the basics)
+   plan: obtain 1 wooden_pickaxe
+  - obtain 1 wooden_pickaxe
+    [ERR] attempt 1: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 2: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 3: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 4: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 5: has 0 wooden_pickaxe, needed 1
+    [ERR] attempt 6: has 0 wooden_pickaxe, needed 1
+    [OK ] attempt 7: has 1 wooden_pickaxe (needed 1)
+    saved skill obtainWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (7 attempts, 147.8s, budget left 1)
+
+== Task 27: obtain 1 stone_sword (llm: Can be crafted from stone and sticks, which are already available in inventory, and improves combat capability before progressing to harder materials.)
+   plan: obtain 1 stone_sword
+  - obtain 1 stone_sword
+    [ERR] attempt 1: has 0 stone_sword, needed 1
+   => FAILED: has 0 stone_sword, needed 1 (1 attempts, 2.2s, budget left 0)
+
+Done: 17/27 tasks, 150/150 attempts, LLM 172 calls / 1397.8s. Logs: /home/deepesh/Desktop/craftmind/logs/20261206-224606_ext_no_planner_seed12345

@@ -1,0 +1,3 @@
+Run 20261130-113906_full_seed24680: model=qwen3:4b-instruct planner=llm budget=150 -> /home/deepesh/Desktop/craftmind/logs/20261130-113906_full_seed24680
+
+Stopped: Ollama not reachable at http://localhost:11434 (is `ollama serve` running?): <urlopen error [Errno 111] Connection refused>

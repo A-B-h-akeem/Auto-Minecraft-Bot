@@ -1,0 +1,11 @@
+name: no_skill_library
+model: "${EVAL_MODEL}"
+attempt_budget: 150           # same for every experiment (decided 2026-11-23)
+seeds: [12345, 67890, 24680]   # same as configs/game.yaml
+reset_world: per_run         # per_run | per_task (docs/interface.md §6)
+program_seconds: 20         # time limit per program (game max: program_timeout_seconds); smelting and multi-block mining get more
+planner: llm                 # llm (LLM plan, repaired by recipes) | recipe (recipes only) | none (no plan)
+use_curriculum: true
+use_skill_library: false
+use_self_correction: true
+use_body: true

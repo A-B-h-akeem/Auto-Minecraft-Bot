@@ -1,0 +1,9 @@
+# Fixed on Day 1. Do NOT change after Week 1.
+minecraft_version: "1.21.1"   # 1.21.x patch tested by Mineflayer 4.39 (same protocol as 1.21)
+online_mode: false
+difficulty: "easy"
+gamemode: survival
+world_seeds: [12345, 67890, 24680, 13579, 97531]   # last 2 added 2026-12-07 for 5-seed runs (CHANGELOG §31); indices 0-2 unchanged
+program_timeout_seconds: 60
+max_retries_per_task: 4
+observe_radius: 16           # blocks, for both nearby_blocks and nearby_entities

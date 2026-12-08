@@ -1,0 +1,328 @@
+Run 20261207-150926_full_seed97531: model=qwen3:4b-instruct planner=llm body=on budget=150 -> /home/deepesh/Desktop/craftmind/logs/20261207-150926_full_seed97531
+
+== Task 1: obtain 1 crafting_table (llm: A crafting table is needed to craft tools and items, and it can be built from wood, which is not yet available in inventory.)
+   plan: mine 1 oak_log | craft 4 oak_planks | craft 1 crafting_table
+  - mine 1 oak_log
+    [ERR] attempt 1: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 5: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 6: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 7: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 8: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 9: needed 1 more oak_log, got 0 (now 0)
+    [ERR] attempt 10: needed 1 more oak_log, got 0 (now 0)
+   replan: mine 1 oak_log | craft 4 oak_planks | craft 1 crafting_table
+   => FAILED: has 0 crafting_table, needed 1 (10 attempts, 202.0s, budget left 140)
+
+== Task 2: obtain 8 cobblestone (llm: Cobblestone is needed to craft stone tools, and it's available nearby as stone blocks, making it a logical next step after surviving the initial setup.)
+   plan: mine 3 oak_log | craft 12 oak_planks | craft 4 stick | *craft 1 crafting_table | *place a crafting_table on the ground near the bot | craft 1 wooden_pickaxe | mine 8 stone (drops cobblestone)
+  - mine 3 oak_log
+    [ERR] attempt 1: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 5: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 6: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 7: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 8: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 9: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 10: needed 3 more oak_log, got 0 (now 0)
+   replan: *mine 3 oak_log | craft 12 oak_planks | craft 1 crafting_table | place a crafting_table on the ground near the bot | *craft 4 stick | *craft 1 wooden_pickaxe | *mine 8 stone (drops cobblestone)
+  - mine 3 oak_log
+    [ERR] attempt 1: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 5: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 6: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 7: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 8: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 9: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 10: needed 3 more oak_log, got 0 (now 0)
+   replan: mine 3 oak_log | craft 12 oak_planks | craft 4 stick | *craft 1 crafting_table | *place a crafting_table on the ground near the bot | craft 1 wooden_pickaxe | mine 8 stone (drops cobblestone)
+  - mine 3 oak_log
+    [ERR] attempt 1: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 4: (rerun after interruption) needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 5: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 6: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 7: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 8: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 9: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 10: needed 3 more oak_log, got 0 (now 0)
+    [ERR] attempt 10: (rerun after interruption) needed 3 more oak_log, got 0 (now 0)
+   => FAILED: has 0 cobblestone, needed 8 (30 attempts, 704.2s, budget left 110)
+
+== Task 3: obtain 2 beef (survival: food 0/20, health 8/20 and nothing to eat)
+   plan: *mine 1 oak_log | *craft 4 oak_planks | craft 1 crafting_table | place a crafting_table on the ground near the bot | kill cow until you have 2 more beef
+  - mine 1 oak_log
+    rest (healed): 0 s, can't heal: food 0/20 and no food to eat
+    [ERR] attempt 1: the bot died, so the task failed
+   => SUCCESS: no longer hungry (food 20/20), though has 0 beef, needed 2 (1 attempts, 14.4s, budget left 109)
+
+== Task 4: obtain 4 oak_log (llm: Oak logs are nearby and essential for crafting wooden tools and sticks, which are needed before progressing to stone tools.)
+   plan: mine 8 oak_log | *craft 16 oak_planks | craft 1 crafting_table | place a crafting_table on the ground near the bot | *craft 4 stick | *craft 1 wooden_pickaxe | *mine 8 stone (drops cobblestone) | craft 1 furnace | place a furnace on the ground near the bot
+  - mine 8 oak_log
+    rest (day): 268 s, morning came
+    [ERR] attempt 1: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 5: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 6: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 7: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 8: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 9: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 10: needed 8 more oak_log, got 0 (now 0)
+    [ERR] attempt 11: needed 8 more oak_log, got 0 (now 0)
+   replan: mine 4 oak_log
+  - mine 4 oak_log
+    [ERR] attempt 1: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 5: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 6: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 7: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 8: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 9: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 10: needed 4 more oak_log, got 0 (now 0)
+   replan: mine 4 oak_log
+   => FAILED: has 0 oak_log, needed 4 (21 attempts, 727.3s, budget left 88)
+
+== Task 5: obtain 2 beef (survival: food 11/20, health 17/20 and nothing to eat)
+   plan: kill cow until you have 2 more beef
+  - kill cow until you have 2 more beef
+    [ERR] attempt 1: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 2: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 3: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 4: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 5: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 6: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 7: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 8: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 9: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 10: needed 2 more beef, got 0 (now 0)
+   replan: kill cow until you have 2 more beef
+   => SUCCESS: no longer hungry (food 15/20), though has 0 beef, needed 2 (10 attempts, 226.1s, budget left 78)
+
+== Task 6: obtain 1 wooden_sword (llm: A wooden sword can be crafted from sticks and wood, which are available or can be obtained from nearby jungle logs. It's a logical next step for defense in the night, especially with mobs nearby.)
+   plan: mine 2 jungle_log | craft 8 jungle_planks | craft 4 stick | craft 1 crafting_table | place a crafting_table on the ground near the bot | craft 1 wooden_sword
+  - mine 2 jungle_log
+    rest (day): 480 s, stopped after 480 s
+    [OK ] attempt 1: jungle_log: 0 -> 2 (needed +2)
+    saved skill mineJungleLog
+  - craft 8 jungle_planks
+    [OK ] attempt 1: jungle_planks: 0 -> 8 (needed +8)
+    saved skill craftJunglePlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - craft 1 crafting_table
+    [OK ] attempt 1: crafting_table: 0 -> 1 (needed +1)
+    saved skill craftCraftingTable
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 wooden_sword
+    [OK ] attempt 1: wooden_sword: 0 -> 1 (needed +1)
+    saved skill craftWoodenSword
+   => SUCCESS: has 1 wooden_sword (needed 1) (6 attempts, 523.7s, budget left 72)
+
+== Task 7: obtain 4 jungle_log (llm: Jungle log is available nearby and can be used to craft a wooden pickaxe, which is needed to mine stone efficiently.)
+   plan: mine 4 jungle_log
+  - mine 4 jungle_log
+    [OK ] attempt 1: jungle_log: 0 -> 5 (needed +4)
+    saved skill mineJungleLog
+   => SUCCESS: has 5 jungle_log (needed 4) (1 attempts, 32.8s, budget left 71)
+
+== Task 8: obtain 1 wooden_pickaxe (llm: Can be crafted from sticks and wood, available materials in inventory, and necessary for mining stone blocks next.)
+   plan: craft 4 jungle_planks | craft 1 wooden_pickaxe
+  - craft 4 jungle_planks
+    [OK ] attempt 1: jungle_planks: 0 -> 4 (needed +4)
+    saved skill craftJunglePlanks
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (2 attempts, 11.3s, budget left 69)
+
+== Task 9: obtain 1 stone_pickaxe (llm: Need to upgrade from wooden to stone tools to mine stone efficiently; stone_pickaxe is the most logical next step after having a wooden_pickaxe.)
+   plan: *mine 3 stone (drops cobblestone) | *craft 4 jungle_planks | *craft 4 stick | *craft 1 stone_pickaxe
+  - mine 3 stone (drops cobblestone)
+    [ERR] attempt 1: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 5: needed 3 more cobblestone, got 0 (now 0)
+   replan: *mine 3 stone (drops cobblestone) | *craft 4 jungle_planks | *craft 4 stick | *craft 1 stone_pickaxe
+   => FAILED: has 0 stone_pickaxe, needed 1 (5 attempts, 175.6s, budget left 64)
+
+== Task 10: obtain 1 stone_pickaxe (llm: The player has a wooden pickaxe and nearby stone blocks, so crafting a stone pickaxe is the next logical step to mine stone efficiently.)
+   plan: *mine 3 stone (drops cobblestone) | *craft 4 jungle_planks | *craft 4 stick | *craft 1 stone_pickaxe
+  - mine 3 stone (drops cobblestone)
+    [ERR] attempt 1: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more cobblestone, got 0 (now 0)
+   replan: *mine 3 stone (drops cobblestone) | *craft 4 jungle_planks | *craft 4 stick | *craft 1 stone_pickaxe
+   => FAILED: has 0 stone_pickaxe, needed 1 (4 attempts, 141.7s, budget left 60)
+
+== Task 11: obtain 1 crafting_table (llm: Needed to craft stone tools, and the crafting table is not yet available in inventory or nearby.)
+   plan: craft 4 jungle_planks | craft 1 crafting_table
+  - craft 4 jungle_planks
+    [OK ] attempt 1: jungle_planks: 1 -> 5 (needed +4)
+    saved skill craftJunglePlanks
+  - craft 1 crafting_table
+    [OK ] attempt 1: crafting_table: 0 -> 1 (needed +1)
+    saved skill craftCraftingTable
+   => SUCCESS: has 1 crafting_table (needed 1) (2 attempts, 6.9s, budget left 58)
+
+== Task 12: obtain 8 cobblestone (llm: Cobblestone is needed to craft stone tools, which are required for mining deeper resources like iron or diamonds. The player already has a wooden pickaxe but needs a stone one to efficiently mine stone blocks.)
+   plan: mine 8 stone (drops cobblestone)
+  - mine 8 stone (drops cobblestone)
+    [ERR] attempt 1: needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 2: needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 3: needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 4: needed 8 more cobblestone, got 0 (now 0)
+   replan: mine 8 stone (drops cobblestone)
+   => FAILED: has 0 cobblestone, needed 8 (4 attempts, 230.4s, budget left 54)
+
+== Task 13: obtain 4 coal (llm: Coal is needed to build a furnace, which is required to smelt items like iron ingots. Since the player has no furnace yet and needs to progress from wood to stone tools, acquiring coal is a logical next step.)
+   plan: mine 4 coal_ore (drops coal)
+  - mine 4 coal_ore (drops coal)
+    [ERR] attempt 1: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 2: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 3: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 4: needed 4 more coal, got 0 (now 0)
+   replan: mine 4 coal_ore (drops coal)
+  - mine 4 coal_ore (drops coal)
+    [ERR] attempt 1: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 2: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 3: needed 4 more coal, got 0 (now 0)
+    [ERR] attempt 4: needed 4 more coal, got 0 (now 0)
+   replan: mine 4 coal_ore (drops coal)
+   => FAILED: has 0 coal, needed 4 (8 attempts, 319.1s, budget left 46)
+
+== Task 14: obtain 2 beef (survival: food 12/20, health 17/20 and nothing to eat)
+   plan: kill cow until you have 2 more beef
+  - kill cow until you have 2 more beef
+    rest (day): 257 s, morning came
+    [ERR] attempt 1: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 2: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 3: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 4: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 5: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 6: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 7: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 8: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 9: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 10: needed 2 more beef, got 0 (now 0)
+   replan: kill cow until you have 2 more beef
+   => SUCCESS: no longer hungry (food 8/20), though has 0 beef, needed 2 (10 attempts, 470.6s, budget left 36)
+
+== Task 15: obtain 1 stone_sword (llm: After failing to make a stone_pickaxe, a stone_sword is a more accessible next tool to craft with available resources, and it can be used for defense while progressing toward mining.)
+   plan: mine 2 stone (drops cobblestone) | *place a crafting_table on the ground near the bot | craft 1 stone_sword
+  - mine 2 stone (drops cobblestone)
+    [ERR] attempt 1: needed 2 more cobblestone, got 0 (now 0)
+    [ERR] attempt 2: needed 2 more cobblestone, got 0 (now 0)
+    [ERR] attempt 3: needed 2 more cobblestone, got 0 (now 0)
+    [OK ] attempt 4: cobblestone: 0 -> 7 (needed +2)
+    saved skill mineStone
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 stone_sword
+    [OK ] attempt 1: stone_sword: 0 -> 1 (needed +1)
+    saved skill craftStoneSword
+   => SUCCESS: has 1 stone_sword (needed 1) (6 attempts, 121.6s, budget left 30)
+
+== Task 16: obtain 1 stone_axe (llm: The player has cobblestone and can craft a stone axe to improve tool efficiency, which is a logical next step after having stone tools and before progressing to iron tools.)
+   plan: *craft 4 jungle_planks | *craft 4 stick | *craft 1 stone_axe
+  - craft 4 jungle_planks
+    [OK ] attempt 1: jungle_planks: 1 -> 5 (needed +4)
+    saved skill craftJunglePlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - craft 1 stone_axe
+    [OK ] attempt 1: stone_axe: 0 -> 1 (needed +1)
+    saved skill craftStoneAxe
+   => SUCCESS: has 1 stone_axe (needed 1) (3 attempts, 10.1s, budget left 27)
+
+== Task 17: obtain 4 cobblestone (llm: Need more cobblestone to craft stone tools, and it's available nearby and in inventory.)
+   plan: mine 2 stone (drops cobblestone)
+  - mine 2 stone (drops cobblestone)
+    [OK ] attempt 1: cobblestone: 2 -> 4 (needed +2)
+    saved skill mineStone
+   => SUCCESS: has 4 cobblestone (needed 4) (1 attempts, 17.5s, budget left 26)
+
+== Task 18: obtain 4 torch (llm: Torch is needed for lighting and safety in the dark, and it's easy to craft with available materials like sticks and charcoal (implied from nearby resources).)
+   plan: *mine 1 coal_ore (drops coal) | *craft 4 torch
+  - mine 1 coal_ore (drops coal)
+    [ERR] attempt 1: needed 1 more coal, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more coal, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more coal, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more coal, got 0 (now 0)
+   replan: mine 1 coal_ore (drops coal) | craft 4 torch
+  - mine 1 coal_ore (drops coal)
+    [ERR] attempt 1: needed 1 more coal, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more coal, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more coal, got 0 (now 0)
+    [OK ] attempt 4: coal: 0 -> 1 (needed +1)
+    saved skill mineCoalOre
+  - craft 4 torch
+    [OK ] attempt 1: torch: 0 -> 4 (needed +4)
+    saved skill craftTorch
+   => SUCCESS: has 4 torch (needed 4) (9 attempts, 213.9s, budget left 17)
+
+== Task 19: obtain 1 wooden_pickaxe (survival: has no pickaxe any more (died, or it wore out): rebuilding the basics)
+   plan: craft 4 jungle_planks | craft 4 stick | craft 1 wooden_pickaxe
+  - craft 4 jungle_planks
+    [OK ] attempt 1: jungle_planks: 3 -> 7 (needed +4)
+    saved skill craftJunglePlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 1 -> 5 (needed +4)
+    saved skill craftStick
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (3 attempts, 24.2s, budget left 14)
+
+== Task 20: obtain 4 coal (llm: Coal is needed to build a furnace, which is required to smelt iron and create iron tools. It's available nearby and not yet collected, making it a logical next step.)
+   plan: mine 4 coal_ore (drops coal)
+  - mine 4 coal_ore (drops coal)
+    [ERR] attempt 1: needed 4 more coal, got 1 (now 1)
+    [ERR] attempt 2: needed 4 more coal, got 1 (now 1)
+    [ERR] attempt 3: needed 4 more coal, got 1 (now 1)
+    [ERR] attempt 4: needed 4 more coal, got 1 (now 1)
+    [ERR] attempt 5: needed 4 more coal, got 1 (now 1)
+   replan: *mine 3 coal_ore (drops coal)
+  - mine 3 coal_ore (drops coal)
+    [ERR] attempt 1: needed 3 more coal, got 0 (now 1)
+    [ERR] attempt 2: needed 3 more coal, got 0 (now 1)
+    [ERR] attempt 3: needed 3 more coal, got 0 (now 1)
+    [ERR] attempt 4: needed 3 more coal, got 0 (now 1)
+   replan: *mine 3 coal_ore (drops coal)
+   => FAILED: has 1 coal, needed 4 (9 attempts, 352.3s, budget left 5)
+
+== Task 21: obtain 3 iron_ingot (llm: Need iron to craft iron tools, which are required for mining deeper ores like iron ore. Iron ingots can be obtained by smelting iron ore, which is nearby.)
+   plan: *craft 1 furnace | *place a furnace on the ground near the bot | *craft 1 stone_pickaxe | *mine 3 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - craft 1 furnace
+    [ERR] attempt 1: needed 1 more furnace, got 0 (now 0)
+    [OK ] attempt 2: furnace: 0 -> 2 (needed +1)
+    saved skill craftFurnace
+  - place a furnace on the ground near the bot
+    [OK ] attempt 1: a furnace is placed nearby
+    saved skill placeFurnace
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+   => FAILED: has 0 iron_ingot, needed 3 (5 attempts, 76.6s, budget left 0)
+
+Done: 12/21 tasks, 150/150 attempts, LLM 209 calls / 857.3s. Logs: /home/deepesh/Desktop/craftmind/logs/20261207-150926_full_seed97531

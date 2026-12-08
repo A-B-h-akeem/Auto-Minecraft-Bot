@@ -1,0 +1,84 @@
+Run 20261130-113906_full_seed67890: model=qwen3:4b-instruct planner=llm budget=150 -> /home/deepesh/Desktop/craftmind/logs/20261130-113906_full_seed67890
+
+== Task 1: obtain 1 jungle_log (llm: Jungle log is available and can be used to craft wooden tools or sticks, which are essential for progression.)
+   plan: mine 1 jungle_log
+  - mine 1 jungle_log
+    [OK ] attempt 1: jungle_log: 0 -> 1 (needed +1)
+    saved skill mineJungleLog
+   => SUCCESS: has 1 jungle_log (needed 1) (1 attempts, 22.7s, budget left 149)
+
+== Task 2: obtain 1 wooden_pickaxe (llm: A wooden pickaxe can be crafted from sticks and jungle logs, and is necessary to mine stone blocks, which are required for stone tools.)
+   plan: mine 2 jungle_log | craft 12 jungle_planks | craft 4 stick | craft 1 crafting_table | place a crafting_table on the ground near the bot | craft 1 wooden_pickaxe
+  - mine 2 jungle_log
+    [OK ] attempt 1: jungle_log: 1 -> 3 (needed +2)
+    saved skill mineJungleLog
+  - craft 12 jungle_planks
+    [OK ] attempt 1: jungle_planks: 0 -> 12 (needed +12)
+    saved skill craftJunglePlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - craft 1 crafting_table
+    [OK ] attempt 1: crafting_table: 0 -> 1 (needed +1)
+    saved skill craftCraftingTable
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (6 attempts, 25.8s, budget left 143)
+
+== Task 3: obtain 1 stone_pickaxe (llm: Need a stone tool to mine stone efficiently; stone_pickaxe is next logical step after wooden pickaxe, and stone can be obtained from mining dirt or stone blocks.)
+   plan: *mine 3 stone (drops cobblestone) | *craft 1 stone_pickaxe
+  - mine 3 stone (drops cobblestone)
+    [ERR] attempt 1: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more cobblestone, got 0 (now 0)
+    [CHK] attempt 4: not run: exploreUntil('up'): direction must be 'north', 'south', 'east', 'west' or 'down'
+    [ERR] attempt 5: needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 5: (rerun after interruption) needed 3 more cobblestone, got 0 (now 0)
+    [ERR] attempt 5: (rerun after interruption) needed 3 more cobblestone, got 0 (now 0)
+   replan: *mine 3 stone (drops cobblestone) | *craft 1 stone_pickaxe
+   => FAILED: has 0 stone_pickaxe, needed 1 (5 attempts, 140.7s, budget left 138)
+
+== Task 4: obtain 1 crafting_table (llm: Needed to craft stone tools from stone, and crafting_table is required to craft stone_pickaxe and other tools.)
+   plan: mine 1 jungle_log | craft 4 jungle_planks | craft 1 crafting_table
+  - mine 1 jungle_log
+    [ERR] attempt 1: needed 1 more jungle_log, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) needed 1 more jungle_log, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) needed 1 more jungle_log, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more jungle_log, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more jungle_log, got 0 (now 0)
+    [OK ] attempt 4: jungle_log: 0 -> 1 (needed +1)
+    saved skill mineJungleLog
+  - craft 4 jungle_planks
+    [OK ] attempt 1: jungle_planks: 3 -> 7 (needed +4)
+    saved skill craftJunglePlanks
+  - craft 1 crafting_table
+    [OK ] attempt 1: crafting_table: 0 -> 1 (needed +1)
+    saved skill craftCraftingTable
+   => SUCCESS: has 1 crafting_table (needed 1) (6 attempts, 49.1s, budget left 132)
+
+== Task 5: obtain 8 cobblestone (llm: Cobblestone is needed to craft stone tools, and it can be mined from stone blocks nearby, making it a logical next step after having a wooden pickaxe.)
+   plan: mine 8 stone (drops cobblestone)
+  - mine 8 stone (drops cobblestone)
+    [ERR] attempt 1: needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 2: needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 3: needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 4: needed 8 more cobblestone, got 0 (now 0)
+   replan: mine 8 stone (drops cobblestone)
+  - mine 8 stone (drops cobblestone)
+    [ERR] attempt 1: needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 2: needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 3: needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 3: (rerun after interruption) needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 3: (rerun after interruption) needed 8 more cobblestone, got 0 (now 0)
+    [ERR] attempt 4: needed 8 more cobblestone, got 0 (now 0)
+   replan: mine 8 stone (drops cobblestone)
+  - mine 8 stone (drops cobblestone)
+    [ERR] attempt 1: needed 8 more cobblestone, got 0 (now 0)
+
+Stopped: Ollama not reachable at http://localhost:11434 (is `ollama serve` running?): <urlopen error [Errno 111] Connection refused>

@@ -1,0 +1,146 @@
+{
+    "schema_version": 1,
+    "success": false,
+    "timed_out": true,
+    "duration_ms": 5006,
+    "error": {
+        "type": "Timeout",
+        "message": "Program exceeded 5000 ms and was stopped.",
+        "line": null,
+        "stack": null
+    },
+    "events": [
+        {
+            "t_ms": 1,
+            "type": "log",
+            "text": "starting"
+        }
+    ],
+    "inventory_delta": {},
+    "observation": {
+        "schema_version": 1,
+        "tick": 10900,
+        "position": {
+            "x": 74.4,
+            "y": 101.7,
+            "z": -34.5
+        },
+        "dimension": "overworld",
+        "biome": "dark_forest",
+        "health": 20,
+        "food": 20,
+        "time_of_day": 1000,
+        "is_night": false,
+        "inventory": {
+            "oak_log": 3
+        },
+        "equipped": "oak_log",
+        "nearby_blocks": {
+            "stone": {
+                "count": 5774,
+                "nearest": {
+                    "x": 76,
+                    "y": 101,
+                    "z": -35
+                }
+            },
+            "andesite": {
+                "count": 440,
+                "nearest": {
+                    "x": 78,
+                    "y": 105,
+                    "z": -34
+                }
+            },
+            "clay": {
+                "count": 263,
+                "nearest": {
+                    "x": 73,
+                    "y": 95,
+                    "z": -40
+                }
+            },
+            "granite": {
+                "count": 239,
+                "nearest": {
+                    "x": 76,
+                    "y": 98,
+                    "z": -33
+                }
+            },
+            "dirt": {
+                "count": 218,
+                "nearest": {
+                    "x": 78,
+                    "y": 105,
+                    "z": -35
+                }
+            },
+            "gravel": {
+                "count": 98,
+                "nearest": {
+                    "x": 72,
+                    "y": 104,
+                    "z": -40
+                }
+            },
+            "coal_ore": {
+                "count": 26,
+                "nearest": {
+                    "x": 74,
+                    "y": 98,
+                    "z": -43
+                }
+            },
+            "grass_block": {
+                "count": 24,
+                "nearest": {
+                    "x": 75,
+                    "y": 97,
+                    "z": -32
+                }
+            },
+            "copper_ore": {
+                "count": 23,
+                "nearest": {
+                    "x": 76,
+                    "y": 107,
+                    "z": -32
+                }
+            },
+            "iron_ore": {
+                "count": 15,
+                "nearest": {
+                    "x": 82,
+                    "y": 100,
+                    "z": -36
+                }
+            },
+            "vine": {
+                "count": 8,
+                "nearest": {
+                    "x": 71,
+                    "y": 104,
+                    "z": -44
+                }
+            },
+            "moss_block": {
+                "count": 1,
+                "nearest": {
+                    "x": 85,
+                    "y": 104,
+                    "z": -27
+                }
+            },
+            "short_grass": {
+                "count": 1,
+                "nearest": {
+                    "x": 85,
+                    "y": 105,
+                    "z": -27
+                }
+            }
+        },
+        "nearby_entities": []
+    }
+}

@@ -1,0 +1,53 @@
+Starting Minecraft 1.21.1 | seed 24680 | difficulty easy | port 25565
+Starting net.minecraft.server.Main
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/deepesh/Desktop/craftmind/server/libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/home/deepesh/Desktop/craftmind/server/libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[21:53:24] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[21:53:25] [ServerMain/INFO]: No existing world data, creating new world
+[21:53:25] [ServerMain/INFO]: Loaded 1290 recipes
+[21:53:25] [ServerMain/INFO]: Loaded 1399 advancements
+[21:53:26] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[21:53:26] [Server thread/INFO]: Loading properties
+[21:53:26] [Server thread/INFO]: Default game type: SURVIVAL
+[21:53:26] [Server thread/INFO]: Generating keypair
+[21:53:26] [Server thread/INFO]: Starting Minecraft server on *:25565
+[21:53:26] [Server thread/INFO]: Using epoll channel type
+[21:53:26] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:53:26] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[21:53:26] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:53:26] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:53:26] [Server thread/INFO]: Preparing level "world-seed24680"
+[21:53:28] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[21:53:28] [Worker-Main-10/INFO]: Preparing spawn area: 2%
+[21:53:28] [Worker-Main-9/INFO]: Preparing spawn area: 2%
+[21:53:29] [Worker-Main-15/INFO]: Preparing spawn area: 18%
+[21:53:29] [Worker-Main-13/INFO]: Preparing spawn area: 51%
+[21:53:29] [Server thread/INFO]: Time elapsed: 1816 ms
+[21:53:29] [Server thread/INFO]: Done (3.732s)! For help, type "help"
+[21:53:31] [Server thread/INFO]: CraftMindBot[/172.17.0.2:34358] logged in with entity id 11 at (-19.5, 68.0, 25.5)
+[21:53:31] [Server thread/INFO]: CraftMindBot joined the game
+[21:55:26] [Server thread/INFO]: CraftMindBot has made the advancement [Stone Age]
+[21:55:44] [Server thread/INFO]: CraftMindBot has made the advancement [Getting an Upgrade]
+[22:08:20] [Server thread/INFO]: CraftMindBot has made the advancement [Acquire Hardware]
+[22:08:57] [Server thread/INFO]: CraftMindBot has made the advancement [Isn't It Iron Pick]
+[22:19:40] [Server thread/INFO]: CraftMindBot has made the advancement [Suit Up]
+[22:46:03] [Server thread/INFO]: CraftMindBot lost connection: Disconnected
+[22:46:03] [Server thread/INFO]: CraftMindBot left the game
+[22:46:04] [Server thread/INFO]: Stopping the server
+[22:46:04] [Server thread/INFO]: Stopping server
+[22:46:04] [Server thread/INFO]: Saving players
+[22:46:04] [Server thread/INFO]: Saving worlds
+[22:46:04] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world-seed24680]'/minecraft:overworld
+[22:46:06] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world-seed24680]'/minecraft:the_end
+[22:46:06] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world-seed24680]'/minecraft:the_nether
+[22:46:06] [Server thread/INFO]: ThreadedAnvilChunkStorage (world-seed24680): All chunks are saved
+[22:46:06] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:46:06] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:46:06] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved

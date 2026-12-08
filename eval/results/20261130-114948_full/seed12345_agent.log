@@ -1,0 +1,405 @@
+Run 20261130-114948_full_seed12345: model=qwen3:4b-instruct planner=llm budget=150 -> /home/deepesh/Desktop/craftmind/logs/20261130-114948_full_seed12345
+
+== Task 1: obtain 1 crafting_table (llm: Needed to craft tools from wood, and dark_oak_log is available; crafting_table is the first essential item to build tools.)
+   plan: mine 1 dark_oak_log | craft 4 dark_oak_planks | craft 1 crafting_table
+  - mine 1 dark_oak_log
+    [OK ] attempt 1: dark_oak_log: 0 -> 2 (needed +1)
+    saved skill mineDarkOakLog
+  - craft 4 dark_oak_planks
+    [OK ] attempt 1: dark_oak_planks: 0 -> 4 (needed +4)
+    saved skill craftDarkOakPlanks
+  - craft 1 crafting_table
+    [OK ] attempt 1: crafting_table: 0 -> 1 (needed +1)
+    saved skill craftCraftingTable
+   => SUCCESS: has 1 crafting_table (needed 1) (3 attempts, 16.6s, budget left 147)
+
+== Task 2: obtain 8 stick (llm: Sticks are essential for crafting tools and weapons, and they can be made from logs. Since dark_oak_log is available, crafting sticks is a simple and necessary next step before progressing to tools.)
+   plan: craft 4 dark_oak_planks | craft 8 stick
+  - craft 4 dark_oak_planks
+    [OK ] attempt 1: dark_oak_planks: 0 -> 4 (needed +4)
+    saved skill craftDarkOakPlanks
+  - craft 8 stick
+    [OK ] attempt 1: stick: 0 -> 8 (needed +8)
+    saved skill craftStick
+   => SUCCESS: has 8 stick (needed 8) (2 attempts, 6.2s, budget left 145)
+
+== Task 3: obtain 4 dark_oak_log (fallback)
+   plan: mine 4 dark_oak_log
+  - mine 4 dark_oak_log
+    [OK ] attempt 1: dark_oak_log: 0 -> 5 (needed +4)
+    saved skill mineDarkOakLog
+   => SUCCESS: has 5 dark_oak_log (needed 4) (1 attempts, 22.1s, budget left 144)
+
+== Task 4: obtain 1 wooden_pickaxe (fallback)
+   plan: craft 4 dark_oak_planks | place a crafting_table on the ground near the bot | craft 1 wooden_pickaxe
+  - craft 4 dark_oak_planks
+    [OK ] attempt 1: dark_oak_planks: 0 -> 4 (needed +4)
+    saved skill craftDarkOakPlanks
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+    saved skill placeCraftingTable
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (3 attempts, 11.8s, budget left 141)
+
+== Task 5: obtain 8 cobblestone (llm: Cobblestone is needed to craft stone tools, which are required for mining deeper resources like stone and iron. It's a logical next step after having wooden tools and is available nearby via mining dirt or stone blocks.)
+   plan: mine 8 stone (drops cobblestone)
+  - mine 8 stone (drops cobblestone)
+    [ERR] attempt 1: needed 8 more cobblestone, got 7 (now 7)
+    [OK ] attempt 2: cobblestone: 0 -> 8 (needed +8)
+    saved skill mineStone
+   => SUCCESS: has 8 cobblestone (needed 8) (2 attempts, 63.8s, budget left 139)
+
+== Task 6: obtain 1 stone_pickaxe (llm: Need to upgrade from wooden to stone tools for mining stone and deeper ores; stone_pickaxe is the most logical next step after wooden_pickaxe.)
+   plan: craft 1 stone_pickaxe
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+   => SUCCESS: has 1 stone_pickaxe (needed 1) (1 attempts, 8.9s, budget left 138)
+
+== Task 7: obtain 1 stone_axe (llm: Needed to efficiently chop down trees and clear more space; stone_axe is more effective than wooden_axe and can be crafted with available stone and sticks.)
+   plan: craft 1 stone_axe
+  - craft 1 stone_axe
+    [OK ] attempt 1: stone_axe: 0 -> 1 (needed +1)
+    saved skill craftStoneAxe
+   => SUCCESS: has 1 stone_axe (needed 1) (1 attempts, 6.9s, budget left 137)
+
+== Task 8: obtain 1 coal_ore (llm: Coal ore is nearby and needed to craft a furnace, which is essential for smelting and progressing to iron tools.)
+   plan: FAILED (don't know how to obtain coal_ore)
+   => FAILED: has 0 coal_ore, needed 1 (0 attempts, 1.7s, budget left 137)
+
+== Task 9: obtain 1 stone_sword (llm: Can be crafted with stone and stick, available materials, and improves combat capability before progressing to iron tools.)
+   plan: craft 1 stone_sword
+  - craft 1 stone_sword
+    [OK ] attempt 1: stone_sword: 0 -> 1 (needed +1)
+    saved skill craftStoneSword
+   => SUCCESS: has 1 stone_sword (needed 1) (1 attempts, 9.1s, budget left 136)
+
+== Task 10: obtain 1 iron_ore (llm: Available nearby and essential for crafting iron tools next, avoiding already failed coal_ore attempt)
+   plan: FAILED (don't know how to obtain iron_ore)
+   => FAILED: has 0 iron_ore, needed 1 (0 attempts, 4.3s, budget left 136)
+
+== Task 11: obtain 1 coal_ore (llm: Coal ore is nearby and can be mined with the stone pickaxe to craft a furnace, which is essential for smelting and progressing to iron tools.)
+   plan: FAILED (don't know how to obtain coal_ore)
+   => FAILED: has 0 coal_ore, needed 1 (0 attempts, 5.9s, budget left 136)
+
+== Task 12: obtain 1 iron_ore (llm: Iron ore is nearby and can be mined with the stone pickaxe to craft raw iron, which is needed for iron tools and further progression.)
+   plan: FAILED (don't know how to obtain iron_ore)
+   => FAILED: has 0 iron_ore, needed 1 (0 attempts, 4.3s, budget left 136)
+
+== Task 13: obtain 4 stick (fallback)
+   plan: craft 4 dark_oak_planks | craft 4 stick
+  - craft 4 dark_oak_planks
+    [OK ] attempt 1: dark_oak_planks: 1 -> 5 (needed +4)
+    saved skill craftDarkOakPlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 1 -> 5 (needed +4)
+    saved skill craftStick
+   => SUCCESS: has 5 stick (needed 4) (2 attempts, 7.9s, budget left 134)
+
+== Task 14: obtain 1 wooden_sword (fallback)
+   plan: craft 1 wooden_sword
+  - craft 1 wooden_sword
+    [OK ] attempt 1: wooden_sword: 0 -> 1 (needed +1)
+    saved skill craftWoodenSword
+   => SUCCESS: has 1 wooden_sword (needed 1) (1 attempts, 5.6s, budget left 133)
+
+== Task 15: obtain 1 furnace (fallback)
+   plan: mine 16 stone (drops cobblestone) | craft 2 furnace | place a furnace on the ground near the bot
+  - mine 16 stone (drops cobblestone)
+    [OK ] attempt 1: cobblestone: 0 -> 20 (needed +16)
+    saved skill mineStone
+  - craft 2 furnace
+    [OK ] attempt 1: furnace: 0 -> 2 (needed +2)
+    saved skill craftFurnace
+   => SUCCESS: has 2 furnace (needed 1) (2 attempts, 65.4s, budget left 131)
+
+== Task 16: obtain 4 coal (llm: Coal is needed to fuel the furnace for smelting, and it's nearby. Smelting coal is a simple next step to progress toward making tools.)
+   plan: mine 4 coal_ore (drops coal)
+  - mine 4 coal_ore (drops coal)
+    [ERR] attempt 1: needed 4 more coal, got 2 (now 2)
+    [OK ] attempt 2: coal: 0 -> 5 (needed +4)
+    saved skill mineCoalOre
+   => SUCCESS: has 5 coal (needed 4) (2 attempts, 71.0s, budget left 129)
+
+== Task 17: obtain 4 torch (llm: Torch is essential for lighting up dark areas and preventing night mobs, and it can be crafted with sticks and coal, both of which are already available in inventory.)
+   plan: craft 4 torch
+  - craft 4 torch
+    [OK ] attempt 1: torch: 0 -> 4 (needed +4)
+    saved skill craftTorch
+   => SUCCESS: has 4 torch (needed 4) (1 attempts, 11.5s, budget left 128)
+
+== Task 18: obtain 1 iron_pickaxe (llm: Needed to mine iron ore efficiently after already failing to extract it; iron pickaxe is essential for breaking iron ore.)
+   plan: place a furnace on the ground near the bot | mine 3 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_pickaxe
+  - place a furnace on the ground near the bot
+    [OK ] attempt 1: a furnace is placed nearby
+    saved skill placeFurnace
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 1 (now 1)
+    [ERR] attempt 2: needed 3 more raw_iron, got 2 (now 2)
+    [OK ] attempt 3: raw_iron: 0 -> 3 (needed +3)
+    saved skill mineIronOre
+  - smelt 3 raw_iron into iron_ingot using coal as fuel
+    [OK ] attempt 1: iron_ingot: 0 -> 3 (needed +3)
+    saved skill smeltIronIngot
+  - craft 1 iron_pickaxe
+    [OK ] attempt 1: iron_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftIronPickaxe
+   => SUCCESS: has 1 iron_pickaxe (needed 1) (6 attempts, 150.8s, budget left 122)
+
+== Task 19: obtain 3 iron_ingot (llm: The player has an iron pickaxe and can mine iron ore, so the next logical step is to smelt iron ore into iron ingots to progress to iron tools.)
+   plan: *mine 1 raw_iron_block | craft 9 raw_iron | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 1 raw_iron_block
+    [ERR] attempt 1: needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 5: needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 6: needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 7: needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 8: needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 8: (rerun after interruption) needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 8: (rerun after interruption) needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 9: needed 1 more raw_iron_block, got 0 (now 0)
+    [ERR] attempt 10: needed 1 more raw_iron_block, got 0 (now 0)
+   replan: mine 3 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: (rerun after interruption) needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: (rerun after interruption) needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 5: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 6: needed 3 more raw_iron, got 0 (now 0)
+   replan: *mine 3 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: (rerun after interruption) needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: (rerun after interruption) needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more raw_iron, got 0 (now 0)
+   => FAILED: has 0 iron_ingot, needed 3 (20 attempts, 459.0s, budget left 102)
+
+== Task 20: obtain 3 raw_iron (fallback)
+   plan: mine 3 iron_ore (drops raw_iron)
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 4: needed 3 more raw_iron, got 0 (now 0)
+   replan: mine 3 iron_ore (drops raw_iron)
+   => FAILED: has 0 raw_iron, needed 3 (4 attempts, 83.1s, budget left 98)
+
+== Task 21: obtain 1 copper_ingot (llm: Raw copper is available in inventory and can be smelted in the furnace to create copper ingots, which are useful for crafting tools and armor, and are a logical next step before progressing to iron or diamonds.)
+   plan: smelt 1 raw_copper into copper_ingot using coal as fuel
+  - smelt 1 raw_copper into copper_ingot using coal as fuel
+    [ERR] attempt 1: needed 1 more copper_ingot, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) needed 1 more copper_ingot, got 0 (now 0)
+    [OK ] attempt 1: (rerun after interruption) copper_ingot: 0 -> 1 (needed +1)
+    saved skill smeltCopperIngot
+   => SUCCESS: has 1 copper_ingot (needed 1) (1 attempts, 29.4s, budget left 97)
+
+== Task 22: obtain 3 raw_iron (fallback)
+   plan: mine 3 iron_ore (drops raw_iron)
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 2: (rerun after interruption) needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 3: needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 3: (rerun after interruption) needed 3 more raw_iron, got 0 (now 0)
+    [ERR] attempt 4: the bot died, so the task failed
+   => FAILED: has 0 raw_iron, needed 3 (4 attempts, 141.6s, budget left 93)
+
+== Task 23: obtain 1 wooden_pickaxe (survival: lost its tools (died): rebuilding the basics)
+   plan: mine 2 dark_oak_log | craft 8 dark_oak_planks | craft 4 stick | craft 1 wooden_pickaxe
+  - mine 2 dark_oak_log
+    [OK ] attempt 1: dark_oak_log: 0 -> 2 (needed +2)
+    saved skill mineDarkOakLog
+  - craft 8 dark_oak_planks
+    [OK ] attempt 1: dark_oak_planks: 0 -> 8 (needed +8)
+    saved skill craftDarkOakPlanks
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftWoodenPickaxe
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (4 attempts, 32.5s, budget left 89)
+
+== Task 24: obtain 1 iron_axe (llm: The player already has a wooden pickaxe and has progressed to iron tools, so crafting an iron axe is a logical next step to expand toolset for efficient wood and stone cutting.)
+   plan: *mine 3 stone (drops cobblestone) | *craft 1 stone_pickaxe | mine 3 iron_ore (drops raw_iron) | *mine 1 oak_log | *craft 4 oak_planks | smelt 3 raw_iron into iron_ingot using oak_planks as fuel | *craft 4 stick | craft 1 iron_axe
+  - mine 3 stone (drops cobblestone)
+    [OK ] attempt 1: cobblestone: 0 -> 4 (needed +3)
+    saved skill mineStone
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 1 (now 1)
+    [ERR] attempt 2: needed 3 more raw_iron, got 2 (now 2)
+    [ERR] attempt 3: needed 3 more raw_iron, got 2 (now 2)
+    [ERR] attempt 4: needed 3 more raw_iron, got 2 (now 2)
+    [ERR] attempt 5: needed 3 more raw_iron, got 2 (now 2)
+    [ERR] attempt 6: needed 3 more raw_iron, got 2 (now 2)
+    [ERR] attempt 7: needed 3 more raw_iron, got 2 (now 2)
+    [ERR] attempt 8: needed 3 more raw_iron, got 2 (now 2)
+    [ERR] attempt 9: needed 3 more raw_iron, got 2 (now 2)
+    [ERR] attempt 10: needed 3 more raw_iron, got 2 (now 2)
+   replan: *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel | *craft 4 stick | *craft 1 iron_axe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 3: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 4: needed 1 more raw_iron, got 0 (now 2)
+   replan: craft 4 stick | craft 1 stone_pickaxe | mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_axe
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+    saved skill craftStick
+  - craft 1 stone_pickaxe
+    [ERR] attempt 1: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 5: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 6: needed 1 more stone_pickaxe, got 0 (now 0)
+   => FAILED: has 0 iron_axe, needed 1 (23 attempts, 523.3s, budget left 66)
+
+== Task 25: obtain 4 oak_log (fallback)
+   plan: mine 4 oak_log
+  - mine 4 oak_log
+    [ERR] attempt 1: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 5: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 6: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 7: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 8: needed 4 more oak_log, got 0 (now 0)
+   replan: mine 4 oak_log
+   => FAILED: has 0 oak_log, needed 4 (8 attempts, 166.9s, budget left 58)
+
+== Task 26: obtain 1 wooden_pickaxe (survival: lost its tools (died): rebuilding the basics)
+   plan: mine 1 dark_oak_log | craft 4 dark_oak_planks | craft 1 wooden_pickaxe
+  - mine 1 dark_oak_log
+    rest (day): 415 s, morning came
+    [ERR] attempt 1: needed 1 more dark_oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more dark_oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more dark_oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more dark_oak_log, got 0 (now 0)
+    [ERR] attempt 5: needed 1 more dark_oak_log, got 0 (now 0)
+   replan: mine 1 dark_oak_log | craft 4 dark_oak_planks | craft 1 wooden_pickaxe
+   => FAILED: has 0 wooden_pickaxe, needed 1 (5 attempts, 528.6s, budget left 53)
+
+== Task 27: obtain 2 cooked_beef (survival: food 12/20, health 20/20 and nothing to eat)
+   plan: *kill cow until you have 2 more beef | smelt 2 beef into cooked_beef using coal as fuel
+  - kill cow until you have 2 more beef
+    [ERR] attempt 1: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 2: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 3: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 4: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 5: needed 2 more beef, got 0 (now 0)
+   replan: kill cow until you have 2 more beef | smelt 2 beef into cooked_beef using coal as fuel
+  - kill cow until you have 2 more beef
+    [ERR] attempt 1: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 2: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 3: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 4: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 5: needed 2 more beef, got 0 (now 0)
+   replan: kill cow until you have 2 more beef | smelt 2 beef into cooked_beef using coal as fuel
+   => FAILED: has 0 cooked_beef, needed 2 (10 attempts, 236.7s, budget left 43)
+
+== Task 28: obtain 2 cooked_beef (survival: food 9/20, health 20/20 and nothing to eat)
+   plan: kill cow until you have 2 more beef | smelt 2 beef into cooked_beef using coal as fuel
+  - kill cow until you have 2 more beef
+    [ERR] attempt 1: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 2: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 3: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 4: needed 2 more beef, got 0 (now 0)
+    [ERR] attempt 5: needed 2 more beef, got 0 (now 0)
+   replan: kill cow until you have 2 more beef | smelt 2 beef into cooked_beef using coal as fuel
+   => FAILED: has 0 cooked_beef, needed 2 (5 attempts, 117.3s, budget left 38)
+
+== Task 29: obtain 1 wooden_pickaxe (survival: lost its tools (died): rebuilding the basics)
+   plan: mine 1 dark_oak_log | craft 4 dark_oak_planks | craft 1 wooden_pickaxe
+  - mine 1 dark_oak_log
+    [ERR] attempt 1: needed 1 more dark_oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more dark_oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more dark_oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more dark_oak_log, got 0 (now 0)
+   replan: mine 1 dark_oak_log | craft 4 dark_oak_planks | craft 1 wooden_pickaxe
+   => FAILED: has 0 wooden_pickaxe, needed 1 (4 attempts, 90.1s, budget left 34)
+
+== Task 30: obtain 1 stone_pickaxe (survival: lost its tools (died): rebuilding the basics)
+   plan: craft 1 stone_pickaxe
+  - craft 1 stone_pickaxe
+    [ERR] attempt 1: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 5: needed 1 more stone_pickaxe, got 0 (now 0)
+   replan: craft 1 stone_pickaxe
+   => FAILED: has 0 stone_pickaxe, needed 1 (5 attempts, 123.1s, budget left 29)
+
+== Task 31: obtain 1 stone_pickaxe (survival: lost its tools (died): rebuilding the basics)
+   plan: craft 1 stone_pickaxe
+  - craft 1 stone_pickaxe
+    [ERR] attempt 1: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more stone_pickaxe, got 0 (now 0)
+   replan: craft 1 stone_pickaxe
+  - craft 1 stone_pickaxe
+    [ERR] attempt 1: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more stone_pickaxe, got 0 (now 0)
+   replan: craft 1 stone_pickaxe
+  - craft 1 stone_pickaxe
+    [ERR] attempt 1: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more stone_pickaxe, got 0 (now 0)
+   => FAILED: has 0 stone_pickaxe, needed 1 (12 attempts, 283.4s, budget left 17)
+
+== Task 32: obtain 4 oak_log (fallback)
+   plan: mine 4 oak_log
+  - mine 4 oak_log
+    rest (day): 233 s, morning came
+    [ERR] attempt 1: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 2: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 3: needed 4 more oak_log, got 0 (now 0)
+    [ERR] attempt 4: needed 4 more oak_log, got 0 (now 0)
+   replan: mine 4 oak_log
+   => FAILED: has 0 oak_log, needed 4 (4 attempts, 367.2s, budget left 13)
+
+== Task 33: obtain 3 iron_ingot (llm: The player has raw_iron in inventory and nearby copper_ore, suggesting access to iron sources. Crafting iron ingots from raw_iron is a logical next step after already having stone tools, and it enables progression to iron tools like the iron_sword or iron_axe.)
+   plan: *craft 1 stone_pickaxe | *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel
+  - craft 1 stone_pickaxe
+    [ERR] attempt 1: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more stone_pickaxe, got 0 (now 0)
+   replan: craft 1 stone_pickaxe | mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - craft 1 stone_pickaxe
+    [ERR] attempt 1: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 2: (rerun after interruption) needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 3: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 4: needed 1 more stone_pickaxe, got 0 (now 0)
+   replan: *craft 1 stone_pickaxe | *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel
+  - craft 1 stone_pickaxe
+    [ERR] attempt 1: needed 1 more stone_pickaxe, got 0 (now 0)
+    [ERR] attempt 2: needed 1 more stone_pickaxe, got 0 (now 0)
+    [OK ] attempt 3: stone_pickaxe: 0 -> 1 (needed +1)
+    saved skill craftStonePickaxe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+    [ERR] attempt 2: needed 1 more raw_iron, got 0 (now 2)
+   => FAILED: has 0 iron_ingot, needed 3 (13 attempts, 314.3s, budget left 0)
+
+Done: 16/33 tasks, 150/150 attempts, LLM 238 calls / 886.0s. Logs: /home/deepesh/Desktop/craftmind/logs/20261130-114948_full_seed12345

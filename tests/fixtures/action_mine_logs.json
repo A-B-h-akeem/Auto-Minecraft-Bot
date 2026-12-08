@@ -1,0 +1,5 @@
+{
+  "task": "Mine 3 oak logs",
+  "code": "log('starting')\nawait mineBlock('oak_log', 3)\nlog('done')",
+  "timeout_ms": 60000
+}

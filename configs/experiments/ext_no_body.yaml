@@ -1,0 +1,15 @@
+# Extension A ablation: full, but WITHOUT the reactive body (CHANGELOG §22). Like Voyager's bot:
+# no reflexes (fighting, fleeing, eating, swimming, digging in), no emergency stops, no rests,
+# no food-first / rebuild-tools tasks, and long programs that run blind (60 s, the game's maximum).
+# Compare with full.yaml to measure what the body adds.
+name: ext_no_body
+model: "${EVAL_MODEL}"
+attempt_budget: 150           # same for every experiment (decided 2026-11-23)
+seeds: [12345, 67890, 24680]   # same as configs/game.yaml
+reset_world: per_run         # per_run | per_task (docs/interface.md §6)
+program_seconds: 60         # Voyager-style long programs (the body's short programs are part of the extension)
+planner: llm                 # llm (LLM plan, repaired by recipes) | recipe (recipes only) | none (no plan)
+use_curriculum: true
+use_skill_library: true
+use_self_correction: true
+use_body: false

@@ -1,0 +1,149 @@
+{
+    "schema_version": 1,
+    "success": false,
+    "timed_out": false,
+    "duration_ms": 204,
+    "error": {
+        "type": "PrimitiveError",
+        "message": "mineBlock: iron_ore needs a tool to drop anything. Have none of: stone_pickaxe, iron_pickaxe, diamond_pickaxe, netherite_pickaxe. Craft one first.",
+        "line": 2,
+        "stack": "PrimitiveError: mineBlock: iron_ore needs a tool to drop anything. Have none of: stone_pickaxe, iron_pickaxe, diamond_pickaxe, netherite_pickaxe. Craft one first.\n    at code:2:7\n    at code:3:3"
+    },
+    "events": [
+        {
+            "t_ms": 1,
+            "type": "log",
+            "text": "looking for iron"
+        }
+    ],
+    "inventory_delta": {},
+    "observation": {
+        "schema_version": 1,
+        "tick": 10800,
+        "position": {
+            "x": 73.4,
+            "y": 129,
+            "z": -44.5
+        },
+        "dimension": "overworld",
+        "biome": "dark_forest",
+        "health": 20,
+        "food": 20,
+        "time_of_day": 1000,
+        "is_night": false,
+        "inventory": {
+            "oak_log": 3
+        },
+        "equipped": "oak_log",
+        "nearby_blocks": {
+            "stone": {
+                "count": 2027,
+                "nearest": {
+                    "x": 75,
+                    "y": 123,
+                    "z": -44
+                }
+            },
+            "dirt": {
+                "count": 799,
+                "nearest": {
+                    "x": 73,
+                    "y": 125,
+                    "z": -45
+                }
+            },
+            "grass_block": {
+                "count": 348,
+                "nearest": {
+                    "x": 75,
+                    "y": 126,
+                    "z": -44
+                }
+            },
+            "dark_oak_leaves": {
+                "count": 294,
+                "nearest": {
+                    "x": 75,
+                    "y": 133,
+                    "z": -42
+                }
+            },
+            "oak_leaves": {
+                "count": 232,
+                "nearest": {
+                    "x": 72,
+                    "y": 129,
+                    "z": -45
+                }
+            },
+            "dark_oak_log": {
+                "count": 102,
+                "nearest": {
+                    "x": 77,
+                    "y": 132,
+                    "z": -42
+                }
+            },
+            "oak_log": {
+                "count": 20,
+                "nearest": {
+                    "x": 73,
+                    "y": 128,
+                    "z": -45
+                }
+            },
+            "short_grass": {
+                "count": 18,
+                "nearest": {
+                    "x": 75,
+                    "y": 127,
+                    "z": -43
+                }
+            },
+            "red_mushroom_block": {
+                "count": 17,
+                "nearest": {
+                    "x": 86,
+                    "y": 130,
+                    "z": -50
+                }
+            },
+            "iron_ore": {
+                "count": 7,
+                "nearest": {
+                    "x": 79,
+                    "y": 118,
+                    "z": -45
+                }
+            },
+            "clay": {
+                "count": 7,
+                "nearest": {
+                    "x": 85,
+                    "y": 120,
+                    "z": -43
+                }
+            },
+            "coal_ore": {
+                "count": 5,
+                "nearest": {
+                    "x": 74,
+                    "y": 114,
+                    "z": -49
+                }
+            }
+        },
+        "nearby_entities": [
+            {
+                "name": "dkeie",
+                "kind": "player",
+                "distance": 5.3,
+                "position": {
+                    "x": 75.6,
+                    "y": 133.8,
+                    "z": -45.2
+                }
+            }
+        ]
+    }
+}

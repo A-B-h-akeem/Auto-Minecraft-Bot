@@ -1,0 +1,5 @@
+# Only bot/ is needed in the build context. Keep secrets, worlds and big folders out.
+*
+!bot/package.json
+!bot/package-lock.json
+!bot/src/**

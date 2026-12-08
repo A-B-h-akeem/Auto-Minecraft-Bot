@@ -1,0 +1,14 @@
+# Extension A, clean ablation (CHANGELOG §31): ext_no_body changes two things at once (no body AND
+# 60 s programs), so its effect can't be split. This config turns off ONLY the body: same 20 s
+# programs as full.yaml. full vs this = the body's effect; this vs ext_no_body = program length.
+name: ext_no_body_20s
+model: "${EVAL_MODEL}"
+attempt_budget: 150           # same for every experiment (decided 2026-11-23)
+seeds: [12345, 67890, 24680, 13579, 97531]   # the original 3 + the 2 added in §31
+reset_world: per_run         # per_run | per_task (docs/interface.md §6)
+program_seconds: 20         # same as full.yaml (the only difference from ext_no_body)
+planner: llm                 # llm (LLM plan, repaired by recipes) | recipe (recipes only) | none (no plan)
+use_curriculum: true
+use_skill_library: true
+use_self_correction: true
+use_body: false

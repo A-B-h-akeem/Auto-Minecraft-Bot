@@ -1,0 +1,50 @@
+{
+  "experiment": "20261130-114948_full",
+  "config_file": "configs/experiments/full.yaml",
+  "config": {
+    "name": "full",
+    "model": "${EVAL_MODEL}",
+    "attempt_budget": 150,
+    "seeds": [
+      12345,
+      67890,
+      24680
+    ],
+    "reset_world": "per_run",
+    "program_seconds": 20,
+    "planner": "llm",
+    "use_curriculum": true,
+    "use_skill_library": true,
+    "use_self_correction": true
+  },
+  "game": {
+    "minecraft_version": "1.21.1",
+    "online_mode": false,
+    "difficulty": "easy",
+    "gamemode": "survival",
+    "world_seeds": [
+      12345,
+      67890,
+      24680
+    ],
+    "program_timeout_seconds": 60,
+    "max_retries_per_task": 4,
+    "observe_radius": 16
+  },
+  "seeds": [
+    12345,
+    67890,
+    24680
+  ],
+  "budget": 150,
+  "reset_world": "per_run",
+  "tasks": [],
+  "max_minutes": 150.0,
+  "code_fingerprint": "9c3adfc442ee",
+  "models": [
+    "qwen3:4b-instruct",
+    "qwen3:4b",
+    "qwen2.5:7b"
+  ],
+  "started": "2026-11-30T11:49:48"
+}

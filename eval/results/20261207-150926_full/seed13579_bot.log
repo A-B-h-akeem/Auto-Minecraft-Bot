@@ -1,0 +1,580 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.11kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 242B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+#4 resolve docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.26kB done
+#5 DONE 0.0s
+
+#6 [5/6] COPY bot/src ./src
+#6 CACHED
+
+#7 [3/6] COPY bot/package.json bot/package-lock.json ./
+#7 CACHED
+
+#8 [2/6] WORKDIR /app/bot
+#8 CACHED
+
+#9 [4/6] RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+#9 CACHED
+
+#10 [6/6] RUN mkdir -p /app/configs /app/skills/library
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:6d1128951eb522737ee8c8bda4b018b5dbad1bbdc57e0c7581952ee7c22066e2 done
+#11 exporting config sha256:9c0cbdb2c1393698fe7a68a841f7098a6affe43f2df4e2e5429446320272ea47 done
+#11 exporting attestation manifest sha256:52d05934009acae5bacccb4458d08dc7f68483bc3f69215178e17c5c480baeb7
+#11 exporting attestation manifest sha256:52d05934009acae5bacccb4458d08dc7f68483bc3f69215178e17c5c480baeb7 done
+#11 exporting manifest list sha256:b58b6d1bae60bff9334e19fa0c6d3a36100001ac52bb2c69a4df5bfff9b0bb60 done
+#11 naming to docker.io/library/craftmind-sandbox:latest done
+#11 unpacking to docker.io/library/craftmind-sandbox:latest done
+#11 DONE 0.1s
+Bot sandbox: Minecraft on host port 25565, bridge on http://127.0.0.1:3100
+[bridge] listening on http://0.0.0.0:3000
+PartialReadError: Read error for undefined : Missing characters in string, found size is 108271 expected size was 114153
+    at new ExtendableError (/app/bot/node_modules/protodef/src/utils.js:63:13)
+    at new PartialReadError (/app/bot/node_modules/protodef/src/utils.js:70:5)
+    at Object.string (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:107:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:891:65)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:893:11)
+    at Object.ArmorTrimMaterial (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:898:9)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:503:55)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:506:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:518:13)
+    at Object.SlotComponent (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:720:9)
+[perception] loaded 0 remembered blocks for world-seed13579
+[bot] spawned as CraftMindBot on host.docker.internal:25565 (Minecraft 1.21.1)
+[body] on
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15499 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15219 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15038 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15004 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15540 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15549 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15571 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15481 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15098 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15531 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15506 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15533 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15225 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15194 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15477 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15527 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15553 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15560 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15059 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 24935 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15659 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15468 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15595 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15012 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15501 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15532 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15036 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15664 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15569 ms
+[execute] obtain 2 beef / mine 1 oak_log
+[execute] -> RuntimeError in 15043 ms
+[rest] until day (max 480 s)
+[body] can't hide: sandstone is too slow to dig
+[rest] -> stopped after 480 s
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> Interrupted in 15062 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> Interrupted in 583 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> Interrupted in 2547 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> Interrupted in 2213 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15440 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15090 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 20029 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15365 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15059 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> Timeout in 20001 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15011 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15470 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15551 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15494 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15612 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15027 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15640 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15037 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> Interrupted in 24520 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15512 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15568 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15497 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15550 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 8/20 and no food to eat
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17488 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17483 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17586 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17747 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17613 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17557 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17850 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17978 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 18253 ms
+[execute] obtain 2 beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17960 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 8/20 and no food to eat
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 16965 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15723 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 16084 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 16578 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15553 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15882 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 16982 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 16611 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 16262 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> Interrupted in 22204 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> Interrupted in 6201 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 16210 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 7/20 and no food to eat
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Interrupted in 5550 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15738 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Interrupted in 15118 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Interrupted in 15525 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Interrupted in 4888 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Interrupted in 19682 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Interrupted in 16742 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Interrupted in 4435 ms
+[rest] until day (max 480 s)
+[rest] -> morning came
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15511 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15461 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15496 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15434 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 16526 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15574 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15391 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15538 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15541 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Timeout in 20045 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15507 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Timeout in 20002 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Interrupted in 6374 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15093 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15033 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15387 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15365 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15554 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Timeout in 20001 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15625 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15543 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 15498 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 15517 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 16352 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 15558 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 15047 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 15505 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 15471 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 15549 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 15087 ms
+[execute] obtain 1 oak_log / mine 1 oak_log
+[execute] -> RuntimeError in 15466 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> RuntimeError in 30421 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> RuntimeError in 15465 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> RuntimeError in 16443 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> RuntimeError in 15541 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> RuntimeError in 28563 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> Interrupted in 4563 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> Interrupted in 10921 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> Interrupted in 2195 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> Interrupted in 7440 ms
+[rest] until day (max 480 s)
+[rest] -> morning came
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 16517 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15474 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15481 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15014 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15444 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15113 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15531 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15543 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15498 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15024 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15426 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[body] eat: Promise timed out.
+[execute] -> RuntimeError in 20842 ms
+[body] eat: Promise timed out.
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 27034 ms
+[body] eat: Promise timed out.
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 27001 ms
+[body] eat: Promise timed out.
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 27000 ms
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 27001 ms
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 27001 ms
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> RuntimeError in 15522 ms
+[body] eat: Promise timed out.
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 27000 ms
+[body] eat: Promise timed out.
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 27001 ms
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 20019 ms
+[body] eat: Promise timed out.
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 20001 ms
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> RuntimeError in 15567 ms
+[body] eat: Promise timed out.
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 20016 ms
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 20001 ms
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 20001 ms
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Timeout in 20001 ms
+[body] eat: Promise timed out.
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[body] eat: Promise timed out.
+[execute] -> Interrupted in 29439 ms
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[body] eat: Promise timed out.
+[body] eat: Promise timed out.
+[execute] -> Interrupted in 15137 ms
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[execute] -> Timeout in 20001 ms
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[execute] -> Interrupted in 12623 ms
+[execute] obtain 4 oak_planks / mine 1 oak_log
+[execute] -> Interrupted in 3508 ms
+[rest] until day (max 480 s)
+[rest] -> morning came
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 15102 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 17958 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 15488 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 15571 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 15280 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> Timeout in 20001 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 15162 ms
+[bot] disconnected: disconnect.quitting

@@ -1,0 +1,440 @@
+Run 20261206-091055_baseline_seed67890: model=qwen3:4b-instruct planner=llm body=on budget=150 -> /home/deepesh/Desktop/craftmind/logs/20261206-091055_baseline_seed67890
+
+== Task 1: obtain 1 stone_pickaxe (random)
+   plan: mine 4 oak_log | craft 16 oak_planks | craft 4 stick | craft 1 crafting_table | place a crafting_table on the ground near the bot | craft 1 wooden_pickaxe | mine 3 stone (drops cobblestone) | craft 1 stone_pickaxe
+  - mine 4 oak_log
+    [OK ] attempt 1: oak_log: 0 -> 5 (needed +4)
+  - craft 16 oak_planks
+    [OK ] attempt 1: oak_planks: 0 -> 16 (needed +16)
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+  - craft 1 crafting_table
+    [OK ] attempt 1: crafting_table: 0 -> 1 (needed +1)
+  - place a crafting_table on the ground near the bot
+    [OK ] attempt 1: a crafting_table is placed nearby
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+  - mine 3 stone (drops cobblestone)
+    [OK ] attempt 1: cobblestone: 0 -> 3 (needed +3)
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 stone_pickaxe (needed 1) (8 attempts, 79.9s, budget left 142)
+
+== Task 2: obtain 1 stone_axe (random)
+   plan: craft 4 stick | mine 3 stone (drops cobblestone) | craft 1 stone_axe
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+  - mine 3 stone (drops cobblestone)
+    [ERR] attempt 1: needed 3 more cobblestone, got 2 (now 2)
+   replan: mine 1 stone (drops cobblestone) | craft 1 stone_axe
+  - mine 1 stone (drops cobblestone)
+    [OK ] attempt 1: cobblestone: 2 -> 4 (needed +1)
+  - craft 1 stone_axe
+    [OK ] attempt 1: stone_axe: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 stone_axe (needed 1) (4 attempts, 61.9s, budget left 138)
+
+== Task 3: obtain 1 shield (random)
+   plan: *mine 1 iron_ore (drops raw_iron) | *mine 7 stone (drops cobblestone) | *craft 1 furnace | *place a furnace on the ground near the bot | *smelt 1 raw_iron into iron_ingot using oak_planks as fuel | *mine 3 oak_log | *craft 16 oak_planks | *craft 1 shield
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 0)
+   replan: *mine 1 iron_ore (drops raw_iron) | *craft 1 furnace | *place a furnace on the ground near the bot | *smelt 1 raw_iron into iron_ingot using oak_planks as fuel | *mine 3 oak_log | *craft 16 oak_planks | *craft 1 shield
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 0)
+   replan: *mine 1 iron_ore (drops raw_iron) | *craft 1 furnace | *place a furnace on the ground near the bot | *smelt 1 raw_iron into iron_ingot using oak_planks as fuel | *mine 3 oak_log | *craft 16 oak_planks | *craft 1 shield
+   => FAILED: has 0 shield, needed 1 (2 attempts, 65.8s, budget left 136)
+
+== Task 4: obtain 1 iron_chestplate (random)
+   plan: *craft 1 furnace | *place a furnace on the ground near the bot | *mine 8 iron_ore (drops raw_iron) | *mine 1 coal_ore (drops coal) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 4 raw_iron into iron_ingot using coal as fuel | craft 1 iron_chestplate
+  - craft 1 furnace
+    [OK ] attempt 1: furnace: 0 -> 1 (needed +1)
+  - place a furnace on the ground near the bot
+    [OK ] attempt 1: a furnace is placed nearby
+  - mine 8 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 8 more raw_iron, got 0 (now 0)
+   replan: *place a furnace on the ground near the bot | *mine 8 iron_ore (drops raw_iron) | *mine 1 coal_ore (drops coal) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 4 raw_iron into iron_ingot using coal as fuel | craft 1 iron_chestplate
+  - place a furnace on the ground near the bot
+    [OK ] attempt 1: a furnace is placed nearby
+  - mine 8 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 8 more raw_iron, got 0 (now 0)
+   replan: *mine 8 iron_ore (drops raw_iron) | *mine 1 coal_ore (drops coal) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 4 raw_iron into iron_ingot using coal as fuel | craft 1 iron_chestplate
+   => FAILED: has 0 iron_chestplate, needed 1 (5 attempts, 61.1s, budget left 131)
+
+== Task 5: obtain 3 iron_ingot (random)
+   plan: *mine 3 iron_ore (drops raw_iron) | *mine 1 coal_ore (drops coal) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+   replan: *mine 3 iron_ore (drops raw_iron) | *craft 4 oak_planks | *smelt 3 raw_iron into iron_ingot using oak_planks as fuel
+  - mine 3 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 3 more raw_iron, got 0 (now 0)
+   replan: mine 3 iron_ore (drops raw_iron) | *mine 1 coal_ore (drops coal) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 3 iron_ore (drops raw_iron)
+    [OK ] attempt 1: raw_iron: 0 -> 3 (needed +3)
+  - mine 1 coal_ore (drops coal)
+    [ERR] attempt 1: needed 1 more coal, got 0 (now 0)
+   => FAILED: has 0 iron_ingot, needed 3 (4 attempts, 117.8s, budget left 127)
+
+== Task 6: obtain 1 stone_sword (random)
+   plan: craft 4 oak_planks | craft 4 stick | craft 1 stone_sword
+  - craft 4 oak_planks
+    [OK ] attempt 1: oak_planks: 1 -> 5 (needed +4)
+  - craft 4 stick
+    [OK ] attempt 1: stick: 2 -> 6 (needed +4)
+  - craft 1 stone_sword
+    [OK ] attempt 1: stone_sword: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 stone_sword (needed 1) (3 attempts, 14.1s, budget left 124)
+
+== Task 7: obtain 1 iron_sword (random)
+   plan: *smelt 2 raw_iron into iron_ingot using coal as fuel | *craft 1 iron_sword
+  - smelt 2 raw_iron into iron_ingot using coal as fuel
+    [ERR] attempt 1: needed 2 more iron_ingot, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) needed 2 more iron_ingot, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) the bot died, so the task failed
+   => FAILED: has 0 iron_sword, needed 1 (1 attempts, 32.5s, budget left 123)
+
+== Task 8: obtain 1 wooden_pickaxe (survival: has no pickaxe any more (died, or it wore out): rebuilding the basics)
+   plan: mine 2 oak_log | craft 8 oak_planks | craft 4 stick | craft 1 wooden_pickaxe
+  - mine 2 oak_log
+    [ERR] attempt 1: needed 2 more oak_log, got 0 (now 0)
+   replan: mine 2 oak_log | craft 8 oak_planks | craft 4 stick | craft 1 wooden_pickaxe
+  - mine 2 oak_log
+    [ERR] attempt 1: needed 2 more oak_log, got 1 (now 1)
+   replan: mine 1 oak_log | craft 8 oak_planks | craft 4 stick | craft 1 wooden_pickaxe
+  - mine 1 oak_log
+    [OK ] attempt 1: oak_log: 1 -> 2 (needed +1)
+  - craft 8 oak_planks
+    [OK ] attempt 1: oak_planks: 0 -> 8 (needed +8)
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+  - craft 1 wooden_pickaxe
+    [ERR] attempt 1: needed 1 more wooden_pickaxe, got 0 (now 0)
+   => FAILED: has 0 wooden_pickaxe, needed 1 (6 attempts, 97.7s, budget left 117)
+
+== Task 9: obtain 1 wooden_pickaxe (survival: has no pickaxe any more (died, or it wore out): rebuilding the basics)
+   plan: craft 1 wooden_pickaxe
+  - craft 1 wooden_pickaxe
+    [ERR] attempt 1: needed 1 more wooden_pickaxe, got 0 (now 0)
+   replan: mine 1 oak_log | craft 4 oak_planks | craft 1 wooden_pickaxe
+  - mine 1 oak_log
+    [OK ] attempt 1: oak_log: 0 -> 1 (needed +1)
+  - craft 4 oak_planks
+    [OK ] attempt 1: oak_planks: 2 -> 6 (needed +4)
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (4 attempts, 44.8s, budget left 113)
+
+== Task 10: obtain 1 iron_helmet (random)
+   plan: *mine 3 oak_log | craft 12 oak_planks | *mine 3 stone (drops cobblestone) | *craft 1 stone_pickaxe | *mine 5 iron_ore (drops raw_iron) | smelt 4 raw_iron into iron_ingot using oak_planks as fuel | smelt 1 raw_iron into iron_ingot using oak_planks as fuel | craft 1 iron_helmet
+  - mine 3 oak_log
+    [ERR] attempt 1: needed 3 more oak_log, got 2 (now 2)
+   replan: craft 4 oak_planks | *mine 3 stone (drops cobblestone) | *craft 1 stone_pickaxe | *mine 5 iron_ore (drops raw_iron) | smelt 4 raw_iron into iron_ingot using oak_planks as fuel | smelt 1 raw_iron into iron_ingot using oak_planks as fuel | craft 1 iron_helmet
+  - craft 4 oak_planks
+    [OK ] attempt 1: oak_planks: 3 -> 7 (needed +4)
+  - mine 3 stone (drops cobblestone)
+    [OK ] attempt 1: cobblestone: 0 -> 3 (needed +3)
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+  - mine 5 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 5 more raw_iron, got 0 (now 0)
+   replan: *mine 5 iron_ore (drops raw_iron) | smelt 4 raw_iron into iron_ingot using oak_planks as fuel | smelt 1 raw_iron into iron_ingot using oak_planks as fuel | craft 1 iron_helmet
+  - mine 5 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 5 more raw_iron, got 0 (now 0)
+   => FAILED: has 0 iron_helmet, needed 1 (6 attempts, 136.4s, budget left 107)
+
+== Task 11: obtain 1 iron_boots (random)
+   plan: *mine 4 iron_ore (drops raw_iron) | *mine 1 coal_ore (drops coal) | smelt 4 raw_iron into iron_ingot using coal as fuel | craft 1 iron_boots
+  - mine 4 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 4 more raw_iron, got 0 (now 0)
+   replan: mine 4 iron_ore (drops raw_iron) | *place a furnace on the ground near the bot | *mine 1 coal_ore (drops coal) | smelt 4 raw_iron into iron_ingot using coal as fuel | craft 1 iron_boots
+  - mine 4 iron_ore (drops raw_iron)
+    [OK ] attempt 1: raw_iron: 0 -> 4 (needed +4)
+  - place a furnace on the ground near the bot
+    [OK ] attempt 1: a furnace is placed nearby
+  - mine 1 coal_ore (drops coal)
+    [OK ] attempt 1: coal: 0 -> 1 (needed +1)
+  - smelt 4 raw_iron into iron_ingot using coal as fuel
+    [OK ] attempt 1: iron_ingot: 0 -> 4 (needed +4)
+  - craft 1 iron_boots
+    [OK ] attempt 1: iron_boots: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 iron_boots (needed 1) (6 attempts, 161.8s, budget left 101)
+
+== Task 12: obtain 1 iron_sword (random)
+   plan: craft 4 stick | *mine 2 iron_ore (drops raw_iron) | smelt 2 raw_iron into iron_ingot using coal as fuel | craft 1 iron_sword
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+  - mine 2 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 2 more raw_iron, got 0 (now 0)
+   replan: *mine 2 iron_ore (drops raw_iron) | smelt 2 raw_iron into iron_ingot using coal as fuel | craft 1 iron_sword
+   => FAILED: has 0 iron_sword, needed 1 (2 attempts, 38.2s, budget left 99)
+
+== Task 13: obtain 1 iron_chestplate (random)
+   plan: *mine 8 iron_ore (drops raw_iron) | *smelt 4 raw_iron into iron_ingot using coal as fuel | *smelt 4 raw_iron into iron_ingot using coal as fuel | *craft 1 iron_chestplate
+  - mine 8 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 8 more raw_iron, got 1 (now 1)
+    [ERR] attempt 1: (rerun after interruption) needed 8 more raw_iron, got 1 (now 1)
+   replan: *craft 1 stone_pickaxe | mine 7 iron_ore (drops raw_iron) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 4 raw_iron into iron_ingot using coal as fuel | craft 1 iron_chestplate
+  - craft 1 stone_pickaxe
+    rest (healed): 0 s, already healed
+    [ERR] attempt 1: needed 1 more stone_pickaxe, got 0 (now 0)
+   replan: *mine 4 jungle_log | *craft 16 jungle_planks | *craft 4 stick | *craft 1 wooden_pickaxe | *mine 3 stone (drops cobblestone) | *craft 1 stone_pickaxe | mine 8 iron_ore (drops raw_iron) | *mine 1 coal_ore (drops coal) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 4 raw_iron into iron_ingot using coal as fuel | craft 1 iron_chestplate
+  - mine 4 jungle_log
+    rest (day): 240 s, morning came
+    [OK ] attempt 1: jungle_log: 0 -> 7 (needed +4)
+  - craft 16 jungle_planks
+    [OK ] attempt 1: jungle_planks: 0 -> 16 (needed +16)
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+  - mine 3 stone (drops cobblestone)
+    [OK ] attempt 1: cobblestone: 0 -> 3 (needed +3)
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+  - mine 8 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 8 more raw_iron, got 0 (now 0)
+   => FAILED: has 0 iron_chestplate, needed 1 (9 attempts, 379.0s, budget left 90)
+
+== Task 14: obtain 1 iron_helmet (random)
+   plan: mine 5 iron_ore (drops raw_iron) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 1 raw_iron into iron_ingot using coal as fuel | craft 1 iron_helmet
+  - mine 5 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 5 more raw_iron, got 0 (now 0)
+   replan: mine 5 iron_ore (drops raw_iron) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 1 raw_iron into iron_ingot using coal as fuel | craft 1 iron_helmet
+   => FAILED: has 0 iron_helmet, needed 1 (1 attempts, 64.7s, budget left 89)
+
+== Task 15: obtain 4 torch (random)
+   plan: craft 4 stick | craft 4 torch
+  - craft 4 stick
+    [ERR] attempt 1: needed 4 more stick, got 0 (now 0)
+    [ERR] attempt 1: (rerun after interruption) needed 4 more stick, got 0 (now 0)
+   replan: mine 2 jungle_log | craft 8 jungle_planks | craft 4 stick | craft 1 wooden_pickaxe | mine 1 coal_ore (drops coal) | craft 4 torch
+  - mine 2 jungle_log
+    [OK ] attempt 1: jungle_log: 0 -> 2 (needed +2)
+  - craft 8 jungle_planks
+    [OK ] attempt 1: jungle_planks: 0 -> 8 (needed +8)
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+  - craft 1 wooden_pickaxe
+    [ERR] attempt 1: needed 1 more wooden_pickaxe, got 0 (now 0)
+   replan: *mine 1 jungle_log | *craft 4 jungle_planks | *craft 1 wooden_pickaxe | *mine 1 coal_ore (drops coal) | *craft 4 torch
+  - mine 1 jungle_log
+    [OK ] attempt 1: jungle_log: 0 -> 1 (needed +1)
+  - craft 4 jungle_planks
+    [OK ] attempt 1: jungle_planks: 2 -> 6 (needed +4)
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+  - mine 1 coal_ore (drops coal)
+    [OK ] attempt 1: coal: 0 -> 1 (needed +1)
+  - craft 4 torch
+    [OK ] attempt 1: torch: 0 -> 4 (needed +4)
+   => SUCCESS: has 4 torch (needed 4) (10 attempts, 105.3s, budget left 79)
+
+== Task 16: obtain 4 oak_log (random)
+   plan: mine 4 oak_log
+  - mine 4 oak_log
+    [ERR] attempt 1: the bot died, so the task failed
+   => FAILED: has 0 oak_log, needed 4 (1 attempts, 38.8s, budget left 78)
+
+== Task 17: obtain 1 wooden_pickaxe (survival: has no pickaxe any more (died, or it wore out): rebuilding the basics)
+   plan: mine 2 jungle_log | craft 8 jungle_planks | craft 4 stick | craft 1 wooden_pickaxe
+  - mine 2 jungle_log
+    [ERR] attempt 1: needed 2 more jungle_log, got 1 (now 1)
+   replan: mine 1 jungle_log | craft 8 jungle_planks | craft 4 stick | craft 1 wooden_pickaxe
+  - mine 1 jungle_log
+    [OK ] attempt 1: jungle_log: 1 -> 4 (needed +1)
+  - craft 8 jungle_planks
+    [OK ] attempt 1: jungle_planks: 0 -> 8 (needed +8)
+  - craft 4 stick
+    [OK ] attempt 1: stick: 0 -> 4 (needed +4)
+  - craft 1 wooden_pickaxe
+    [OK ] attempt 1: wooden_pickaxe: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 wooden_pickaxe (needed 1) (5 attempts, 59.3s, budget left 73)
+
+== Task 18: obtain 1 iron_leggings (random)
+   plan: *mine 3 stone (drops cobblestone) | *craft 1 stone_pickaxe | *mine 7 iron_ore (drops raw_iron) | *craft 4 jungle_planks | *smelt 4 raw_iron into iron_ingot using jungle_planks as fuel | *smelt 3 raw_iron into iron_ingot using jungle_planks as fuel | *craft 1 iron_leggings
+  - mine 3 stone (drops cobblestone)
+    [OK ] attempt 1: cobblestone: 0 -> 3 (needed +3)
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+  - mine 7 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 7 more raw_iron, got 0 (now 0)
+   replan: mine 7 iron_ore (drops raw_iron) | *mine 1 coal_ore (drops coal) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_leggings
+  - mine 7 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 7 more raw_iron, got 0 (now 0)
+   replan: *mine 7 iron_ore (drops raw_iron) | *craft 4 jungle_planks | *smelt 4 raw_iron into iron_ingot using jungle_planks as fuel | *smelt 3 raw_iron into iron_ingot using jungle_planks as fuel | *craft 1 iron_leggings
+  - mine 7 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 7 more raw_iron, got 0 (now 0)
+   => FAILED: has 0 iron_leggings, needed 1 (5 attempts, 129.2s, budget left 68)
+
+== Task 19: obtain 1 wooden_sword (random)
+   plan: craft 1 wooden_sword
+  - craft 1 wooden_sword
+    [OK ] attempt 1: wooden_sword: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 wooden_sword (needed 1) (1 attempts, 8.2s, budget left 67)
+
+== Task 20: obtain 1 shield (random)
+   plan: *mine 1 iron_ore (drops raw_iron) | *smelt 1 raw_iron into iron_ingot using jungle_planks as fuel | *craft 8 jungle_planks | *craft 1 shield
+  - mine 1 iron_ore (drops raw_iron)
+    [OK ] attempt 1: raw_iron: 0 -> 1 (needed +1)
+  - smelt 1 raw_iron into iron_ingot using jungle_planks as fuel
+    [OK ] attempt 1: iron_ingot: 0 -> 1 (needed +1)
+  - craft 8 jungle_planks
+    [ERR] attempt 1: needed 8 more jungle_planks, got 4 (now 4)
+   replan: *mine 1 jungle_log | *craft 4 jungle_planks | *craft 1 shield
+  - mine 1 jungle_log
+    [OK ] attempt 1: jungle_log: 0 -> 1 (needed +1)
+  - craft 4 jungle_planks
+    [OK ] attempt 1: jungle_planks: 4 -> 8 (needed +4)
+  - craft 1 shield
+    [OK ] attempt 1: shield: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 shield (needed 1) (6 attempts, 91.6s, budget left 61)
+
+== Task 21: obtain 4 coal (random)
+   plan: *mine 4 coal_ore (drops coal)
+  - mine 4 coal_ore (drops coal)
+    [ERR] attempt 1: needed 4 more coal, got 0 (now 0)
+   replan: *mine 4 coal_ore (drops coal)
+   => FAILED: has 0 coal, needed 4 (1 attempts, 67.7s, budget left 60)
+
+== Task 22: obtain 4 oak_log (random)
+   plan: mine 4 oak_log
+  - mine 4 oak_log
+    [ERR] attempt 1: needed 4 more oak_log, got 0 (now 0)
+   replan: mine 4 oak_log
+   => FAILED: has 0 oak_log, needed 4 (1 attempts, 24.6s, budget left 59)
+
+== Task 23: obtain 1 bucket (random)
+   plan: *mine 1 coal_ore (drops coal) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 bucket
+  - mine 1 coal_ore (drops coal)
+    [ERR] attempt 1: needed 1 more coal, got 0 (now 0)
+   replan: *mine 1 coal_ore (drops coal) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 bucket
+  - mine 1 coal_ore (drops coal)
+    [ERR] attempt 1: needed 1 more coal, got 0 (now 0)
+   replan: *mine 1 coal_ore (drops coal) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 bucket
+  - mine 1 coal_ore (drops coal)
+    [CHK] attempt 1: not run: ores are underground: walking on the surface won't find them. Use exploreUntil('down', 15, checkFn), which digs down to the heights
+   => FAILED: has 0 bucket, needed 1 (3 attempts, 70.9s, budget left 56)
+
+== Task 24: obtain 4 stick (random)
+   plan: craft 4 stick
+  - craft 4 stick
+    [OK ] attempt 1: stick: 3 -> 7 (needed +4)
+   => SUCCESS: has 7 stick (needed 4) (1 attempts, 6.1s, budget left 55)
+
+== Task 25: obtain 1 iron_pickaxe (random)
+   plan: smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_pickaxe
+  - smelt 3 raw_iron into iron_ingot using coal as fuel
+    [OK ] attempt 1: iron_ingot: 0 -> 3 (needed +3)
+  - craft 1 iron_pickaxe
+    [OK ] attempt 1: iron_pickaxe: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 iron_pickaxe (needed 1) (2 attempts, 49.1s, budget left 53)
+
+== Task 26: obtain 1 furnace (random)
+   plan: *craft 1 furnace
+  - craft 1 furnace
+    [OK ] attempt 1: furnace: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 furnace (needed 1) (1 attempts, 9.7s, budget left 52)
+
+== Task 27: obtain 1 bucket (random)
+   plan: smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 bucket
+  - smelt 3 raw_iron into iron_ingot using coal as fuel
+    [OK ] attempt 1: iron_ingot: 0 -> 3 (needed +3)
+  - craft 1 bucket
+    [OK ] attempt 1: bucket: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 bucket (needed 1) (2 attempts, 42.2s, budget left 50)
+
+== Task 28: obtain 1 crafting_table (random)
+   plan: mine 1 oak_log | craft 4 oak_planks | craft 1 crafting_table
+  - mine 1 oak_log
+    rest (day): 338 s, morning came
+    [ERR] attempt 1: needed 1 more oak_log, got 0 (now 0)
+   replan: mine 1 oak_log | craft 4 oak_planks | craft 1 crafting_table
+   => FAILED: has 0 crafting_table, needed 1 (1 attempts, 367.7s, budget left 49)
+
+== Task 29: obtain 1 crafting_table (random)
+   plan: mine 1 oak_log | craft 4 oak_planks | craft 1 crafting_table
+  - mine 1 oak_log
+    [ERR] attempt 1: needed 1 more oak_log, got 0 (now 0)
+    [OK ] attempt 1: (rerun after interruption) oak_log: 0 -> 1 (needed +1)
+  - craft 4 oak_planks
+    [OK ] attempt 1: oak_planks: 0 -> 4 (needed +4)
+  - craft 1 crafting_table
+    [OK ] attempt 1: crafting_table: 0 -> 1 (needed +1)
+   => SUCCESS: has 1 crafting_table (needed 1) (3 attempts, 54.4s, budget left 46)
+
+== Task 30: obtain 1 iron_leggings (random)
+   plan: *mine 6 iron_ore (drops raw_iron) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_leggings
+  - mine 6 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 6 more raw_iron, got 0 (now 1)
+   replan: mine 6 iron_ore (drops raw_iron) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_leggings
+  - mine 6 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 6 more raw_iron, got 0 (now 1)
+   replan: *mine 6 iron_ore (drops raw_iron) | smelt 4 raw_iron into iron_ingot using coal as fuel | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_leggings
+  - mine 6 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 6 more raw_iron, got 0 (now 1)
+   => FAILED: has 0 iron_leggings, needed 1 (3 attempts, 85.2s, budget left 43)
+
+== Task 31: obtain 1 diamond (random)
+   plan: *mine 1 diamond_ore (drops diamond)
+  - mine 1 diamond_ore (drops diamond)
+    [ERR] attempt 1: needed 1 more diamond, got 0 (now 0)
+   replan: *mine 1 diamond_ore (drops diamond)
+   => FAILED: has 0 diamond, needed 1 (1 attempts, 51.9s, budget left 42)
+
+== Task 32: obtain 1 iron_axe (random)
+   plan: *mine 2 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_axe
+  - mine 2 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 2 more raw_iron, got 1 (now 2)
+   replan: mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_axe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+   replan: mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_axe
+   => FAILED: has 0 iron_axe, needed 1 (2 attempts, 61.8s, budget left 40)
+
+== Task 33: obtain 1 iron_axe (random)
+   plan: mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_axe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+   replan: *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel | *craft 1 iron_axe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+   replan: mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel | craft 1 iron_axe
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+   => FAILED: has 0 iron_axe, needed 1 (3 attempts, 80.3s, budget left 37)
+
+== Task 34: obtain 3 raw_iron (random)
+   plan: mine 1 iron_ore (drops raw_iron)
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+   replan: mine 1 iron_ore (drops raw_iron)
+   => FAILED: has 2 raw_iron, needed 3 (1 attempts, 31.3s, budget left 36)
+
+== Task 35: obtain 1 diamond (random)
+   plan: *mine 1 diamond_ore (drops diamond)
+  - mine 1 diamond_ore (drops diamond)
+    [ERR] attempt 1: needed 1 more diamond, got 0 (now 0)
+   replan: *craft 1 stone_pickaxe | *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel | *craft 1 iron_pickaxe | *mine 1 diamond_ore (drops diamond)
+  - craft 1 stone_pickaxe
+    [OK ] attempt 1: stone_pickaxe: 0 -> 1 (needed +1)
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+   replan: *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel | *craft 1 iron_pickaxe | *mine 1 diamond_ore (drops diamond)
+   => FAILED: has 0 diamond, needed 1 (3 attempts, 93.4s, budget left 33)
+
+== Task 36: obtain 3 iron_ingot (random)
+   plan: *mine 1 iron_ore (drops raw_iron) | *smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+   replan: mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+   replan: mine 1 iron_ore (drops raw_iron) | smelt 3 raw_iron into iron_ingot using coal as fuel
+   => FAILED: has 0 iron_ingot, needed 3 (2 attempts, 74.4s, budget left 31)
+
+== Task 37: obtain 3 raw_iron (random)
+   plan: mine 1 iron_ore (drops raw_iron)
+  - mine 1 iron_ore (drops raw_iron)
+    [ERR] attempt 1: needed 1 more raw_iron, got 0 (now 2)
+   replan: mine 1 iron_ore (drops raw_iron)
+   => FAILED: has 2 raw_iron, needed 3 (1 attempts, 33.5s, budget left 30)
+
+Done: 14/37 tasks, 120/150 attempts, LLM 207 calls / 919.6s. Logs: /home/deepesh/Desktop/craftmind/logs/20261206-091055_baseline_seed67890

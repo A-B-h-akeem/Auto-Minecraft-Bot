@@ -1,0 +1,17 @@
+{
+  "name": "craftmind-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mineflayer bot and bridge for CraftMind",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "mineflayer": "4.39.0",
+    "mineflayer-pathfinder": "2.4.5"
+  },
+  "devDependencies": {
+    "prismarine-viewer": "1.33.0"
+  }
+}

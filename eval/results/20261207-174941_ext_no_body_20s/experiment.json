@@ -1,0 +1,57 @@
+{
+  "experiment": "20261207-174941_ext_no_body_20s",
+  "config_file": "configs/experiments/ext_no_body_20s.yaml",
+  "config": {
+    "name": "ext_no_body_20s",
+    "model": "${EVAL_MODEL}",
+    "attempt_budget": 150,
+    "seeds": [
+      12345,
+      67890,
+      24680,
+      13579,
+      97531
+    ],
+    "reset_world": "per_run",
+    "program_seconds": 20,
+    "planner": "llm",
+    "use_curriculum": true,
+    "use_skill_library": true,
+    "use_self_correction": true,
+    "use_body": false
+  },
+  "game": {
+    "minecraft_version": "1.21.1",
+    "online_mode": false,
+    "difficulty": "easy",
+    "gamemode": "survival",
+    "world_seeds": [
+      12345,
+      67890,
+      24680,
+      13579,
+      97531
+    ],
+    "program_timeout_seconds": 60,
+    "max_retries_per_task": 4,
+    "observe_radius": 16
+  },
+  "seeds": [
+    12345,
+    67890,
+    24680,
+    13579,
+    97531
+  ],
+  "budget": 150,
+  "reset_world": "per_run",
+  "tasks": [],
+  "max_minutes": 90,
+  "code_fingerprint": "9df38159e570",
+  "models": [
+    "qwen3:4b-instruct",
+    "qwen3:4b",
+    "qwen2.5:7b"
+  ],
+  "started": "2026-12-07T17:49:41"
+}

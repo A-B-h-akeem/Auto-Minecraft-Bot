@@ -1,0 +1,7 @@
+Run 20261130-113906_full_seed12345: model=qwen3:4b-instruct planner=llm budget=150 -> /home/deepesh/Desktop/craftmind/logs/20261130-113906_full_seed12345
+
+== Task 1: obtain 4 dark_oak_log (llm: Available in nearby blocks and essential for crafting wooden tools and a crafting table.)
+   plan: mine 4 dark_oak_log
+  - mine 4 dark_oak_log
+
+Stopped: Bridge not reachable or froze on /execute: Remote end closed connection without response

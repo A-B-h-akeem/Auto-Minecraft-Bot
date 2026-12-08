@@ -1,0 +1,317 @@
+Bot sandbox: Minecraft on host port 25565, bridge on http://127.0.0.1:3100
+[bridge] listening on http://0.0.0.0:3000
+PartialReadError: Read error for undefined : Missing characters in string, found size is 108271 expected size was 114153
+    at new ExtendableError (/app/bot/node_modules/protodef/src/utils.js:63:13)
+    at new PartialReadError (/app/bot/node_modules/protodef/src/utils.js:70:5)
+    at Object.string (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:107:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:891:65)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:893:11)
+    at Object.ArmorTrimMaterial (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:898:9)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:503:55)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:506:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:518:13)
+    at Object.SlotComponent (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:720:9)
+[perception] loaded 0 remembered blocks for world-seed13579
+[bot] spawned as CraftMindBot on host.docker.internal:25565 (Minecraft 1.21.1)
+[body] off
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15969 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15547 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 16001 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 16478 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15500 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15278 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15523 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15113 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15160 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15504 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15444 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15045 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15547 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15569 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15518 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15516 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15464 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15039 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15550 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15522 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15529 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15439 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15553 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15012 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15524 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15543 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15516 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15593 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15208 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15044 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15501 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15558 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15080 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15010 ms
+[execute] obtain 8 cobblestone / mine 3 oak_log
+[execute] -> RuntimeError in 15511 ms
+[execute] obtain 1 wooden_sword / mine 2 oak_log
+[execute] -> RuntimeError in 15592 ms
+[execute] obtain 1 wooden_sword / mine 2 oak_log
+[execute] -> RuntimeError in 15468 ms
+[execute] obtain 1 wooden_sword / mine 2 oak_log
+[execute] -> RuntimeError in 15384 ms
+[execute] obtain 1 wooden_sword / mine 2 oak_log
+[execute] -> RuntimeError in 15551 ms
+[execute] obtain 1 wooden_sword / mine 2 oak_log
+[execute] -> RuntimeError in 15529 ms
+[execute] obtain 1 wooden_sword / mine 2 oak_log
+[execute] -> RuntimeError in 15551 ms
+[execute] obtain 1 wooden_sword / mine 2 oak_log
+[execute] -> Death in 9912 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 15591 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 15606 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 15967 ms
+[execute] obtain 4 stick / mine 1 oak_log
+[execute] -> RuntimeError in 15516 ms
+[execute] obtain 1 oak_log / mine 5 oak_log
+[execute] -> RuntimeError in 16497 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15459 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15514 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15520 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 15601 ms
+[execute] obtain 4 oak_log / mine 4 oak_log
+[execute] -> RuntimeError in 16022 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 15182 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> Death in 8330 ms
+[execute] obtain 4 sand / mine 4 sand
+[execute] -> success in 5844 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15537 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 16531 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15107 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 15537 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> RuntimeError in 16477 ms
+[execute] obtain 4 oak_log / mine 8 oak_log
+[execute] -> Death in 10863 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15489 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 16548 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15459 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15528 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15487 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15561 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15523 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15055 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15503 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15133 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15541 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15478 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15131 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15588 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15107 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15439 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15558 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15122 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15156 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15533 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15477 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15533 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15516 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15550 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15359 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15203 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15599 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15099 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15549 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15602 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15491 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15052 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15491 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15511 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15505 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15511 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15434 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15439 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15477 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15213 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15590 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15076 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15583 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15154 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15105 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15448 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15349 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15524 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15741 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15064 ms
+[execute] obtain 4 sand / mine 3 sand
+[execute] -> Death in 4338 ms
+[execute] obtain 8 stone / mine 4 oak_log
+[execute] -> RuntimeError in 15228 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15506 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15484 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15537 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15475 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15590 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15617 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> RuntimeError in 15525 ms
+[execute] obtain 1 crafting_table / mine 1 oak_log
+[execute] -> Death in 6184 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 15532 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 15343 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 15323 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 16047 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 15555 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 15520 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 15027 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 15565 ms
+[execute] obtain 1 wooden_pickaxe / mine 3 oak_log
+[execute] -> RuntimeError in 15524 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15260 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15118 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15505 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15031 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15530 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15474 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15330 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15356 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15216 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15255 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 16294 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15502 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15260 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15040 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15851 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15387 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15677 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15354 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15040 ms
+[execute] obtain 1 stone_pickaxe / mine 4 oak_log
+[execute] -> RuntimeError in 15127 ms
+[bot] disconnected: disconnect.quitting

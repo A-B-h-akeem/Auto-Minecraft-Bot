@@ -1,0 +1,497 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.11kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 242B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+#5 resolve docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+#5 resolve docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 208.87kB done
+#4 DONE 0.0s
+
+#6 [2/6] WORKDIR /app/bot
+#6 CACHED
+
+#7 [3/6] COPY bot/package.json bot/package-lock.json ./
+#7 CACHED
+
+#8 [4/6] RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+#8 CACHED
+
+#9 [5/6] COPY bot/src ./src
+#9 CACHED
+
+#10 [6/6] RUN mkdir -p /app/configs /app/skills/library
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:6d1128951eb522737ee8c8bda4b018b5dbad1bbdc57e0c7581952ee7c22066e2 done
+#11 exporting config sha256:9c0cbdb2c1393698fe7a68a841f7098a6affe43f2df4e2e5429446320272ea47 done
+#11 exporting attestation manifest sha256:806702495f5dcd9c2c8801f5563accc55c60a355da0c3a8a974d0eb7587884f3 0.0s done
+#11 exporting manifest list sha256:3736157aba18cf9fce54b18cec5558229ddee31173e7b69fa0a9e3cc673684b0
+#11 exporting manifest list sha256:3736157aba18cf9fce54b18cec5558229ddee31173e7b69fa0a9e3cc673684b0 done
+#11 naming to docker.io/library/craftmind-sandbox:latest done
+#11 unpacking to docker.io/library/craftmind-sandbox:latest 0.1s done
+#11 DONE 0.2s
+Bot sandbox: Minecraft on host port 25565, bridge on http://127.0.0.1:3100
+[bridge] listening on http://0.0.0.0:3000
+PartialReadError: Read error for undefined : Missing characters in string, found size is 108271 expected size was 114153
+    at new ExtendableError (/app/bot/node_modules/protodef/src/utils.js:63:13)
+    at new PartialReadError (/app/bot/node_modules/protodef/src/utils.js:70:5)
+    at Object.string (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:107:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:891:65)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:893:11)
+    at Object.ArmorTrimMaterial (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:898:9)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:503:55)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:506:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:518:13)
+    at Object.SlotComponent (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:720:9)
+[perception] loaded 0 remembered blocks for world-seed12345
+[bot] spawned as CraftMindBot on host.docker.internal:25565 (Minecraft 1.21.1)
+[body] on
+[execute] obtain 3 iron_ingot / mine 5 dark_oak_log
+[execute] -> Timeout in 37069 ms
+[execute] obtain 3 iron_ingot / craft 4 dark_oak_planks
+[execute] -> success in 170 ms
+[execute] obtain 3 iron_ingot / craft 4 stick
+[execute] -> success in 181 ms
+[execute] obtain 3 iron_ingot / craft 8 dark_oak_planks
+[execute] -> success in 379 ms
+[execute] obtain 3 iron_ingot / craft 1 crafting_table
+[execute] -> success in 203 ms
+[execute] obtain 3 iron_ingot / place a crafting_table on the ground near the bot
+[execute] -> success in 166 ms
+[execute] obtain 3 iron_ingot / craft 1 wooden_pickaxe
+[execute] -> success in 314 ms
+[execute] obtain 3 iron_ingot / mine 11 stone (drops cobblestone)
+[execute] -> Timeout in 60003 ms
+[execute] obtain 3 iron_ingot / place a crafting_table on the ground near the bot
+[execute] -> success in 459 ms
+[execute] obtain 3 iron_ingot / craft 1 furnace
+[execute] -> success in 362 ms
+[execute] obtain 3 iron_ingot / place a furnace on the ground near the bot
+[execute] -> success in 570 ms
+[execute] obtain 3 iron_ingot / mine 3 stone (drops cobblestone)
+[execute] -> success in 5714 ms
+[execute] obtain 3 iron_ingot / craft 1 stone_pickaxe
+[execute] -> success in 1232 ms
+[execute] obtain 3 iron_ingot / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 20080 ms
+[execute] obtain 4 dark_oak_log / mine 1 dark_oak_log
+[execute] -> Timeout in 20093 ms
+[execute] obtain 4 dark_oak_log / mine 4 dark_oak_log
+[execute] -> Timeout in 32001 ms
+[execute] obtain 1 iron_pickaxe / place a crafting_table on the ground near the bot
+[execute] -> success in 1266 ms
+[execute] obtain 1 iron_pickaxe / craft 4 stick
+[execute] -> success in 183 ms
+[execute] obtain 1 iron_pickaxe / craft 4 dark_oak_planks
+[execute] -> success in 201 ms
+[execute] obtain 1 iron_pickaxe / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 20020 ms
+[execute] obtain 1 iron_pickaxe / place a crafting_table on the ground near the bot
+[execute] -> success in 169 ms
+[execute] obtain 1 iron_pickaxe / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 24997 ms
+[execute] obtain 1 iron_pickaxe / place a crafting_table on the ground near the bot
+[execute] -> success in 853 ms
+[execute] obtain 1 iron_pickaxe / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27002 ms
+[execute] obtain 1 iron_axe / place a crafting_table on the ground near the bot
+[execute] -> success in 162 ms
+[execute] obtain 1 iron_axe / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27002 ms
+[execute] obtain 1 iron_axe / place a crafting_table on the ground near the bot
+[execute] -> success in 1097 ms
+[execute] obtain 1 iron_axe / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27001 ms
+[execute] obtain 1 iron_axe / place a crafting_table on the ground near the bot
+[execute] -> success in 663 ms
+[execute] obtain 1 iron_axe / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 21893 ms
+[execute] obtain 3 iron_ingot / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27001 ms
+[execute] obtain 3 iron_ingot / place a crafting_table on the ground near the bot
+[execute] -> success in 804 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 3 iron_ingot / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 21821 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 3 iron_ingot / place a crafting_table on the ground near the bot
+[execute] -> success in 819 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 3 iron_ingot / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 23310 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 2 cooked_beef / place a crafting_table on the ground near the bot
+[execute] -> success in 199 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17165 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 2 cooked_beef / place a crafting_table on the ground near the bot
+[execute] -> success in 924 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 18592 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 2 cooked_beef / place a crafting_table on the ground near the bot
+[execute] -> success in 1412 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17129 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 2 cooked_beef / place a crafting_table on the ground near the bot
+[execute] -> success in 770 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 16/20 and no food to eat
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17830 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 2 cooked_beef / place a crafting_table on the ground near the bot
+[execute] -> success in 1140 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 18119 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 2 cooked_beef / place a crafting_table on the ground near the bot
+[execute] -> success in 1349 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 17761 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_sword / place a crafting_table on the ground near the bot
+[execute] -> success in 1312 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_sword / craft 1 stone_pickaxe
+[execute] -> success in 407 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_sword / mine 2 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 19031 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_sword / place a crafting_table on the ground near the bot
+[execute] -> success in 864 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_sword / mine 2 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 19553 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_sword / place a crafting_table on the ground near the bot
+[execute] -> success in 866 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_sword / mine 2 iron_ore (drops raw_iron)
+[execute] -> Timeout in 22059 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_boots / place a crafting_table on the ground near the bot
+[execute] -> success in 844 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_boots / mine 4 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 20584 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_boots / place a crafting_table on the ground near the bot
+[execute] -> success in 877 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_boots / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 19973 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_boots / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15472 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 4 torch / craft 4 torch
+[execute] -> success in 297 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_helmet / mine 4 iron_ore (drops raw_iron)
+[execute] -> success in 29215 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_helmet / smelt 4 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 43769 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_helmet / smelt 1 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 11567 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_helmet / place a crafting_table on the ground near the bot
+[execute] -> PrimitiveError in 1 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_helmet / craft 1 iron_helmet
+[execute] -> success in 833 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 stone_axe / craft 4 stick
+[execute] -> success in 199 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 stone_axe / craft 1 stone_axe
+[execute] -> success in 687 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_leggings / mine 6 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 17850 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 15/20 and no food to eat
+[execute] obtain 1 iron_leggings / mine 4 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15544 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 1 bucket / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 43298 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 1 bucket / place a crafting_table on the ground near the bot
+[execute] -> success in 888 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 1 bucket / craft 1 bucket
+[execute] -> PrimitiveError in 98 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 1 bucket / craft 4 dark_oak_planks
+[execute] -> success in 242 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 1 bucket / craft 1 crafting_table
+[execute] -> success in 200 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 1 bucket / place a crafting_table on the ground near the bot
+[execute] -> success in 1228 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 1 bucket / craft 1 bucket
+[execute] -> success in 375 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15501 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 3 raw_iron / craft 1 stone_pickaxe
+[execute] -> success in 4281 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 16543 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 14/20 and no food to eat
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15286 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 13/20 and no food to eat
+[execute] obtain 1 shield / craft 4 dark_oak_planks
+[execute] -> success in 167 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 13/20 and no food to eat
+[execute] obtain 1 shield / mine 1 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 16898 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 12/20 and no food to eat
+[execute] obtain 1 shield / mine 1 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15220 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 12/20 and no food to eat
+[execute] obtain 1 iron_boots / mine 4 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15142 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 12/20 and no food to eat
+[execute] obtain 1 iron_boots / mine 4 iron_ore (drops raw_iron)
+[execute] -> PrimitiveError in 31388 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 12/20 and no food to eat
+[execute] obtain 1 iron_boots / mine 2 iron_ore (drops raw_iron)
+[execute] -> Timeout in 22001 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 12/20 and no food to eat
+[execute] obtain 1 wooden_sword / craft 1 wooden_sword
+[execute] -> success in 1314 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 11/20 and no food to eat
+[execute] obtain 1 iron_axe / craft 4 stick
+[execute] -> success in 207 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 11/20 and no food to eat
+[execute] obtain 1 iron_axe / mine 1 iron_ore (drops raw_iron)
+[execute] -> Timeout in 20001 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 11/20 and no food to eat
+[execute] obtain 1 iron_axe / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 34461 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 11/20 and no food to eat
+[execute] obtain 1 iron_axe / craft 1 iron_axe
+[execute] -> success in 870 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 11/20 and no food to eat
+[execute] obtain 1 shield / craft 4 dark_oak_planks
+[execute] -> success in 198 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 11/20 and no food to eat
+[execute] obtain 1 shield / mine 1 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 17235 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 11/20 and no food to eat
+[execute] obtain 1 shield / mine 1 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15577 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 11/20 and no food to eat
+[execute] obtain 1 shield / mine 1 iron_ore (drops raw_iron)
+[execute] -> success in 14696 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 11/20 and no food to eat
+[execute] obtain 1 shield / smelt 1 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 18195 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 shield / craft 1 shield
+[execute] -> success in 1064 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 wooden_pickaxe / craft 4 dark_oak_planks
+[execute] -> success in 270 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 wooden_pickaxe / craft 1 wooden_pickaxe
+[execute] -> success in 266 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27015 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 stone_sword / craft 4 stick
+[execute] -> success in 202 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 stone_sword / craft 1 stone_sword
+[execute] -> success in 1051 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 iron_leggings / mine 5 iron_ore (drops raw_iron)
+[execute] -> PrimitiveError in 5274 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 iron_leggings / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 17372 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 iron_chestplate / mine 4 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15187 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 iron_chestplate / craft 1 stone_pickaxe
+[execute] -> success in 1655 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 10/20 and no food to eat
+[execute] obtain 1 iron_chestplate / mine 4 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 19552 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 1 iron_chestplate / mine 4 iron_ore (drops raw_iron)
+[execute] -> PrimitiveError in 19343 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 1 iron_chestplate / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15395 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 1 iron_chestplate / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 23869 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> success in 874 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 4 stick / craft 4 dark_oak_planks
+[execute] -> success in 160 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 4 stick / craft 4 stick
+[execute] -> success in 245 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 1 iron_pickaxe / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 32027 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 1 iron_pickaxe / craft 1 iron_pickaxe
+[execute] -> success in 1923 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 9/20 and no food to eat
+[execute] obtain 1 diamond / mine 1 diamond_ore (drops diamond)
+[execute] -> Timeout in 20001 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 8/20 and no food to eat
+[execute] obtain 1 iron_sword / smelt 2 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 24097 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 8/20 and no food to eat
+[execute] obtain 1 iron_sword / craft 1 iron_sword
+[execute] -> success in 1003 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 8/20 and no food to eat
+[execute] obtain 1 crafting_table / craft 4 dark_oak_planks
+[execute] -> success in 240 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 8/20 and no food to eat
+[execute] obtain 1 crafting_table / craft 1 crafting_table
+[execute] -> success in 266 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 8/20 and no food to eat
+[execute] obtain 1 diamond / mine 1 diamond_ore (drops diamond)
+[execute] -> RuntimeError in 15087 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 8/20 and no food to eat
+[execute] obtain 1 diamond / mine 9 diamond_ore (drops diamond)
+[execute] -> RuntimeError in 15532 ms
+[rest] until healed (max 120 s)
+[rest] -> can't heal: food 7/20 and no food to eat
+[execute] obtain 1 diamond / mine 1 diamond_ore (drops diamond)
+[execute] -> RuntimeError in 15995 ms
+[bot] disconnected: disconnect.quitting

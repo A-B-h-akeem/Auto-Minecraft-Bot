@@ -1,0 +1,124 @@
+{
+    "schema_version": 1,
+    "tick": 3353,
+    "position": {
+        "x": 105.5,
+        "y": 144,
+        "z": -23.5
+    },
+    "dimension": "overworld",
+    "biome": "dark_forest",
+    "health": 20,
+    "food": 20,
+    "time_of_day": 1033,
+    "is_night": false,
+    "inventory": {},
+    "equipped": null,
+    "nearby_blocks": {
+        "dark_oak_leaves": {
+            "count": 883,
+            "nearest": {
+                "x": 105,
+                "y": 143,
+                "z": -24
+            }
+        },
+        "dirt": {
+            "count": 851,
+            "nearest": {
+                "x": 107,
+                "y": 135,
+                "z": -23
+            }
+        },
+        "stone": {
+            "count": 706,
+            "nearest": {
+                "x": 105,
+                "y": 132,
+                "z": -24
+            }
+        },
+        "grass_block": {
+            "count": 462,
+            "nearest": {
+                "x": 105,
+                "y": 135,
+                "z": -24
+            }
+        },
+        "dark_oak_log": {
+            "count": 304,
+            "nearest": {
+                "x": 107,
+                "y": 143,
+                "z": -23
+            }
+        },
+        "oak_leaves": {
+            "count": 300,
+            "nearest": {
+                "x": 107,
+                "y": 140,
+                "z": -28
+            }
+        },
+        "red_mushroom_block": {
+            "count": 30,
+            "nearest": {
+                "x": 96,
+                "y": 140,
+                "z": -32
+            }
+        },
+        "oak_log": {
+            "count": 27,
+            "nearest": {
+                "x": 107,
+                "y": 139,
+                "z": -29
+            }
+        },
+        "short_grass": {
+            "count": 20,
+            "nearest": {
+                "x": 105,
+                "y": 136,
+                "z": -23
+            }
+        },
+        "iron_ore": {
+            "count": 8,
+            "nearest": {
+                "x": 104,
+                "y": 131,
+                "z": -24
+            }
+        },
+        "gravel": {
+            "count": 6,
+            "nearest": {
+                "x": 109,
+                "y": 132,
+                "z": -32
+            }
+        },
+        "mushroom_stem": {
+            "count": 4,
+            "nearest": {
+                "x": 94,
+                "y": 140,
+                "z": -33
+            }
+        },
+        "coal_ore": {
+            "count": 3,
+            "nearest": {
+                "x": 115,
+                "y": 134,
+                "z": -29
+            }
+        }
+    },
+    "nearby_entities": []
+}

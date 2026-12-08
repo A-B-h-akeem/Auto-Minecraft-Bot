@@ -1,0 +1,373 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.11kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 242B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
+#4 resolve docker.io/library/node:22.23.1-bookworm-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.26kB done
+#5 DONE 0.0s
+
+#6 [5/6] COPY bot/src ./src
+#6 CACHED
+
+#7 [2/6] WORKDIR /app/bot
+#7 CACHED
+
+#8 [3/6] COPY bot/package.json bot/package-lock.json ./
+#8 CACHED
+
+#9 [4/6] RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+#9 CACHED
+
+#10 [6/6] RUN mkdir -p /app/configs /app/skills/library
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:96c80dbb263f12473e91ab101b1f932d27e4de003c7f6b2d7d335b6240f7106c done
+#11 exporting config sha256:22093bbb1eadeb39354bcdee72f5ffe1b0947c03c3314155b776dcc6df7f31ee done
+#11 exporting attestation manifest sha256:370b6e730a3a58ba91318daac4aa891dee04b2a2f8655ea6f1b2262857354229 0.0s done
+#11 exporting manifest list sha256:1ea3317ec2adeb985184d4f500e464caef93a50f3f9d65935060e6e3639c3c4c 0.0s done
+#11 naming to docker.io/library/craftmind-sandbox:latest done
+#11 unpacking to docker.io/library/craftmind-sandbox:latest done
+#11 DONE 0.1s
+Bot sandbox: Minecraft on host port 25565, bridge on http://127.0.0.1:3100
+[bridge] listening on http://0.0.0.0:3000
+PartialReadError: Read error for undefined : Missing characters in string, found size is 108271 expected size was 114153
+    at new ExtendableError (/app/bot/node_modules/protodef/src/utils.js:63:13)
+    at new PartialReadError (/app/bot/node_modules/protodef/src/utils.js:70:5)
+    at Object.string (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:107:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:891:65)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:893:11)
+    at Object.ArmorTrimMaterial (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:898:9)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:503:55)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:506:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:518:13)
+    at Object.SlotComponent (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:720:9)
+[perception] loaded 0 remembered blocks for world-seed12345
+[bot] spawned as CraftMindBot on host.docker.internal:25565 (Minecraft 1.21.1)
+[body] on
+[execute] obtain 1 crafting_table / mine 1 dark_oak_log
+[execute] -> Timeout in 20004 ms
+[execute] obtain 1 crafting_table / craft 4 dark_oak_planks
+[execute] -> success in 194 ms
+[execute] obtain 1 crafting_table / craft 1 crafting_table
+[execute] -> success in 200 ms
+[execute] obtain 4 stick / mine 1 dark_oak_log
+[execute] -> success in 3702 ms
+[execute] obtain 4 stick / craft 4 dark_oak_planks
+[execute] -> success in 152 ms
+[execute] obtain 4 stick / craft 4 stick
+[execute] -> success in 179 ms
+[execute] obtain 1 wooden_pickaxe / mine 1 dark_oak_log
+[execute] -> success in 3664 ms
+[execute] obtain 1 wooden_pickaxe / craft 4 dark_oak_planks
+[execute] -> success in 156 ms
+[execute] obtain 1 wooden_pickaxe / place a crafting_table on the ground near the bot
+[execute] -> success in 3167 ms
+[execute] obtain 1 wooden_pickaxe / craft 1 wooden_pickaxe
+[execute] -> success in 255 ms
+[execute] obtain 8 cobblestone / mine 8 stone (drops cobblestone)
+[execute] -> success in 49462 ms
+[execute] obtain 1 stone_pickaxe / place a crafting_table on the ground near the bot
+[execute] -> success in 1224 ms
+[execute] obtain 1 stone_pickaxe / craft 1 stone_pickaxe
+[execute] -> success in 303 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 20853 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 15517 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 15522 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 16079 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 5551 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 2026 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 2071 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 2053 ms
+[execute] obtain 4 coal / place a crafting_table on the ground near the bot
+[execute] -> success in 755 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> Timeout in 32004 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 22300 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 22760 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 15469 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 15558 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 15554 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 15529 ms
+[execute] obtain 4 coal / mine 4 coal_ore (drops coal)
+[execute] -> RuntimeError in 16504 ms
+[execute] obtain 1 stone_axe / craft 4 stick
+[execute] -> success in 257 ms
+[execute] obtain 1 stone_axe / place a crafting_table on the ground near the bot
+[execute] -> success in 1170 ms
+[execute] obtain 1 stone_axe / craft 1 stone_axe
+[execute] -> success in 317 ms
+[execute] obtain 1 stone_pickaxe / craft 1 stone_pickaxe
+[execute] -> success in 266 ms
+[execute] obtain 1 stone_sword / craft 4 dark_oak_planks
+[execute] -> success in 279 ms
+[execute] obtain 1 stone_sword / craft 4 stick
+[execute] -> success in 192 ms
+[execute] obtain 1 stone_sword / craft 1 stone_sword
+[execute] -> success in 269 ms
+[execute] obtain 4 torch / mine 1 coal_ore (drops coal)
+[execute] -> RuntimeError in 16809 ms
+[execute] obtain 4 torch / mine 1 coal_ore (drops coal)
+[execute] -> RuntimeError in 15119 ms
+[execute] obtain 4 torch / mine 1 coal_ore (drops coal)
+[execute] -> RuntimeError in 15511 ms
+[execute] obtain 4 torch / mine 1 coal_ore (drops coal)
+[execute] -> RuntimeError in 15510 ms
+[execute] obtain 3 raw_iron / place a crafting_table on the ground near the bot
+[execute] -> success in 1197 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 18384 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15662 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 16563 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 16406 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15583 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15518 ms
+[execute] obtain 3 raw_iron / place a crafting_table on the ground near the bot
+[execute] -> success in 1134 ms
+[execute] obtain 3 raw_iron / craft 1 stone_pickaxe
+[execute] -> success in 323 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 17006 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27048 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27003 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27053 ms
+[execute] obtain 3 raw_iron / place a crafting_table on the ground near the bot
+[execute] -> success in 686 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 17160 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15502 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15531 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27003 ms
+[execute] obtain 3 raw_iron / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27067 ms
+[execute] obtain 1 iron_pickaxe / craft 4 stick
+[execute] -> success in 192 ms
+[execute] obtain 1 iron_pickaxe / place a crafting_table on the ground near the bot
+[execute] -> success in 1239 ms
+[execute] obtain 1 iron_pickaxe / craft 1 furnace
+[execute] -> success in 318 ms
+[execute] obtain 1 iron_pickaxe / place a furnace on the ground near the bot
+[execute] -> success in 253 ms
+[execute] obtain 1 iron_pickaxe / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 32356 ms
+[execute] obtain 1 iron_pickaxe / craft 1 iron_pickaxe
+[execute] -> success in 863 ms
+[execute] obtain 1 iron_sword / mine 2 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 16944 ms
+[execute] obtain 1 iron_sword / mine 2 iron_ore (drops raw_iron)
+[execute] -> Timeout in 22004 ms
+[execute] obtain 1 iron_sword / mine 2 iron_ore (drops raw_iron)
+[execute] -> success in 8403 ms
+[execute] obtain 1 iron_sword / smelt 2 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 30046 ms
+[execute] obtain 1 iron_sword / craft 1 iron_sword
+[execute] -> PrimitiveError in 1051 ms
+[execute] obtain 1 iron_sword / craft 1 iron_sword
+[execute] -> PrimitiveError in 65 ms
+[execute] obtain 1 iron_sword / craft 1 iron_sword
+[execute] -> success in 2566 ms
+[execute] obtain 3 iron_ingot / mine 1 raw_iron_block
+[execute] -> RuntimeError in 16983 ms
+[execute] obtain 3 iron_ingot / mine 1 raw_iron_block
+[execute] -> RuntimeError in 73 ms
+[execute] obtain 3 iron_ingot / mine 1 raw_iron_block
+[execute] -> RuntimeError in 4 ms
+[execute] obtain 3 iron_ingot / mine 1 raw_iron_block
+[execute] -> RuntimeError in 11 ms
+[execute] obtain 3 iron_ingot / mine 3 iron_ore (drops raw_iron)
+[execute] -> Timeout in 27003 ms
+[execute] obtain 3 iron_ingot / mine 3 iron_ore (drops raw_iron)
+[execute] -> success in 5172 ms
+[execute] obtain 3 iron_ingot / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> PrimitiveError in 45081 ms
+[execute] obtain 3 iron_ingot / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> Timeout in 48004 ms
+[execute] obtain 3 iron_ingot / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> Timeout in 48003 ms
+[execute] obtain 3 iron_ingot / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> PrimitiveError in 45005 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20031 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20004 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20003 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20047 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20003 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20049 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20003 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20055 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20004 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20082 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20060 ms
+[execute] obtain 1 furnace / craft 1 furnace
+[execute] -> Timeout in 20075 ms
+[execute] obtain 3 iron_ingot / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> PrimitiveError in 45017 ms
+[execute] obtain 3 iron_ingot / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> Timeout in 48020 ms
+[execute] obtain 3 iron_ingot / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> Timeout in 48003 ms
+[execute] obtain 3 iron_ingot / smelt 3 raw_iron into iron_ingot using coal as fuel
+[execute] -> Timeout in 48066 ms
+[rest] until day (max 480 s)
+[rest] -> morning came
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15623 ms
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15387 ms
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15786 ms
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15368 ms
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15085 ms
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> RuntimeError in 15686 ms
+[execute] obtain 2 cooked_beef / kill cow until you have 2 more beef
+[execute] -> Death in 6356 ms
+[execute] obtain 1 wooden_pickaxe / mine 2 dark_oak_log
+[execute] -> Timeout in 22004 ms
+[execute] obtain 1 wooden_pickaxe / craft 8 dark_oak_planks
+[execute] -> success in 396 ms
+[execute] obtain 1 wooden_pickaxe / craft 4 stick
+[execute] -> success in 197 ms
+[execute] obtain 1 wooden_pickaxe / craft 1 wooden_pickaxe
+[execute] -> PrimitiveError in 410 ms
+[execute] obtain 1 wooden_pickaxe / craft 1 wooden_pickaxe
+[execute] -> PrimitiveError in 11064 ms
+[execute] obtain 1 wooden_pickaxe / craft 1 wooden_pickaxe
+[execute] -> PrimitiveError in 4283 ms
+[execute] obtain 1 wooden_pickaxe / craft 1 wooden_pickaxe
+[execute] -> success in 16048 ms
+[execute] obtain 1 bucket / mine 3 stone (drops cobblestone)
+[execute] -> success in 25982 ms
+[execute] obtain 1 bucket / craft 1 stone_pickaxe
+[execute] -> success in 13808 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 24251 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 16503 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 16026 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 19093 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 16087 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15464 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15584 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15561 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15571 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15146 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15166 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15621 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15648 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15675 ms
+[execute] obtain 1 bucket / craft 4 stick
+[execute] -> success in 164 ms
+[execute] obtain 1 bucket / craft 1 stone_pickaxe
+[execute] -> success in 1217 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+PartialReadError: Read error for undefined : undefined
+    at new ExtendableError (/app/bot/node_modules/protodef/src/utils.js:63:13)
+    at new PartialReadError (/app/bot/node_modules/protodef/src/utils.js:70:5)
+    at Object.readBool [as bool] (/app/bot/node_modules/protodef/src/datatypes/utils.js:91:41)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:427:35)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:433:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:435:13)
+    at Object.SlotComponent (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:720:9)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:957:49)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:962:15)
+    at eval (eval at compile (/app/bot/node_modules/protodef/src/compiler.js:262:12), <anonymous>:980:13)
+[execute] -> RuntimeError in 20040 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15527 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15554 ms
+[execute] obtain 1 bucket / mine 3 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15164 ms
+[execute] obtain 1 iron_ingot / mine 1 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15100 ms
+[execute] obtain 1 iron_ingot / mine 1 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 18510 ms
+[execute] obtain 1 iron_ingot / mine 1 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15216 ms
+[execute] obtain 1 iron_ingot / mine 1 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 15164 ms
+[execute] obtain 1 iron_ingot / craft 1 stone_pickaxe
+[execute] -> success in 1589 ms
+[execute] obtain 1 iron_ingot / mine 1 iron_ore (drops raw_iron)
+[execute] -> RuntimeError in 17585 ms
+[execute] obtain 1 iron_ingot / mine 1 iron_ore (drops raw_iron)
+[execute] -> success in 10654 ms
+[execute] obtain 1 iron_ingot / smelt 1 raw_iron into iron_ingot using coal as fuel
+[execute] -> success in 14763 ms
+[execute] obtain 4 coal / mine 3 coal_ore (drops coal)
+[execute] -> Timeout in 27059 ms
+[execute] obtain 4 coal / mine 3 coal_ore (drops coal)
+[execute] -> Timeout in 27008 ms
+[execute] obtain 4 coal / mine 3 coal_ore (drops coal)
+[execute] -> Timeout in 27026 ms
+[execute] obtain 4 coal / mine 3 coal_ore (drops coal)
+[execute] -> Timeout in 27004 ms
+[execute] obtain 4 coal / mine 3 coal_ore (drops coal)
+[execute] -> Timeout in 27381 ms
+[execute] obtain 4 coal / mine 3 coal_ore (drops coal)
+[execute] -> RuntimeError in 15786 ms
+[bot] disconnected: disconnect.quitting

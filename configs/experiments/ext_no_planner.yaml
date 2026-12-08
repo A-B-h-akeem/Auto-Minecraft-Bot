@@ -1,0 +1,15 @@
+# Extension B ablation: full, but WITHOUT the recipe-checked planner (CHANGELOG §22). Like Voyager:
+# no step plan; the whole task ("obtain 1 iron_pickaxe") is one step and the code writer works out
+# the rest. Programs that gain items count as progress (up to 30 per task), so short programs can
+# still finish a long task. Compare with full.yaml to measure what the planner adds.
+name: ext_no_planner
+model: "${EVAL_MODEL}"
+attempt_budget: 150           # same for every experiment (decided 2026-11-23)
+seeds: [12345, 67890, 24680]   # same as configs/game.yaml
+reset_world: per_run         # per_run | per_task (docs/interface.md §6)
+program_seconds: 20         # time limit per program (game max: program_timeout_seconds); smelting and multi-block mining get more
+planner: none                # llm (LLM plan, repaired by recipes) | recipe (recipes only) | none (no plan)
+use_curriculum: true
+use_skill_library: true
+use_self_correction: true
+use_body: true

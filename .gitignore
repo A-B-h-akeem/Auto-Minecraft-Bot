@@ -1,0 +1,55 @@
+# ---- Secrets -----------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---- Minecraft server: only the README is ours (jar, worlds, libraries and generated files are not)
+server/*
+!server/README.md
+
+# ---- Run output --------------------------------------------------------------------------------
+# Per-run logs: every prompt, program and game state (~160 MB for the 40 runs). Too big for git;
+# eval.analyze and eval.skill_usage need them to recompute the numbers, so archive them separately.
+logs/
+# Experiment results ARE tracked (small: runs.jsonl, the runner's logs, analysis tables and charts),
+# because the report's numbers come from them. Smoke tests are not.
+eval/results/test-*/
+eval/results/analysis-test/
+# Console output of long runs started from the repo root (full-*.log, queue-*.log)
+/*.log
+nohup.out
+# Old copies of results and skills kept by hand
+backups/
+
+# ---- Skill library: filled during runs, reset before each experiment; only the empty index is kept
+skills/library/*
+!skills/library/index.json
+
+# ---- Python ------------------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# ---- Node --------------------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+
+# ---- Editors and OS ----------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# ---- Claude Code: personal settings (shared settings in .claude/settings.json stay tracked)
+.claude/settings.local.json

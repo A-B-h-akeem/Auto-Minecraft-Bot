@@ -1,0 +1,190 @@
+{
+    "schema_version": 1,
+    "success": false,
+    "timed_out": false,
+    "duration_ms": 3837,
+    "error": {
+        "type": "Death",
+        "message": "The bot died during the program. The task counts as failed.",
+        "line": null,
+        "stack": null
+    },
+    "events": [
+        {
+            "t_ms": 1,
+            "type": "log",
+            "text": "waiting"
+        },
+        {
+            "t_ms": 2043,
+            "type": "chat",
+            "text": "CraftMindBot was killed"
+        },
+        {
+            "t_ms": 2093,
+            "type": "damage",
+            "text": "health 20 -> 0"
+        },
+        {
+            "t_ms": 2093,
+            "type": "death",
+            "text": "Bot died"
+        },
+        {
+            "t_ms": 2148,
+            "type": "respawn",
+            "text": "Bot respawned"
+        }
+    ],
+    "inventory_delta": {
+        "oak_log": -3
+    },
+    "observation": {
+        "schema_version": 1,
+        "tick": 10980,
+        "position": {
+            "x": 102.5,
+            "y": 135,
+            "z": -23.5
+        },
+        "dimension": "overworld",
+        "biome": "dark_forest",
+        "health": 20,
+        "food": 20,
+        "time_of_day": 1000,
+        "is_night": false,
+        "inventory": {},
+        "equipped": null,
+        "nearby_blocks": {
+            "stone": {
+                "count": 4643,
+                "nearest": {
+                    "x": 102,
+                    "y": 132,
+                    "z": -25
+                }
+            },
+            "dirt": {
+                "count": 1372,
+                "nearest": {
+                    "x": 102,
+                    "y": 134,
+                    "z": -25
+                }
+            },
+            "dark_oak_leaves": {
+                "count": 791,
+                "nearest": {
+                    "x": 95,
+                    "y": 134,
+                    "z": -26
+                }
+            },
+            "grass_block": {
+                "count": 634,
+                "nearest": {
+                    "x": 102,
+                    "y": 134,
+                    "z": -24
+                }
+            },
+            "dark_oak_log": {
+                "count": 336,
+                "nearest": {
+                    "x": 107,
+                    "y": 136,
+                    "z": -23
+                }
+            },
+            "oak_leaves": {
+                "count": 200,
+                "nearest": {
+                    "x": 102,
+                    "y": 138,
+                    "z": -28
+                }
+            },
+            "gravel": {
+                "count": 192,
+                "nearest": {
+                    "x": 105,
+                    "y": 127,
+                    "z": -19
+                }
+            },
+            "coal_ore": {
+                "count": 105,
+                "nearest": {
+                    "x": 108,
+                    "y": 131,
+                    "z": -34
+                }
+            },
+            "red_mushroom_block": {
+                "count": 67,
+                "nearest": {
+                    "x": 95,
+                    "y": 138,
+                    "z": -31
+                }
+            },
+            "clay": {
+                "count": 41,
+                "nearest": {
+                    "x": 103,
+                    "y": 123,
+                    "z": -31
+                }
+            },
+            "short_grass": {
+                "count": 22,
+                "nearest": {
+                    "x": 99,
+                    "y": 135,
+                    "z": -23
+                }
+            },
+            "iron_ore": {
+                "count": 20,
+                "nearest": {
+                    "x": 103,
+                    "y": 131,
+                    "z": -23
+                }
+            },
+            "oak_log": {
+                "count": 16,
+                "nearest": {
+                    "x": 103,
+                    "y": 139,
+                    "z": -30
+                }
+            },
+            "mushroom_stem": {
+                "count": 6,
+                "nearest": {
+                    "x": 94,
+                    "y": 135,
+                    "z": -33
+                }
+            },
+            "furnace": {
+                "count": 1,
+                "nearest": {
+                    "x": 93,
+                    "y": 131,
+                    "z": -29
+                }
+            },
+            "crafting_table": {
+                "count": 1,
+                "nearest": {
+                    "x": 105,
+                    "y": 136,
+                    "z": -30
+                }
+            }
+        },
+        "nearby_entities": []
+    }
+}

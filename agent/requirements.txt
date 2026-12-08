@@ -1,0 +1,5 @@
+# Owner: B. Exact versions for reproducible runs (Python 3.14).
+# HTTP calls to Ollama and the bridge use only the standard library.
+PyYAML==6.0.3
+pytest==9.2.0
+matplotlib==3.11.2  # eval/analyze.py charts
