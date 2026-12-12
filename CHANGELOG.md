@@ -1027,3 +1027,78 @@ Removed:
 - `MC_HOST`: the bot doesn't load `.env`, and `start_bot.sh` always passes `host.docker.internal`.
 
 `BODY_DEBUG` and `MC_HOST` are now described in a comment as shell variables. Existing `.env` files keep working; the extra keys are just ignored.
+
+## 40. 2026-12-11: far fewer LLM calls (step templates)
+
+**Why.** Every program, including every retry of a search, was written by the model: ~218 calls and ~440,000 prompt tokens per `full` run (mean of the 13 recorded runs). The planner's steps already say exactly what to do, so the code was nearly always the same one-liner (§32). Most failed programs were searches that hadn't found the block or mob yet, and each retry was another call.
+
+**What changed** (all off unless a config turns it on, so the 8 reported configs behave as before; the code fingerprint does change):
+- **`use_step_templates`:** `agent/codegen/templates.py` builds the program for a mine, craft, smelt, place or kill step. The LLM is asked only after 2 template programs failed for a reason it might fix. It is not asked about:
+  - a search that found nothing: the next program searches on, in an outward spiral;
+  - partial progress: the next program asks only for what is still missing;
+  - an emergency stop by the body: the same program runs again, as before;
+  - a missing ingredient or broken tool: the step ends and the planner makes a new plan.
+- **`curriculum: tech_tree`:** the next unfinished item of the tech tree, in order. The LLM is asked only once the tree has nothing left.
+- **`num_ctx`, `num_predict`, `keep_alive`** can be set in a config.
+- **`configs/experiments/efficient.yaml`:** the above plus `planner: recipe` and no skill library. Running `agent.main` **without `--config`** now uses the same settings.
+
+A template program uses one attempt of the budget, like a generated one. `attempts.jsonl` says where each program came from (`source`), and `summary.json` counts them (`programs`).
+
+**Result so far: simulated only.** In a stand-in for the game (made-up failure rates: 55% of searches miss, 10% of crafts fail) both configs did the same 24 tasks in 81 programs; `full` made 131 LLM calls, `efficient` 3. The real number will be higher, since real failures are more varied. **Not yet run in Minecraft:** task success and deaths need comparing with `full` on the 5 seeds.
+
+
+## 41. 2026-12-12: tested in real Minecraft on Windows, and what that fixed
+
+§40 was only simulated. This runs it in the game: Mojang's 1.21.1 server, the bot in its Docker sandbox, the agent, and `qwen3.5:4b` in Ollama, on a Windows laptop (RTX 5060 8 GB, 16 GB RAM), with no WSL. Every run used the `efficient` settings (§40) and 150 programs on a fresh world. Each fix below came from watching a run fail.
+
+**Running it on Windows: `scripts/play.py`.** It starts the server (with the Java 21 the Minecraft launcher installed), the bot sandbox and the agent, and stops them at the end. Each world gets its own folder, ports and container, so several can run at once. `--mc-version 1.21.11` runs a newer version, which a TLauncher client can join (`localhost:25575`).
+- **Fix:** `bot/src/index.js` read `configs/game.yaml` line by line on `\n`. In a Windows checkout the lines end in `\r\n`, so the version became `"1.21.1"   # comment` and the bot couldn't connect ("unsupported protocol version"). It now splits on `\r?\n`.
+
+**The model's help as a JSON list of actions (`llm_output: actions`, `agent/codegen/actions.py`).** When a template keeps failing, the model picks one or two actions (mine, craft, smelt, place, kill, explore) instead of writing JavaScript. Ollama holds the reply to a JSON schema, names are checked against the game data (nothing the model writes becomes code), and the step's own template runs after them.
+- Measured on `qwen3.5:4b` (6 failure cases): prompt 1,845 to 334 tokens, reply 72 to 50 tokens, 3.6 to 3.1 s per call. The model is mostly a fixed per-call cost, so 6 times less prompt saves only ~15% of the time; the gain is in calling it less often.
+
+**Fewer calls still.** These were counted as template failures, which sent them to the LLM, whose answer was always "explore" (once it sent a bot from y 111 up to the surface while it looked for coal):
+- a search that ran out of time but covered new ground;
+- an emergency stop by the body, such as a creeper coming back again and again;
+- digging cut short ("Digging aborted"), or an animal that outran the bot.
+
+**Mining (`bot/src/primitives/index.js`).** Ore searches are most of a run's time.
+- Direct 1x2 tunnelling instead of a pathfinder plan for every stretch. It falls back to the pathfinder for anything but plain rock: a drop, water or lava nearby, sand or gravel.
+- Before going underground for ore, the bot packs 3 stone pickaxes and 8 logs (`curriculum.KIT`). In the first run its only pickaxe wore out 40 blocks down, with no wood, and it never got out.
+- A pickaxe that wears out underground is replaced on the spot. Without one it stops, and the planner makes a new plan.
+- The last 40 uses of an iron pickaxe are kept for ores a stone pickaxe can't mine. Before, it was worn out on stone and another had to be made for diamonds.
+- When climbing out is blocked by water, it moves 5 blocks sideways and tries again (twice at most). With sand or gravel overhead it walks out instead, because climbing next to it kept a desert bot "climbing" for 80 programs. When digging down is blocked, it moves 8 blocks.
+- A crafting table 8+ blocks away and 3+ up or down: with planks to spare it places a new one where it is. Walking back out of a pit timed out 4 programs in a row.
+- It stops for coal in the tunnel walls only while it has less than 16 (iron is always taken).
+- It no longer stops for copper or lapis seen in the tunnel walls, and walks over drops every 4 blocks instead of after each one.
+- Diamonds are searched for at y −56 to −50 (was −58 to −52), above the lava lakes.
+
+**Seeing (`bot/src/perception.js`).** The bot only knew blocks within 24 blocks. A horizon scan now casts 288 rays out to 96 blocks every 2 s and remembers the first block each one hits, if it is a log or leaves. That is only what is in plain sight, so still no x-ray. The wood template walks to trees (or leaves) it saw far away. Before, it walked past a forest 30 blocks off its path on desert seed 13579.
+
+**Memory.** When the bot's block memory was full (300,000 blocks) it stopped remembering anything new. On long runs, a crafting table it had just placed was then "not there". It now forgets the farthest quarter instead, never crafting tables or furnaces.
+
+**Any wood, any meat.** In `curriculum: tech_tree` mode, "4 oak_log" is done with 4 logs of any wood, and the wood template takes any tree. It had chopped jungle logs and still failed the task. A food task's hunt takes any meat animal: a jungle has no cows. Your report names this weakness (§36, "the curriculum and planner name oak_log").
+
+**Staying alive (`bot/src/body.js`, `agent/main.py`).**
+- The body's emergency sprint never runs into lava or off a drop: it turns, or lets the pathfinder plan. It backs off from a fight next to lava. A zombie had knocked it into lava.
+- A mob the body had given up chasing counts again when it is hurting the bot. A drowned killed it from 14 health while it stood still.
+- In the efficient mode, a bot that is still weak after trying to heal (nothing to eat) waits for day before surface work, also between programs of a step. Twice a starving bot hunted through the night at low health and was shot by a skeleton.
+
+**Results** (real Minecraft, `qwen3.5:4b`, 150 programs; `full` is the reported 5-seed results, with `qwen3:4b-instruct`):
+
+| Seed (spawn) | `full`: tasks, LLM calls | `efficient`, real MC: tasks | programs | LLM calls | deaths | best item |
+|---|---|---|---|---|---|---|
+| 12345 (dark forest) | 23/28, 220 | 35/37 | 150 | 7 | 2 | diamond (program 148) |
+| 67890 | 22/34, 234 | 25/31 | 150 | 14 | 0 | iron pickaxe (37), iron armour |
+| 24680 | 20/27, 227 | 39/41 | 150 | 15 | 1 | diamond (140) |
+| 24680, final code | | 26/29 | 114 (stopped) | 4 | 0 | iron pickaxe (36), iron armour |
+| 97531 (desert) | 12/21, 209 | 19/29 | 134 (stopped) | 0 | 0 | iron pickaxe (55), bucket |
+| 13579 (desert) | 0/11, 191 | 7/16 | 95 (stopped) | 3 | 3 | stone pickaxe |
+
+The `full` column is the 3-seed / 2-seed reruns in `eval/results/analysis-final/runs.csv`. Prompt tokens per run: `full` 366,000–469,000, `efficient` 0–10,000 (about 50 times fewer). Runs marked "stopped" were cut short to try a fix.
+
+The code changed between these runs (each fix was tried on the next one), so this is not a controlled comparison like §35, and there is only one run per seed. Model calls are low every time: the template programs do the work, and the model is asked about a few unusual failures (or picks tasks once the tech tree is done).
+
+**Still open:** deserts are much better but not solved. On 13579 the unarmed bot was killed by drowned near a river (twice, in daylight) and by zombies at night, and after respawning it starts the search for trees again.
+
+The bot changes (`bot/src/`) and the parsing fix also change what the 8 reported configs would do if run again. Their settings are unchanged, but the code fingerprint is new.

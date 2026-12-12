@@ -1,0 +1,24 @@
+# full, but with as few LLM calls as possible (CHANGELOG §40). The planner's steps are so specific that the
+# program for one is nearly always a template, so the model only writes code when a template keeps failing.
+#   use_step_templates  programs come from agent/codegen/templates.py; the LLM only fixes what fails
+#   planner: recipe     the plan comes from the game's recipes (no LLM)
+#   curriculum          next unfinished item of the tech tree (the LLM only when the tree is finished)
+#   use_skill_library   off: the model never calls the skills (§32), and they make every prompt longer
+#   num_ctx, num_predict, keep_alive: less GPU memory, shorter replies, and memory freed sooner between calls
+name: efficient
+model: "${EVAL_MODEL}"
+attempt_budget: 150           # same for every experiment; template programs count too
+seeds: [12345, 67890, 24680]   # same as configs/game.yaml
+reset_world: per_run         # per_run | per_task (docs/interface.md §6)
+program_seconds: 20         # time limit per program (game max: program_timeout_seconds); smelting and multi-block mining get more
+planner: recipe              # llm (LLM plan, repaired by recipes) | recipe (recipes only) | none (no plan)
+use_curriculum: true
+curriculum: tech_tree        # llm | tech_tree
+use_step_templates: true
+use_skill_library: false
+use_self_correction: true
+use_body: true
+llm_output: actions          # code | actions (a short JSON list instead of JavaScript; §41)
+num_ctx: 4096                # default 8192; the actions prompt is ~500 tokens
+num_predict: 256             # default 1536; an actions reply is ~50 tokens
+keep_alive: 5m               # default 30m

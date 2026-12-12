@@ -103,6 +103,24 @@ Details and troubleshooting: [`docs/setup_fedora.md`](docs/setup_fedora.md) (Fed
 Each run takes about an hour. For long runs, detach them from the terminal, or closing it kills the run:
 `setsid nohup ./scripts/run_queue.sh > queue.log 2>&1 < /dev/null &`
 
+**With as few model calls as possible** (the model only writes code when a ready-made program keeps failing; CHANGELOG §40):
+
+```bash
+.venv/bin/python -m agent.main --budget 40                                    # by hand: the default without --config
+./scripts/run.sh configs/experiments/efficient.yaml --seeds 12345             # as an experiment
+```
+
+**On Windows, no WSL needed** (`scripts/play.py`: Mojang's server, the bot in Docker, the agent; CHANGELOG §41). It needs Docker Desktop, Ollama, the server jar in `server/` and Java 21 (the Minecraft launcher's own Java is found by itself):
+
+```bash
+python scripts/play.py --seed-index 2 --fresh --budget 150          # one world, the default (efficient) settings
+python scripts/play.py --mc-version 1.21.11 --task "1 iron_pickaxe" # a newer version, e.g. to watch from your own client
+```
+
+To watch, join `localhost:25575` from Minecraft of the same version (any launcher; the server is offline-mode and only listens on this PC). Each world gets its own folder, so several can run at once with different `--seed-index`, `--port` and `--bridge-port`.
+
+To make each remaining call cheaper, start Ollama with `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 OLLAMA_NUM_PARALLEL=1 ollama serve` (less GPU memory).
+
 **Analysis:**
 
 ```bash

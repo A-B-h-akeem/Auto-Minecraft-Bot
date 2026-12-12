@@ -20,6 +20,11 @@ const FACES = [
 const IGNORED = new Set(['air', 'cave_air', 'void_air'])
 const SCAN_EVERY_TICKS = 10
 const MAX_MEMORY = 300000
+const HORIZON = 96 // blocks; the server sends chunks to about 128 (view-distance 8)
+const HORIZON_RAYS = 48 // around the bot
+const HORIZON_PITCHES = [-0.3, -0.15, -0.05, 0.04, 0.12, 0.25] // radians, from looking down a little to up a little
+const HORIZON_EVERY_TICKS = 40
+const HORIZON_KEEP = /(_log|_leaves)$/
 
 
 const key = (p) => `${p.x},${p.y},${p.z}`
@@ -46,8 +51,19 @@ function createPerception (bot, { radius = 16, scanRadius = 24 } = {}) {
   function remember (pos, name) {
     const k = key(pos)
     if (!name || IGNORED.has(name)) { memory.delete(k); return }
-    if (memory.size >= MAX_MEMORY && !memory.has(k)) return
+    if (memory.size >= MAX_MEMORY && !memory.has(k)) forgetFarthest()
     memory.set(k, { name, x: pos.x, y: pos.y, z: pos.z })
+  }
+
+  // Memory full: forget the farthest quarter (never crafting tables or furnaces). It used to stop remembering
+  // anything new, so on a long desert run a crafting table the bot had just placed was "not there" (§41).
+  function forgetFarthest () {
+    const me = bot.entity ? bot.entity.position : new Vec3(0, 0, 0)
+    const far = [...memory.entries()]
+      .filter(([, e]) => e.name !== 'crafting_table' && e.name !== 'furnace')
+      .map(([k, e]) => [(e.x - me.x) ** 2 + (e.y - me.y) ** 2 + (e.z - me.z) ** 2, k])
+      .sort((a, b) => b[0] - a[0])
+    for (const [, k] of far.slice(0, Math.floor(MAX_MEMORY / 4))) memory.delete(k)
   }
 
   // Is any exposed face of the block at `pos` visible from the eye?
@@ -94,6 +110,24 @@ function createPerception (bot, { radius = 16, scanRadius = 24 } = {}) {
     lastScanMs = Date.now() - t0
   }
 
+  // Look at the horizon, like a player in a desert who sees a tree 80 blocks away: cast rays outward and remember
+  // the first block each one hits (only what is in plain sight, so still no x-ray). The scan above only reaches
+  // scanRadius blocks; without this the bot walked past a forest 30 blocks off its path (§41).
+  function horizonScan () {
+    if (!bot.entity) return
+    const from = eye()
+    for (let i = 0; i < HORIZON_RAYS; i++) {
+      const yaw = (i / HORIZON_RAYS) * 2 * Math.PI
+      for (const pitch of HORIZON_PITCHES) {
+        const dir = new Vec3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch))
+        let hit = null
+        try { hit = bot.world.raycast(from, dir, HORIZON) } catch {}
+        // Only trees: that is what it looks for, and remembering every far block filled the memory (§41).
+        if (hit && hit.position && HORIZON_KEEP.test(hit.name || '') && hit.position.distanceTo(from) > scanRadius) remember(hit.position, hit.name)
+      }
+    }
+  }
+
   function ensureFresh () {
     if (tick - lastScanTick >= 5) scan()
   }
@@ -107,6 +141,7 @@ function createPerception (bot, { radius = 16, scanRadius = 24 } = {}) {
   bot.on('physicsTick', () => {
     tick++
     if (tick - lastScanTick >= SCAN_EVERY_TICKS) scan()
+    if (tick % HORIZON_EVERY_TICKS === 0) horizonScan()
   })
 
   function toMatcher (matching) {

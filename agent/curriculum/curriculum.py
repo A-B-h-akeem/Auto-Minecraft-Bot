@@ -3,9 +3,11 @@
 Proposes the next task. Only 'obtain N item' tasks, so success can be checked from the inventory.
 
 - With use_curriculum: the LLM picks the next task from the bot's progress, guided by a tech tree.
+- With curriculum: tech_tree (CHANGELOG §40): the next unfinished task of the tech tree, in order, without the
+  LLM. It is only asked once the tree has nothing left to try.
 - Without (ablation): a random task from the tech tree that isn't done yet (seeded).
 
-In both modes, survival needs come first (survival_task), so the ablations stay comparable:
+In every mode, survival needs come first (survival_task), so the ablations stay comparable:
 - food: hungry or hurt with nothing to eat -> get food (cooked if a furnace is possible, else raw meat);
 - after losing its tools (a death drops the inventory) -> rebuild a wooden, then a stone pickaxe.
 """
@@ -29,6 +31,14 @@ TECH_TREE = [
 
 MAX_FAILS_PER_TASK = 2
 
+# What a player packs before going mining (in_order mode): spare pickaxes, and wood for more. In the first real
+# run (§41) the only pickaxe wore out 40 blocks underground with no wood, and the bot never got out.
+KIT = (("stone_pickaxe", 3), ("{wood}_log", 8))
+
+
+def is_underground_task(item: str) -> bool:
+    return item in ("coal", "raw_iron", "bucket", "shield", "diamond") or item.startswith(("iron_", "diamond_"))
+
 # Things the bot can eat (enough for "does it have food?").
 FOODS = {"bread", "apple", "golden_apple", "carrot", "potato", "baked_potato", "beetroot", "melon_slice", "sweet_berries",
          "glow_berries", "cookie", "pumpkin_pie", "beef", "cooked_beef", "porkchop", "cooked_porkchop", "mutton",
@@ -49,10 +59,12 @@ PICKAXES = ("wooden_pickaxe", "stone_pickaxe", "iron_pickaxe", "diamond_pickaxe"
 
 
 class Curriculum:
-    def __init__(self, llm: LLMClient, data: GameData, use_llm: bool, seed: int, survival: bool = True):
+    def __init__(self, llm: LLMClient, data: GameData, use_llm: bool, seed: int, survival: bool = True,
+                 in_order: bool = False):
         self.llm = llm
         self.data = data
         self.use_llm = use_llm
+        self.in_order = in_order  # follow the tech tree instead of asking the LLM
         self.survival = survival  # food first and rebuilding tools: part of the body (off with use_body: false)
         self.rng = random.Random(seed)
         self.completed: list[str] = []
@@ -104,6 +116,21 @@ class Curriculum:
                     return item, 1, {"source": "survival", "reason": "has no pickaxe any more (died, or it wore out): rebuilding the basics"}
         return None
 
+    def kit_task(self, obs: dict, item: str) -> tuple[str, int, dict] | None:
+        """Pack before going underground for `item`, if it is on the surface where there is wood."""
+        nearby = obs.get("nearby_blocks", {})
+        on_surface = (obs.get("position") or {}).get("y", 64) >= 55 and any(b == "grass_block" or b.endswith("_log") for b in nearby)
+        if not is_underground_task(item) or not on_surface:
+            return None
+        inv = obs.get("inventory", {})
+        wood = local_wood(inv, nearby)
+        for thing, count in KIT:
+            thing = thing.format(wood=wood)
+            have = sum(n for i, n in inv.items() if i.endswith("_log")) if thing.endswith("_log") else inv.get(thing, 0)
+            if have < count and self._usable(thing, count):
+                return thing, count, {"source": "tech_tree", "kind": "kit", "reason": f"packing for a trip underground ({item})"}
+        return None
+
     def next_task(self, obs: dict) -> tuple[str, int, dict] | None:
         urgent = self.survival_task(obs) if self.survival else None
         if urgent:
@@ -114,6 +141,9 @@ class Curriculum:
                 return None
             item, count = self.rng.choice(candidates)
             return item, count, {"source": "random"}
+        if self.in_order and candidates:
+            item, count = candidates[0]
+            return self.kit_task(obs, item) or (item, count, {"source": "tech_tree"})
         return self._llm_task(obs, candidates)
 
     def _llm_task(self, obs: dict, candidates) -> tuple[str, int, dict] | None:

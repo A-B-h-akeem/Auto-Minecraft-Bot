@@ -27,7 +27,7 @@ if (fs.existsSync(envFile)) process.loadEnvFile(envFile)
 function readGameConfig () {
   const cfg = {}
   const text = fs.readFileSync(path.join(ROOT, 'configs', 'game.yaml'), 'utf8')
-  for (const line of text.split('\n')) {
+  for (const line of text.split(/\r?\n/)) { // \r: a Windows checkout
     const m = line.match(/^([a-z_]+):\s*(.*?)\s*(#.*)?$/)
     if (m) cfg[m[1]] = m[2].replace(/^"(.*)"$/, '$1')
   }
@@ -60,7 +60,7 @@ const bot = mineflayer.createBot({
   port: MC_PORT,
   username: USERNAME,
   auth: 'offline',
-  version: game.minecraft_version
+  version: process.env.MC_VERSION || game.minecraft_version // MC_VERSION: scripts/play.py --mc-version
 })
 bot.loadPlugin(pathfinder)
 

@@ -76,6 +76,22 @@ def test_rest_policy():
     assert len(rows) == 2 and rows[0]["until"] == "day"
 
 
+class StarvingBridge(FakeBridge):
+    def rest(self, until, max_ms):
+        self.calls.append(until)
+        return {"rested_ms": 0, "reason": "can't heal", "observation": {"health": 3, "is_night": True}}
+
+
+def test_too_weak_to_heal_at_night_waits_for_day():
+    logs_step = Step("mine", "oak_log", 3, "oak_log")
+    b = StarvingBridge()
+    main.rest_if_needed(b, logs_step, obs(health=3, night=True), [], cautious=True)
+    assert b.calls == ["healed", "day"]
+    b = StarvingBridge()
+    main.rest_if_needed(b, logs_step, obs(health=3, night=True), [])  # the reported configs: as before
+    assert b.calls == ["healed"]
+
+
 def test_death_after_an_interruption_is_a_death():
     assert died({"error": {"type": "Interrupted"}, "events": [{"type": "death", "text": "Bot died"}]})
     assert died({"error": {"type": "Death"}, "events": []})

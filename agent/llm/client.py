@@ -20,7 +20,7 @@ class LLMError(RuntimeError):
 class LLMClient:
     def __init__(self, url: str, model: str, log_path: Path | None = None, temperature: float = 0.2,
                  num_ctx: int = 8192, seed: int | None = None, timeout_s: float = 600,
-                 num_predict: int = 1536):
+                 num_predict: int = 1536, keep_alive: str = "30m"):
         self.url = url.rstrip("/")
         self.model = model
         self.log_path = log_path
@@ -30,18 +30,19 @@ class LLMClient:
         if seed is not None:
             self.options["seed"] = seed
         self.timeout_s = timeout_s
+        self.keep_alive = keep_alive  # how long Ollama keeps the model in memory after a call
         self.calls = 0
         self.prompt_tokens = 0
         self.completion_tokens = 0
         self.seconds = 0.0
 
-    def chat(self, messages: list[dict], purpose: str, json_mode: bool = False) -> str:
+    def chat(self, messages: list[dict], purpose: str, json_mode: bool = False, schema: dict | None = None) -> str:
         body = {
             "model": self.model, "messages": messages, "stream": False, "think": False,
-            "options": self.options, "keep_alive": "30m",
+            "options": self.options, "keep_alive": self.keep_alive,
         }
-        if json_mode:
-            body["format"] = "json"
+        if schema or json_mode:
+            body["format"] = schema or "json"  # a JSON schema: Ollama only lets the model write what fits it
         start = time.time()
         req = urllib.request.Request(f"{self.url}/api/chat", json.dumps(body).encode(),
                                      {"Content-Type": "application/json"})

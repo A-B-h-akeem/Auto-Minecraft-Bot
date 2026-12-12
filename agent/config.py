@@ -58,13 +58,24 @@ class Config:
     program_seconds: int = 20
     temperature: float = 0.2
     num_ctx: int = 8192
+    num_predict: int = 1536
+    keep_alive: str = "30m"
+    # Fewer LLM calls (CHANGELOG §40). Off unless the config says so, so the older experiments stay as they were.
+    use_step_templates: bool = False  # programs for plan steps come from templates; the LLM only fixes what fails
+    curriculum: str = "llm"  # llm | tech_tree (next unfinished item of the tech tree; the LLM only when it's finished)
+    llm_output: str = "code"  # what the LLM writes to fix a step: code (JavaScript) | actions (a short JSON list)
     raw: dict = field(default_factory=dict)
+
+
+# A run without --config: use the model as little as possible (the same switches as configs/experiments/efficient.yaml).
+NO_CONFIG = {"planner": "recipe", "curriculum": "tech_tree", "use_step_templates": True, "use_skill_library": False,
+             "llm_output": "actions", "num_ctx": 4096, "num_predict": 256, "keep_alive": "5m"}
 
 
 def load_config(experiment_path: str | Path | None = None) -> Config:
     load_env()
     game = yaml.safe_load((ROOT / "configs" / "game.yaml").read_text())
-    exp = yaml.safe_load(Path(experiment_path).read_text()) if experiment_path else {}
+    exp = yaml.safe_load(Path(experiment_path).read_text()) if experiment_path else dict(NO_CONFIG)
     exp = {k: _expand(v) for k, v in (exp or {}).items()}
 
     model = exp.get("model") or os.environ.get("DEV_MODEL") or "qwen3:4b-instruct"
@@ -72,8 +83,14 @@ def load_config(experiment_path: str | Path | None = None) -> Config:
     planner = exp.get("planner", "llm")
     if planner not in ("llm", "recipe", "none"):
         raise ValueError(f"planner must be 'llm', 'recipe' or 'none', got {planner!r}")
+    curriculum = exp.get("curriculum", "llm")
+    if curriculum not in ("llm", "tech_tree"):
+        raise ValueError(f"curriculum must be 'llm' or 'tech_tree', got {curriculum!r}")
+    llm_output = exp.get("llm_output", "code")
+    if llm_output not in ("code", "actions"):
+        raise ValueError(f"llm_output must be 'code' or 'actions', got {llm_output!r}")
     return Config(
-        minecraft_version=str(game["minecraft_version"]),
+        minecraft_version=os.environ.get("MC_VERSION") or str(game["minecraft_version"]),
         program_timeout_seconds=int(game["program_timeout_seconds"]),
         max_retries_per_task=int(game["max_retries_per_task"]),
         world_seeds=list(game["world_seeds"]),
@@ -85,6 +102,12 @@ def load_config(experiment_path: str | Path | None = None) -> Config:
         use_self_correction=_flag(exp.get("use_self_correction"), True),
         use_body=_flag(exp.get("use_body"), True),
         planner=planner,
+        use_step_templates=_flag(exp.get("use_step_templates"), False),
+        curriculum=curriculum,
+        llm_output=llm_output,
+        num_ctx=int(exp.get("num_ctx") or 8192),
+        num_predict=int(exp.get("num_predict") or 1536),
+        keep_alive=str(exp.get("keep_alive") or "30m"),
         reset_world=exp.get("reset_world", "per_run"),
         program_seconds=min(int(exp.get("program_seconds") or 20), int(game["program_timeout_seconds"])),
         llm_url=os.environ.get("LOCAL_MODEL_URL") or "http://localhost:11434",

@@ -13,18 +13,25 @@ cheap and steerable:
   (up to MAX_RERUNS per step). Reruns are not generated programs, so they don't use the budget.
 - The model sees a short history of the last programs (what each did and how it ended), so it can
   keep going where the last one stopped (e.g. explore a direction it hasn't tried yet).
+
+With step templates on (use_step_templates), the program for a step comes from agent/codegen/templates.py and
+the LLM is only asked after TEMPLATE_TRIES template programs failed for a reason it might fix. Searching,
+partial progress and interruptions carry on with the template; a step that lacks something goes back to the
+planner. A template program uses one attempt of the budget, like a generated one.
 """
 
 from __future__ import annotations
 
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from agent.bridge import Bridge
+from agent.codegen import actions
 from agent.codegen.checks import static_problems
 from agent.codegen.prompts import SYSTEM, feedback_prompt, step_prompt, system_prompt
+from agent.codegen.templates import RAW_MEAT, Explorer, is_search_miss, is_unreachable, step_program
 from agent.llm.client import LLMClient, extract_code
-from agent.mcdata import GameData, step_facts
+from agent.mcdata import GameData, is_surface_step, step_facts
 from agent.verifier.verifier import died, verify_step
 
 MAX_RERUNS = 2  # per step: re-run interrupted code without the LLM
@@ -33,6 +40,8 @@ SEARCH_DISTANCE = 12  # blocks moved for a program to count as a search leg
 MAX_PROGRESS_LEGS = 30  # per whole-task step (planner: none): failed programs that still gained items
 MAX_CLIMB_LEGS = 30  # per step: programs that climbed toward the surface (2+ blocks up); by hand ~2 blocks per program
 HISTORY = 6  # programs shown to the model
+LEG_PROGRESS = 30  # blocks a search leg must get in its direction, or the next one turns
+TEMPLATE_TRIES = 2  # per step: template programs that may really fail before the LLM is asked
 
 
 def interrupted(result: dict | None) -> bool:
@@ -71,6 +80,20 @@ def searched(before: dict, result: dict | None) -> bool:
     return moved(before, result.get("observation") or {}) >= SEARCH_DISTANCE
 
 
+def not_its_fault(result: dict | None) -> bool:
+    """Stopped by the body (a creeper close by...), or its digging was cut short: the program wasn't wrong. A creeper
+    that kept coming back made the LLM send the bot from y 111 up to the surface while looking for coal (§41)."""
+    err = (result or {}).get("error") or {}
+    msg = str(err.get("message", "")).lower()
+    # ...or the animal ran faster than the bot: the next try starts from closer.
+    return err.get("type") == "Interrupted" or "aborted" in msg or "could not kill" in msg
+
+
+def gained(step, start_obs: dict, obs: dict) -> int:
+    """How many of the step's item the bot has gained since the step started."""
+    return obs.get("inventory", {}).get(step.item, 0) - start_obs.get("inventory", {}).get(step.item, 0)
+
+
 def summarize(step_text: str, result: dict | None, problems: list[str], verified: bool, reason: str) -> str:
     """One line about one program, for the history the model sees."""
     if result is None:
@@ -107,7 +130,10 @@ class StepOutcome:
     search_legs: int = 0
     climb_legs: int = 0
     progress_legs: int = 0
+    templates: int = 0       # programs that came from a template
+    llm_programs: int = 0    # programs the LLM wrote
     code: str = ""
+    from_llm: bool = False   # the last program (`code`) was written by the LLM
     reason: str = ""
     died: bool = False
     observation: dict = field(default_factory=dict)
@@ -115,7 +141,8 @@ class StepOutcome:
 
 class Coder:
     def __init__(self, llm: LLMClient, bridge: Bridge, data: GameData, library, logger, max_attempts: int,
-                 program_seconds: int = 20, max_program_seconds: int = 60, body: bool = True):
+                 program_seconds: int = 20, max_program_seconds: int = 60, body: bool = True,
+                 templates: bool = False, llm_output: str = "code"):
         self.llm = llm
         self.bridge = bridge
         self.data = data
@@ -126,6 +153,9 @@ class Coder:
         self.max_program_seconds = max_program_seconds
         self.system = system_prompt(body)
         self.history: deque[str] = deque(maxlen=HISTORY)  # kept across steps and tasks
+        self.templates = templates
+        self.llm_output = llm_output  # code (JavaScript) | actions (a short JSON list, agent/codegen/actions.py)
+        self.explorer = Explorer()  # kept across steps and tasks
 
     def step_timeout_s(self, step) -> int:
         """Short by default; steps that can't be done in that time get what they need."""
@@ -136,13 +166,21 @@ class Coder:
             base = max(base, 12 + 5 * step.count)
         return min(base, self.max_program_seconds)
 
-    def solve(self, step, task: str, obs: dict, done: list[str], budget_left, rest_can_run=None) -> StepOutcome:
+    def solve(self, step, task: str, obs: dict, done: list[str], budget_left, rest_can_run=None,
+              step_blocked=None, pause=None) -> StepOutcome:
         """rest_can_run(obs) -> bool: whether the remaining plan steps can run from this state. An
         intermediate step that fell short of its count still counts as done if they can (e.g. a step
-        that should add 4 planks added 2, but there are now enough planks for what comes next)."""
+        that should add 4 planks added 2, but there are now enough planks for what comes next).
+        step_blocked(step, obs) -> bool: the planner says the step can't run from this state (an ingredient
+        or tool is missing). Then a template failure ends the step, so the caller can make a new plan.
+        pause(obs) -> obs: called before every program after the first (e.g. to rest when weak at night)."""
         start_obs = obs
         before = obs
         timeout_s = self.step_timeout_s(step)
+        if self.templates and step.action in ("mine", "kill"):
+            # Programs are short so that the model can rethink often. A template has nothing to rethink, and
+            # a search cut into 20 s pieces spends much of its time starting again.
+            timeout_s = self.max_program_seconds
         skills = self.library.retrieve(step)
         messages = [{"role": "system", "content": self.system},
                     {"role": "user", "content": step_prompt(step, task, obs, skills, done, step_facts(step, obs, self.data),
@@ -152,17 +190,41 @@ class Coder:
         rerun = False
         tries = 0  # counts toward max_attempts; out.attempts counts generated programs (the budget)
         attempt = 0
+        template_fails = 0
+        from_template = skip_near = False
+        result, last_reason = None, ""
         while tries < self.max_attempts or rerun:
             if not rerun:
                 if budget_left() - out.attempts <= 0:
                     out.reason = "attempt budget used up"
                     break
+                if pause and attempt > 0:
+                    obs = pause(obs)  # a starving bot hunted 9 programs through one night and was shot (§41)
                 tries += 1
                 attempt += 1
                 out.attempts = attempt
-                reply = self.llm.chat(messages, purpose=f"code:{step.text()}")
-                code = extract_code(reply)
-                problems = static_problems(code, self.data, self.library.names())
+                program = None
+                if self.templates and template_fails < TEMPLATE_TRIES:
+                    missing = step.count - max(0, gained(step, start_obs, obs))
+                    program = step_program(step, missing, self.data, self.explorer, timeout_s, skip_near)
+                from_template = program is not None
+                out.from_llm = not from_template
+                if from_template:
+                    out.templates += 1
+                    code, problems = program, []  # tests check every template, so no checks (and no node) here
+                    reply = f"```javascript\n{code}\n```"
+                else:
+                    out.llm_programs += 1
+                    if self.llm_output == "actions":
+                        ask = actions.prompt(step, obs, step_facts(step, obs, self.data), last_reason, result, list(self.history))
+                        reply = self.llm.chat(ask, purpose=f"actions:{step.text()}", schema=actions.SCHEMA)
+                        missing = step.count - max(0, gained(step, start_obs, obs))
+                        retry = step_program(step, missing, self.data, self.explorer, timeout_s, skip_near)
+                        code, problems = actions.compile_reply(reply, self.data, timeout_s, retry)
+                    else:
+                        reply = self.llm.chat(messages, purpose=f"code:{step.text()}")
+                        code = extract_code(reply)
+                        problems = static_problems(code, self.data, self.library.names())
             else:
                 problems = []  # same code as before: it already passed the checks
             result = None
@@ -177,9 +239,11 @@ class Coder:
                 if not ok and not died(result) and rest_can_run and rest_can_run(obs):
                     ok, reason = True, f"{reason}, but the rest of the plan can run with what the bot has now"
             self.logger.attempt(task=task, step=step, attempt=attempt, code=code, problems=problems,
-                                result=result, verified=ok, reason=("(rerun after interruption) " if rerun else "") + reason)
+                                result=result, verified=ok, reason=("(rerun after interruption) " if rerun else "") + reason,
+                                source="template" if from_template else "llm")
             self.history.append(summarize(step.text(), result, problems, ok, reason))
             out.code, out.reason, out.observation = code, reason, obs
+            last_reason = reason
             if ok:
                 out.success = True
                 return out
@@ -191,7 +255,26 @@ class Coder:
             if rerun:
                 out.reruns += 1
                 continue
-            if (self.max_attempts > 1 and step.action == "obtain" and out.progress_legs < MAX_PROGRESS_LEGS
+            got_some = from_template and gained(step, start_obs, obs) > gained(step, start_obs, before)
+            if from_template:
+                if step_blocked and self._blocked(step, start_obs, obs, result, step_blocked):
+                    out.reason = f"{reason}; the step can't run with what the bot has now"
+                    return out
+                skip_near = is_unreachable(result)
+                climbing = climbed(before, result)
+                if is_search_miss(result):
+                    # (while climbing out of a mine it hasn't searched in this direction yet)
+                    if is_surface_step(step) and not climbing:
+                        # Blocked unless it got somewhere that way: walking around a river or cliff for 50 s ended
+                        # where it started three times in a row on a desert seed (§41).
+                        self.explorer.missed(blocked=self.explorer.progress(before, obs) < LEG_PROGRESS)
+                elif not (got_some or climbing or skip_near or searched(before, result)  # a search that ran out of time
+                          or not_its_fault(result)):
+                    template_fails += 1
+            if got_some and self.max_attempts > 1 and out.progress_legs < MAX_PROGRESS_LEGS:
+                out.progress_legs += 1  # capped: the body may eat what a hunt gets, so the count can go down again
+                tries -= 1
+            elif (self.max_attempts > 1 and step.action == "obtain" and out.progress_legs < MAX_PROGRESS_LEGS
                     and progressed(result)):
                 out.progress_legs += 1
                 tries -= 1  # still uses the budget (it was a generated program)
@@ -206,3 +289,19 @@ class Coder:
                                        {"role": "user", "content": feedback_prompt(result, problems, reason, code,
                                                                                    history=list(self.history)[:-1])}]
         return out
+
+    @staticmethod
+    def _blocked(step, start_obs: dict, obs: dict, result: dict | None, step_blocked) -> bool:
+        """The step can't run from here, so a new plan is needed, not another program."""
+        if step.action == "smelt" and obs.get("inventory", {}).get(step.source, 0) < \
+                start_obs.get("inventory", {}).get(step.source, 0):
+            return False  # the missing input is in the furnace: smeltItem takes it back out
+        # It found another kind of wood, or of meat: plan again with that.
+        same_kind = RAW_MEAT if step.item in RAW_MEAT else None
+        before, now = start_obs.get("inventory", {}), obs.get("inventory", {})
+        for i, n in now.items():
+            if i != step.item and n > before.get(i, 0) and (
+                    (step.item.endswith("_log") and i.endswith("_log")) or (same_kind and i in same_kind)):
+                return True
+        missing = step.count - max(0, gained(step, start_obs, obs))
+        return step_blocked(replace(step, count=max(1, missing)), obs)

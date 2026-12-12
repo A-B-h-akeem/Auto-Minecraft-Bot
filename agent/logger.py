@@ -36,10 +36,10 @@ class RunLogger:
         with open(self.dir / name, "a") as f:
             f.write(json.dumps(row, default=str) + "\n")
 
-    def attempt(self, task, step, attempt, code, problems, result, verified, reason) -> None:
+    def attempt(self, task, step, attempt, code, problems, result, verified, reason, source="llm") -> None:
         self.n += 1
         row = {"n": self.n, "t": time.strftime("%Y-%m-%dT%H:%M:%S"), "task": task, "step": step.to_dict(),
-               "step_text": step.text(), "attempt": attempt, "static_problems": problems,
+               "step_text": step.text(), "attempt": attempt, "source": source, "static_problems": problems,
                "executed": result is not None, "verified": verified, "reason": reason}
         if result is not None:
             row |= {"success": result["success"], "error": result["error"], "duration_ms": result["duration_ms"],

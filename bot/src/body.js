@@ -181,8 +181,10 @@ function createBody (bot, { perception }) {
     const out = []
     for (const e of Object.values(bot.entities)) {
       if (e === bot.entity || e.type !== 'hostile' || !e.position) continue
-      if ((ignore.get(e.id) || 0) > tick) continue
       const d = e.position.distanceTo(me)
+      // An ignored mob (the bot gave up chasing it) that is hurting the bot right now counts again: a drowned the
+      // bot had given up on killed it from 14 health while it stood still (§41).
+      if ((ignore.get(e.id) || 0) > tick && !(tick - lastHurt < 30 && d < 4)) continue
       if (d > radius || (perception && !perception.canSee(e))) continue
       out.push({ e, d })
     }
@@ -223,6 +225,19 @@ function createBody (bot, { perception }) {
     if (w && w.name !== held) await bot.equip(w, 'hand').catch(() => {})
   }
 
+  function lavaNear () {
+    const feet = bot.entity.position.floored()
+    for (let dx = -2; dx <= 2; dx++) {
+      for (let dz = -2; dz <= 2; dz++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          const b = bot.blockAt(feet.offset(dx, dy, dz))
+          if (b && b.name === 'lava') return true
+        }
+      }
+    }
+    return false
+  }
+
   function fight ({ e, d }) {
     if (tick - fightSince > GIVE_UP_FIGHT_TICKS) {
       ignore.set(e.id, tick + 600)
@@ -235,20 +250,39 @@ function createBody (bot, { perception }) {
       if (!g || g.entity !== e) bot.pathfinder.setGoal(new goals.GoalFollow(e, 2), true)
       return
     }
+    // A hit knocks the bot back: next to lava, step away from it first (a zombie knocked it into lava, §41).
+    if (lavaNear()) { flee({ e, d }); return }
     if (bot.pathfinder.goal) bot.pathfinder.setGoal(null)
     if (tick - lastAttack < 12) return // attack cooldown
     lastAttack = tick
     bot.lookAt(e.position.offset(0, (e.height || 1.8) * 0.8, 0), true).then(() => bot.attack(e)).catch(() => {})
   }
 
+  // Is it safe to sprint 4 blocks toward `yaw`? No lava or fire near the way, and ground within 3 blocks below it.
+  function safeRunway (yaw) {
+    const me = bot.entity.position
+    for (let s = 1; s <= 4; s++) {
+      const p = me.offset(-Math.sin(yaw) * s, 0, -Math.cos(yaw) * s).floored()
+      for (let dy = -2; dy <= 1; dy++) {
+        const b = bot.blockAt(p.offset(0, dy, 0))
+        if (!b || /lava|fire|magma/.test(b.name)) return false
+      }
+      if ([1, 2, 3].every((k) => { const b = bot.blockAt(p.offset(0, -k, 0)); return b && b.boundingBox === 'empty' })) return false
+    }
+    return true
+  }
+
   function flee (from) {
     // A creeper explodes ~1.5 s after it gets close, and a zombie is faster than a walking bot that re-plans its
     // route as the mob moves: no time to plan. Sprint straight away, jumping over 1-block steps.
-    if ((from.e.name === 'creeper' && from.d < CREEPER_SPRINT) || from.d < CLOSE_SPRINT) {
+    const me = bot.entity.position
+    const away = me.minus(from.e.position)
+    const straight = Math.atan2(-away.x, -away.z)
+    // Never sprint into lava or off a drop: it ran into lava fleeing a zombie in a mine (§41). Turn a little if
+    // straight away isn't safe; if no way is, let the pathfinder plan the escape (it avoids lava).
+    const yaw = [0, Math.PI / 4, -Math.PI / 4, Math.PI / 2, -Math.PI / 2].map((t) => straight + t).find(safeRunway)
+    if (yaw !== undefined && ((from.e.name === 'creeper' && from.d < CREEPER_SPRINT) || from.d < CLOSE_SPRINT)) {
       if (bot.pathfinder.goal) bot.pathfinder.setGoal(null)
-      const me = bot.entity.position
-      const away = me.minus(from.e.position)
-      const yaw = Math.atan2(-away.x, -away.z)
       bot.look(yaw, 0, true).catch(() => {})
       const ahead = bot.blockAt(me.offset(-Math.sin(yaw), 0, -Math.cos(yaw)).floored())
       sprinting = true

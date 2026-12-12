@@ -18,7 +18,7 @@ const ORE_BANDS = {
   // Coal is most common around y 96 (and everywhere above 136, in mountains). The old band, 40 to 72, sat
   // where copper is more common: §24 tunnels at y 55 found copper 6 times and coal never.
   coal: [48, 112], copper: [32, 64], iron: [8, 24], lapis: [-8, 8], gold: [-24, -8],
-  redstone: [-58, -40], diamond: [-58, -52], emerald: [8, 24]
+  redstone: [-58, -40], diamond: [-56, -50], emerald: [8, 24]
 }
 const DEFAULT_BAND = [MINE_LEVEL - 8, MINE_LEVEL + 8]
 // The ore the current step is about, from the step text the agent sends ("... / mine 3 iron_ore (drops raw_iron)").
@@ -368,7 +368,10 @@ function makePrimitives (bot, ctx, perception = null) {
         continue
       }
       mined++
-      await collectDrops(target.position)
+      // Drops next to the bot are picked up as it goes; walk over them every few blocks, not after each one.
+      const next = mined < count && mined % 4 !== 0 &&
+        findBlocks({ matching: block.id, maxDistance: 4, count: 1 }).length > 0
+      if (!next) await collectDrops(target.position)
     }
     return mined
   }
@@ -408,7 +411,13 @@ function makePrimitives (bot, ctx, perception = null) {
         throw new PrimitiveError(msg)
       }
     }
-    if (table && distanceTo(table) > FAR_STATION) {
+    // A table 8+ blocks away and 3+ up or down (the bot is in a pit or a mine) is a hard walk: 4 programs in a row
+    // ran out of time climbing out of a pit to a table 23 blocks away (§41). With planks to spare, make one here.
+    const awkward = (t) => distanceTo(t) > 8 && Math.abs(t.position.y - bot.entity.position.y) >= 3
+    const plankNeed = (recipe ? recipe.delta : []).filter((d) => d.count < 0 && registry.items[d.id].name.endsWith('_planks'))
+      .reduce((n, d) => n - d.count, 0)
+    const spareTable = Boolean(findItem('crafting_table')) || planksInInventory() - plankNeed >= 4
+    if (table && (distanceTo(table) > FAR_STATION || (awkward(table) && spareTable))) {
       // Like a player far from base: set up a new crafting table here instead of walking back.
       const here = await makeTableHere().catch(tableFailed)
       if (here) table = here
@@ -869,14 +878,30 @@ function makePrimitives (bot, ctx, perception = null) {
   async function climbToSurface (deadline, checkFn) {
     const fn = 'exploreUntil'
     if (ctx.log) ctx.log(`${fn}: underground at y=${Math.floor(bot.entity.position.y)}: climbing to the surface first`)
+    let blocked = 0
     while (Date.now() < deadline && underground()) {
       check()
       const found = await checkFn()
       if (found) return found
       const why = await pillarStep()
-      if (why) {
+      if (!why) { blocked = 0; continue }
+      blocked++
+      if (blocked === 1 && /could not place/.test(why)) continue // often works the second time
+      // Sand or gravel overhead is usually near the surface: walking out (the caller does that) works better than
+      // climbing. Trying columns to the side for it kept a desert bot "climbing" for 80 programs (§41).
+      if (blocked > 2 || /sand or gravel/.test(why)) {
         if (ctx.log) ctx.log(`${fn}: can't climb further at y=${Math.floor(bot.entity.position.y)}: ${why}`)
         return null
+      }
+      // This column is blocked (water, gravel...): tunnel a few blocks sideways and climb there. Without this
+      // a bot under a lake stayed at the same height for 10 programs (§41).
+      const here = bot.entity.position.floored()
+      const d = TUNNEL_DIRS[tunnelDir++ % 4]
+      if (ctx.log) ctx.log(`${fn}: blocked at y=${here.y} (${why}): trying a few blocks to the side`)
+      try {
+        await goTo(fn, new goals.GoalNearXZ(here.x + d.x * 5, here.z + d.z * 5, 1), Math.min(6000, Math.max(1000, deadline - Date.now())))
+      } catch (err) {
+        if (err instanceof ProgramStopped) throw err
       }
     }
     if (!underground() && ctx.log) ctx.log(`${fn}: reached the surface at y=${Math.floor(bot.entity.position.y)}`)
@@ -999,10 +1024,12 @@ function makePrimitives (bot, ctx, perception = null) {
       if (secondsLeft() < 6) break
       const block = bot.blockAt(pos)
       if (!block || !valuableIds.includes(block.type)) continue
-      // Enough of it already (the bots ended §24 with 33 to 93 raw_copper they never used). Coal and iron
-      // are always worth taking.
+      // Nothing the bot makes needs copper or lapis (the bots ended §24 with 33 to 93 raw_copper, and each one
+      // costs seconds of searching). Enough of the others too; iron is always worth taking, coal up to 16.
       const drop = ORE_DROPS[block.name.replace(/^deepslate_/, '')]
+      if (drop && /copper|lapis/.test(drop) && !(ctx.task || '').includes(drop)) continue
       if (drop && !/coal|iron/.test(drop) && countOf(drop) >= 8) continue
+      if (drop === 'coal' && countOf('coal') >= 16 && !(ctx.task || '').includes('coal')) continue // plenty to smelt with
       if (block.harvestTools && !bot.inventory.items().some((i) => block.harvestTools[i.type])) continue
       try {
         await goTo('exploreUntil', new goals.GoalLookAtBlock(block.position, bot.world, { reach: 4 }), 8000)
@@ -1040,6 +1067,58 @@ function makePrimitives (bot, ctx, perception = null) {
     return found
   }
 
+  // One block of a 1x2 tunnel toward `d`, dug directly. Returns false (and digs nothing) when anything but plain
+  // rock is ahead: a drop, water or lava next to it, sand or gravel. The pathfinder plans every stretch anew
+  // and took ~2.5 s per block; digging ore tunnels is most of a run's time (§41).
+  async function tunnelStep (d) {
+    check()
+    return yielding(async () => {
+      const p = bot.entity.position
+      const feet = new Vec3(Math.floor(p.x), Math.floor(p.y + 0.1), Math.floor(p.z))
+      const cells = [feet.offset(d.x, 1, d.z), feet.offset(d.x, 0, d.z)]
+      const ground = bot.blockAt(feet.offset(d.x, -1, d.z))
+      const roof = bot.blockAt(feet.offset(d.x, 2, d.z))
+      if (!ground || ground.boundingBox !== 'block' || !roof || falls(roof)) return false
+      for (const c of cells) {
+        const b = bot.blockAt(c)
+        if (!b || wet(b) || falls(b) || (b.boundingBox !== 'empty' && !b.diggable)) return false
+        for (const f of PLACE_FACES) if (wet(bot.blockAt(c.plus(f)))) return false
+      }
+      for (const c of cells) {
+        const b = bot.blockAt(c)
+        if (b.boundingBox === 'empty') continue
+        const tool = bot.pathfinder.bestHarvestTool(b)
+        if (tool && (!bot.heldItem || bot.heldItem.type !== tool.type)) await bot.equip(tool, 'hand')
+        await bot.dig(b, true)
+        check()
+      }
+      const to = cells[1].offset(0.5, 0, 0.5)
+      const away = () => Math.hypot(to.x - bot.entity.position.x, to.z - bot.entity.position.z)
+      await bot.lookAt(to.offset(0, 1.6, 0), true)
+      bot.setControlState('forward', true)
+      try {
+        for (let t = 0; t < 15 && away() > 0.35; t++) await bot.waitForTicks(1)
+      } finally {
+        bot.setControlState('forward', false)
+      }
+      return away() < 0.8
+    })
+  }
+
+  // The last pickaxe wore out while mining: make another here if it can (cobblestone is everywhere; sticks must
+  // have been brought along). Without one it stops: digging on by hand is slow and drops no ore.
+  async function replacePickaxe () {
+    if (bot.inventory.items().some((i) => i.name.endsWith('_pickaxe'))) return
+    try {
+      if (countOf('stick') < 2 && planksInInventory() >= 2) await craftItem('stick', 4)
+      await craftItem('stone_pickaxe', 1)
+      if (ctx.log) ctx.log('the pickaxe wore out: made a new stone_pickaxe')
+    } catch (err) {
+      if (err instanceof ProgramStopped) throw err
+      throw new PrimitiveError(`exploreUntil: the bot has no pickaxe to dig down with (it wore out). Craft one first. (${err.message})`)
+    }
+  }
+
   // Look for ore like a player: go to the height where that ore is common (oreBand: from the step text),
   // then strip-mine (tunnel sideways) there. Above the band it digs down, below it climbs up. It checks
   // checkFn() continuously and mines other valuable ores it passes in the walls. The pathfinder digs a
@@ -1053,10 +1132,16 @@ function makePrimitives (bot, ctx, perception = null) {
     const mid = Math.round((low + high) / 2)
     let stuck = 0
     let said = false
+    const stats = { dug: 0, ms: 0, paths: 0 }
+    const report = (found) => {
+      if (ctx.log && (stats.dug || stats.paths)) ctx.log(`${fn}: tunnelled ${stats.dug} blocks in ${Math.round(stats.ms / 1000)} s, pathfinder ${stats.paths}x`)
+      return found
+    }
     while (Date.now() < deadline) {
       check()
       let found = await checkFn()
-      if (found) return found
+      if (found) return report(found)
+      await replacePickaxe()
       await grabOresInReach()
       found = await checkFn()
       if (found) return found
@@ -1068,7 +1153,7 @@ function makePrimitives (bot, ctx, perception = null) {
         if (!said && ctx.log) { ctx.log(`${fn}: at y=${y}, below where this ore is common (y ${low} to ${high}): climbing up`); said = true }
         const why = await pillarStep()
         if (why) { stuck++; tunnelDir++ } else stuck = 0
-        if (stuck >= 3) return null
+        if (stuck >= 3) return report(null)
         continue
       }
       let goal
@@ -1078,21 +1163,49 @@ function makePrimitives (bot, ctx, perception = null) {
         goal = new goals.GoalY(y > mid ? Math.max(mid, y - 4) : y - 3)
       } else {
         const d = TUNNEL_DIRS[tunnelDir % 4] // strip-mine at this height
+        let steps = 0
+        const t0 = Date.now()
+        try {
+          stopPathfinder()
+          while (steps < 6 && Date.now() < deadline && await tunnelStep(d)) {
+            steps++
+            stats.dug++
+            found = await checkFn()
+            if (found) { stats.ms += Date.now() - t0; return report(found) }
+            if (steps % 2 === 0) await grabOresInReach()
+          }
+        } catch (err) {
+          if (err instanceof ProgramStopped) throw err
+        }
+        stats.ms += Date.now() - t0
+        if (steps > 0) { stuck = 0; continue }
+        stats.paths++
+        // A cave, water or gravel ahead: let the pathfinder find a safe way.
         goal = new goals.GoalBlock(Math.floor(pos.x) + d.x * 6, y, Math.floor(pos.z) + d.z * 6)
       }
       found = await goToWatching(fn, goal, Math.min(15000, left()), checkFn)
-      if (found) return found
+      if (found) return report(found)
       if (bot.entity.position.distanceTo(before) < 1.5) {
         stuck++
         tunnelDir++ // blocked (water, lava, bedrock...): turn
+        if (goal instanceof goals.GoalY) {
+          // Can't dig down here (water below, a cave the pathfinder won't drop into): try a few blocks away.
+          // It retried the same spot for 7 programs on a desert seed (§41).
+          const d = TUNNEL_DIRS[tunnelDir % 4]
+          try {
+            await goTo(fn, new goals.GoalNearXZ(Math.floor(pos.x) + d.x * 8, Math.floor(pos.z) + d.z * 8, 2), Math.min(8000, left()))
+          } catch (err) {
+            if (err instanceof ProgramStopped) throw err
+          }
+        }
       } else stuck = 0
       if (stuck >= 4) {
         if (ctx.log) ctx.log(`${fn}: stuck digging at y=${y}; returning null`)
-        return null
+        return report(null)
       }
     }
     const found = await checkFn()
-    return found || null
+    return report(found || null)
   }
 
   return { mineBlock, craftItem, smeltItem, placeItem, moveTo, equip, killMob, eat, exploreUntil }
@@ -1110,6 +1223,25 @@ function refreshScaffolding (bot) {
   const cobble = bot.inventory.items().filter((i) => i.name === 'cobblestone').reduce((n, i) => n + i.count, 0)
   if (cobble > COBBLE_RESERVE) names.push('cobblestone')
   movements.scafoldingBlocks = names.map((n) => bot.registry.itemsByName[n]).filter(Boolean).map((i) => i.id)
+}
+
+// Iron pickaxes dig stone fastest, so they were worn out on stone and a second one had to be made for diamonds
+// (§41). Keep the last PICKAXE_RESERVE uses of one for ores a stone pickaxe can't mine.
+const PICKAXE_RESERVE = 40
+function saveGoodPickaxe (bot) {
+  const best = bot.pathfinder.bestHarvestTool
+  if (best.saves) return
+  const wrapped = (block) => {
+    const tool = best(block)
+    if (!tool || !/^(iron|diamond)_pickaxe$/.test(tool.name)) return tool
+    let left = Infinity
+    try { left = tool.maxDurability - (tool.durabilityUsed || 0) } catch {}
+    if (!(left <= PICKAXE_RESERVE)) return tool
+    const plain = bot.inventory.items().find((i) => i.name === 'stone_pickaxe')
+    return plain && (!block.harvestTools || block.harvestTools[plain.type]) ? plain : tool
+  }
+  wrapped.saves = true
+  bot.pathfinder.bestHarvestTool = wrapped
 }
 
 function setupMovements (bot) {
@@ -1131,6 +1263,7 @@ function setupMovements (bot) {
     if (block && block.liquid && movements.getBlock(block.position, 0, -1, 0).liquid) return null
     return block
   }
+  saveGoodPickaxe(bot)
   // Default is 5 s, too short to plan long routes through rock (e.g. back up to base from a mine).
   bot.pathfinder.thinkTimeout = 20000
   refreshScaffolding(bot)
